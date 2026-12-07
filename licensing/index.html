@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics, only after consent: see /consent.js -->
+<script src="/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<title>Licensing: predictive player ratings, transfer projections and injury risk | Quant Edge Syndicate</title>
+<meta name="description" content="Predictive player ratings, transfer projections and injury risk, licensed to scouting platforms and clubs. 4,378 players rated 1 to 20 across 15 divisions.">
+<meta property="og:title" content="Licensing | Quant Edge Syndicate">
+<meta property="og:description" content="Predictive player ratings, transfer projections and injury risk, licensed to scouting platforms and clubs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantedgesyndicate.com/licensing/">
+<meta property="og:image" content="https://quantedgesyndicate.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --bg2: #0c0c0c; --bg3: #141414; --fg: #ffffff; --muted: #9a9a9a; --dim: #6b6b6b;
+    --accent: #a6f000; --border: #1f1f1f; --border-hi: #2c2c2c;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+    color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 99; }
+  .skip:focus { left: 8px; }
+
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .bar .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font: 700 20px var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .bar .logo:hover { text-decoration: none; }
+  .bar .logo img { height: 40px; width: 40px; display: block; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--fg); background: var(--bg3); text-decoration: none; }
+  .bar nav a.cta-mini { color: #000; background: var(--accent); }
+  @media (max-width: 640px) { .bar nav a.hide-s { display: none; } .bar .logo img { height: 34px; width: 34px; } .bar .logo { font-size: 17px; } }
+
+  .hero { position: relative; padding: 56px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -60px 0 auto; height: 560px; pointer-events: none; z-index: -1;
+    background: radial-gradient(600px 340px at 78% 30%, rgba(166,240,0,.12), transparent 70%); }
+  .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font: 700 clamp(38px, 6.4vw, 68px)/0.95 var(--cond); letter-spacing: -.01em; margin: 0 0 14px; text-transform: uppercase; max-width: 900px; }
+  .h1-sub { font: 600 clamp(22px, 3.2vw, 32px)/1.1 var(--cond); text-transform: uppercase; color: var(--accent); margin: 0 0 22px; letter-spacing: .01em; }
+  .lede { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 { font: 700 clamp(28px, 4vw, 40px)/1 var(--cond); text-transform: uppercase; margin: 0 0 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .stat .n { font: 700 46px/1 var(--cond); color: var(--accent); margin: 0 0 6px; }
+  .stat h3 { font-size: 17px; margin: 0 0 6px; }
+  .stat p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .example { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; display: grid; gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  @media (max-width: 760px) { .example { grid-template-columns: 1fr; } }
+  .funnel { display: flex; align-items: baseline; gap: 14px; font: 700 64px/1 var(--cond); }
+  .funnel .arrow { color: var(--dim); font-size: 40px; }
+  .funnel .to { color: var(--accent); }
+  .funnel small { display: block; font: 600 13px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .example p { color: var(--muted); margin: 0 0 10px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .box { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .box h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 0 0 12px; }
+  .box.no h3 { color: var(--muted); }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 0 0 10px; color: var(--muted); }
+  .box li b { color: var(--fg); font-weight: 600; }
+
+  form { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; max-width: 620px; display: grid; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input { background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--fg); font-size: 16px; padding: 12px; min-height: 46px; }
+  input:focus { border-color: var(--accent); outline: none; }
+  .hp { position: absolute; left: -9999px; }
+  .fine { color: var(--dim); font-size: 13px; margin: 0; }
+  button.btn { border: 0; cursor: pointer; justify-self: start; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Quant Edge Syndicate, home"><img src="/qes_logo.png" alt="" width="40" height="40">Quant Edge</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="/analysis/player-cards/">Players</a>
+      <a class="hide-s" href="/analysis/team-cards/">Teams</a>
+      <a class="hide-s" href="/analysis/">Quant Lab</a>
+      <a class="cta-mini" href="#call">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Licensing &middot; for clubs and scouting platforms</p>
+      <h1>Predictive player ratings, transfer projections and injury risk</h1>
+      <p class="h1-sub">Licensed to scouting platforms and clubs.</p>
+      <p class="lede">Our model outputs, tested on seasons and moves they never saw, delivered into your workflow. You get the read, not the raw data.</p>
+      <a class="btn" href="#call">Book a 20-minute call</a>
+    </div>
+  </div>
+
+  <section aria-labelledby="what">
+    <div class="wrap">
+      <h2 id="what">What is in it</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="n">4,378</p>
+          <h3>Players rated 1 to 20</h3>
+          <p>Across 15 divisions. Each player is rated against his position in his own division.</p>
+        </div>
+        <div class="stat">
+          <p class="n">389</p>
+          <h3>Moves the model had never seen</h3>
+          <p>Transfer projections were tested on 389 moves held out of the model before we used them.</p>
+        </div>
+        <div class="stat">
+          <p class="n">5,133</p>
+          <h3>Player-seasons behind injury risk</h3>
+          <p>Injury risk is trained on 5,133 player-seasons in 7 leagues. We do not claim it outside those 7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="example">
+    <div class="wrap">
+      <h2 id="example">One worked example</h2>
+      <div class="example">
+        <div class="funnel" aria-label="120 left wingers filtered to 3">
+          <span>120<small>left wingers</small></span><span class="arrow">&rarr;</span><span class="to">3<small>pass the filters</small></span>
+        </div>
+        <div>
+          <p><b style="color:var(--fg)">Arsenal, left wing.</b> We projected every one of 120 left wingers into Arsenal's side. Three pass our filters and project, on average, to replace what left.</p>
+          <p>That is the shape of the monthly shortlist: a club, a role, a long list cut to a few names, with the projection and its range behind each one.</p>
+          <p><a href="/analysis/arsenal-left-wing/">Read the Arsenal left-wing piece</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="get">
+    <div class="wrap">
+      <h2 id="get">What a licensee gets</h2>
+      <div class="cols">
+        <div class="box">
+          <h3>You get</h3>
+          <ul>
+            <li><b>Derived outputs.</b> Player and club ratings, next-season projections with 80% ranges, league-move translation, injury risk in 7 leagues, and transfer destination scores.</li>
+            <li><b>Platform access.</b> The same outputs through our platform, with the number behind each rating shown where you are looking at it.</li>
+            <li><b>A monthly shortlist.</b> A club and role you choose, cut from the full pool to a few names, like the Arsenal example above.</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>You do not get</h3>
+          <ul>
+            <li><b>Raw API-Football data</b> or any other raw data feed.</li>
+            <li><b>Raw feeds</b> of line-ups, fixtures, scores, tables, injury news or expected goals.</li>
+            <li><b>Player photos or club badges.</b></li>
+            <li><b>Betting tips.</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="call" id="call">
+    <div class="wrap">
+      <h2>Book a 20-minute call</h2>
+      <form name="licensing-call" method="POST" action="/licensing/thanks/" data-netlify="true" netlify-honeypot="company_website">
+        <input type="hidden" name="form-name" value="licensing-call">
+        <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <label>Name <input name="name" required autocomplete="name"></label>
+        <label>Company <input name="company" required autocomplete="organization"></label>
+        <label>Role <input name="role" required autocomplete="organization-title" placeholder="e.g. Head of Recruitment"></label>
+        <label>Positions or divisions you scout <input name="scouting_scope" required placeholder="e.g. wingers, Championship and League One"></label>
+        <label>Work email <input name="email" type="email" required autocomplete="email"></label>
+        <p class="fine">We use these details only to arrange the call. See our <a href="/legal.html#privacy">privacy notice</a>.</p>
+        <button class="btn" type="submit">Book a 20-minute call</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/analysis/player-cards/">Player cards</a>
+    <a href="/analysis/team-cards/">Team cards</a>
+    <a href="/analysis/">Quant Lab</a>
+    <a href="/legal.html">Legal</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <p>&copy; 2026 Quant Edge Syndicate</p>
+  </div>
+</footer>
+</body>
+</html>
