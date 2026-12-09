@@ -8,7 +8,7 @@ Ratings cover 4,378 players and 288 clubs in 15 divisions. Transfer projections 
 - [Licensing](https://quantedgesyndicate.com/licensing/): what clubs and scouting platforms can license (derived outputs and platform access, not raw data) and how to book a call.
 - [Quant Lab](https://quantedgesyndicate.com/analysis/): research in plain English, each piece tested before publishing, with forecasts scored in public.
 - [January, frozen](https://quantedgesyndicate.com/analysis/january-frozen/): twelve January-realistic attackers frozen with forecasts and 80% ranges, scored in May 2027.
-- [Best players by position](https://quantedgesyndicate.com/best/): 106 pages of 1 to 20 ratings by position and division.
+- [Best players by position](https://quantedgesyndicate.com/best/): 107 pages of 1 to 20 ratings by position and division.
 - [Player cards](https://quantedgesyndicate.com/analysis/player-cards/): every regular outfield player in 15 divisions rated 1 to 20.
 - [Team cards](https://quantedgesyndicate.com/analysis/team-cards/): 288 clubs rated 1 to 20.
 - [Arsenal's left wing](https://quantedgesyndicate.com/analysis/arsenal-left-wing/): a worked example, 120 left wingers filtered to 3.
