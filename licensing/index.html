@@ -124,6 +124,37 @@
         <a class="btn" href="https://buy.stripe.com/5kQ7sL5nq51lcS65pCejK03" target="_blank" rel="noopener noreferrer" style="padding: 10px 22px;">Start your licence, £1,500 a month including VAT</a>
       </div>
       <p class="fine" style="margin-top: 10px;">First licensee only. For institutions, for internal use only.</p>
+      <div style="margin-top: 20px;">
+        <label class="fine" style="display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; color: var(--muted);">
+          <input type="checkbox" id="sp-business" autocomplete="off" style="margin-top: 3px;">
+          I confirm I am buying Scout Pro for my business, for professional scouting use, not as a consumer.
+        </label>
+        <a class="btn" id="sp-buy" role="link" aria-disabled="true" tabindex="-1" style="padding: 10px 22px; opacity: .45; pointer-events: none;">Start Scout Pro, £79 a month</a>
+      </div>
+      <p class="fine" style="margin-top: 10px;">For scouts and analysts buying for their business. 1 seat. For internal use only.</p>
+      <noscript><p class="fine" style="margin-top: 4px;">To buy Scout Pro, email advanceddata7@gmail.com.</p></noscript>
+      <p class="fine" style="margin-top: 4px;">Businesses only. For professional scouting use only. Not for redistribution, resale, betting tip resale, or public publication.</p>
+      <script>
+        (function () {
+          var box = document.getElementById('sp-business'), btn = document.getElementById('sp-buy');
+          function sync() {
+            if (box.checked) {
+              btn.href = 'https://buy.stripe.com/5kQ3cvcPS9hB4lA2dqejK04';
+              btn.target = '_blank'; btn.rel = 'noopener noreferrer';
+              btn.removeAttribute('aria-disabled'); btn.removeAttribute('tabindex');
+              btn.style.opacity = ''; btn.style.pointerEvents = '';
+            } else {
+              btn.removeAttribute('href');
+              btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('tabindex', '-1');
+              btn.style.opacity = '.45'; btn.style.pointerEvents = 'none';
+            }
+          }
+          box.checked = false;
+          box.addEventListener('change', sync);
+          window.addEventListener('pageshow', sync);
+          sync();
+        })();
+      </script>
     </div>
   </div>
 
