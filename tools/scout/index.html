@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics, only after consent: see /consent.js -->
+<script src="/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Scout Pro API host. Set before go-live; the tool shows a notice while it is empty. -->
+<meta name="qes-api" content="">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<title>Scout Pro: player lookup, club shortlists and comparisons | Quant Edge Syndicate</title>
+<meta name="description" content="Scout Pro for scouts and analysts, businesses only: look up a player, run a club and role shortlist with 80% ranges, and compare players. Derived outputs, projections tested before they are shown.">
+<meta property="og:title" content="Scout Pro | Quant Edge Syndicate">
+<meta property="og:description" content="Look up a player, run a club and role shortlist with 80% ranges, and compare players.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantedgesyndicate.com/tools/scout/">
+<meta property="og:image" content="https://quantedgesyndicate.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quantedgesyndicate.com/tools/scout/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --bg2: #0c0c0c; --bg3: #141414; --fg: #ffffff; --muted: #9a9a9a; --dim: #6b6b6b;
+    --accent: #a6f000; --border: #1f1f1f; --border-hi: #2c2c2c;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+    color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 99; }
+  .skip:focus { left: 8px; }
+
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .bar .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font: 700 20px var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .bar .logo:hover { text-decoration: none; }
+  .bar .logo img { height: 40px; width: 40px; display: block; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--fg); background: var(--bg3); text-decoration: none; }
+  .bar nav a.cta-mini { color: #000; background: var(--accent); }
+  @media (max-width: 640px) { .bar nav a.hide-s { display: none; } .bar .logo img { height: 34px; width: 34px; } .bar .logo { font-size: 17px; } }
+
+  .hero { padding: 44px 0 20px; }
+  .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font: 700 clamp(36px, 6vw, 60px)/0.95 var(--cond); margin: 0 0 14px; text-transform: uppercase; }
+  .lede { font-size: clamp(16px, 2vw, 18px); color: var(--muted); max-width: 680px; margin: 0; }
+  h2 { font: 700 clamp(24px, 3.4vw, 32px)/1 var(--cond); text-transform: uppercase; margin: 0 0 16px; }
+  h3 { font: 700 20px var(--cond); text-transform: uppercase; margin: 18px 0 8px; }
+  section { padding: 28px 0; border-top: 1px solid var(--border); }
+
+  .panel { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 20px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input, select { background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--fg); font-size: 16px; padding: 10px 12px; min-height: 44px; }
+  input:focus, select:focus { border-color: var(--accent); outline: none; }
+  input[type=search], input[type=password] { flex: 1 1 260px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 8px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 15px; border: 0; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--border-hi); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .fine { color: var(--dim); font-size: 13px; margin: 8px 0 0; }
+  .muted { color: var(--muted); }
+  .msg { color: var(--muted); margin: 12px 0 0; }
+  .msg.err { color: #ff8a7a; }
+
+  .tabs { display: flex; gap: 6px; margin: 0 0 16px; flex-wrap: wrap; }
+  .tabs button { background: var(--bg3); color: var(--muted); border: 1px solid var(--border-hi); border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .tabs button[aria-selected=true] { color: #000; background: var(--accent); border-color: var(--accent); }
+
+  .hits { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+  .hits button { width: 100%; text-align: left; background: var(--bg); color: var(--fg); border: 1px solid var(--border-hi); border-radius: 8px; padding: 10px 12px; cursor: pointer; font-size: 15px; }
+  .hits button:hover { border-color: var(--accent); }
+  .hits small { color: var(--muted); }
+
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-hi); border-radius: 10px; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; background: var(--bg3); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hi { color: var(--accent); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .terms li { color: var(--muted); margin: 0 0 8px; }
+  .terms li b { color: var(--fg); }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Quant Edge Syndicate, home"><img src="/qes_logo.png" alt="" width="40" height="40">Quant Edge</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="/analysis/player-cards/">Players</a>
+      <a class="hide-s" href="/analysis/team-cards/">Teams</a>
+      <a class="hide-s" href="/analysis/">Quant Lab</a>
+      <a class="cta-mini" href="/licensing/">Licensing</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Scout Pro &middot; for scouts and analysts, businesses only</p>
+      <h1>Scout Pro</h1>
+      <p class="lede">Look up a player, run a club and role shortlist, and compare players. Projections, destination scores and injury risk are model outputs tested on seasons and moves they never saw. Ratings rank each player against his position in his own division. Where a test could not support a projection, we leave it blank.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="key-h">
+    <div class="wrap">
+      <h2 id="key-h">Your key</h2>
+      <div class="panel">
+        <form id="key-form" class="row" autocomplete="off">
+          <label for="key" class="muted" style="flex-basis: 100%; font-size: 14px;">Paste the Scout Pro key we emailed you</label>
+          <input id="key" type="password" placeholder="qes_lic_..." spellcheck="false">
+          <button class="btn" type="submit">Use key</button>
+          <button class="btn ghost" type="button" id="key-forget">Forget key</button>
+        </form>
+        <label class="fine" style="display: flex; gap: 8px; align-items: center;"><input type="checkbox" id="key-remember" style="min-height: 0;"> Remember the key on this device</label>
+        <p class="msg" id="key-msg" role="status"></p>
+        <p class="fine">No key yet? Scout Pro is on the <a href="/licensing/">licensing page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tool-h" id="tool" hidden>
+    <div class="wrap">
+      <h2 id="tool-h" class="sr">The tool</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="player">Player lookup</button>
+        <button role="tab" aria-selected="false" data-tab="shortlist">Club and role shortlist</button>
+        <button role="tab" aria-selected="false" data-tab="compare">Compare (<span id="cmp-n">0</span>/3)</button>
+      </div>
+
+      <div data-pane="player" class="panel">
+        <div class="row">
+          <input id="p-q" type="search" placeholder="Player or club, at least 2 letters" maxlength="60" aria-label="Search a player">
+          <button class="btn" id="p-go">Search</button>
+        </div>
+        <ul class="hits" id="p-hits"></ul>
+        <div id="p-out"></div>
+      </div>
+
+      <div data-pane="shortlist" class="panel" hidden>
+        <div class="row">
+          <input id="c-q" type="search" placeholder="Club, at least 2 letters" maxlength="60" aria-label="Search a club">
+          <button class="btn" id="c-go">Find club</button>
+        </div>
+        <ul class="hits" id="c-hits"></ul>
+        <div class="row" style="margin-top: 12px;">
+          <span class="muted" id="c-picked">No club picked</span>
+          <select id="c-role" aria-label="Role">
+            <option value="LW">Left wing</option><option value="RW">Right wing</option>
+            <option value="ST">Striker</option><option value="10">Number 10</option>
+          </select>
+          <button class="btn" id="c-run" disabled>Run shortlist</button>
+        </div>
+        <p class="fine">Attacking roles only: the transfer projection was trained and tested on left wing, right wing, striker and number 10.</p>
+        <div id="c-out"></div>
+      </div>
+
+      <div data-pane="compare" class="panel" hidden>
+        <p class="muted" style="margin-top: 0;">Add up to three players from Player lookup.</p>
+        <div id="cmp-out"></div>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="terms">
+    <div class="wrap">
+      <h2 id="terms">Scout Pro terms</h2>
+      <ul class="terms">
+        <li><b>Businesses only.</b> Scout Pro is sold to businesses for professional scouting use. It is not sold to consumers.</li>
+        <li><b>Price.</b> £79 a month, no VAT charged, as we are not VAT registered.</li>
+        <li><b>One seat.</b> Scout Pro is for one named person. Do not share your key.</li>
+        <li><b>Professional scouting use only.</b> For your own scouting and analysis work.</li>
+        <li><b>Internal use only.</b> Not for redistribution, resale or public publication.</li>
+        <li><b>No betting tip resale.</b> Scout Pro outputs must not be resold as betting tips or used in betting products.</li>
+        <li><b>Derived outputs only.</b> Ratings, projections, destination scores and injury risk made by Quant Edge. No raw match data is supplied.</li>
+        <li><b>Model outputs, not guarantees.</b> Projections come with 80% ranges. Injury risk covers 7 leagues. Shortlists cover attacking roles.</li>
+        <li><b>Through the tool only.</b> Scout Pro keys work in this tool. API access and bulk data are part of the institutional licence.</li>
+        <li><b>Misuse.</b> We may suspend a key that is used outside these terms.</li>
+        <li><b>Your key and your data.</b> Your key stays in this browser: this tab only, unless you tick Remember. We log each request with your IP address to enforce these terms. See the <a href="/legal.html#scout-pro">privacy notice</a>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/analysis/player-cards/">Player cards</a>
+    <a href="/analysis/team-cards/">Team cards</a>
+    <a href="/analysis/">Quant Lab</a>
+    <a href="/legal.html">Legal</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <p>&copy; 2026 Quant Edge Syndicate</p>
+  </div>
+</footer>
+<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }</style>
+<script src="/tools/scout/scout.js" defer></script>
+</body>
+</html>
