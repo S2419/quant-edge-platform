@@ -1,0 +1,129 @@
+# Quant Edge Syndicate
+
+> Football predictive intelligence. Player and club ratings from 1 to 20, transfer projections with 80% ranges, transfer destination scores and injury risk, each tested on seasons or moves the model had not seen.
+
+Ratings cover 4,378 players and 288 clubs in 15 divisions. Transfer projections cover 14 divisions (not League One) and were tested on 389 moves the model had never seen: 80% ranges held 79% to 85% of outcomes. Destination score was tested on 920 real moves: the club a player actually joined ranked on average 82% of the way up the list. Injury risk covers 7 leagues (Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie), built from 5,133 player-seasons.
+
+## Key pages
+- [Licensing](https://quantedgesyndicate.com/licensing/): what clubs and scouting platforms can license (derived outputs and platform access, not raw data) and how to book a call.
+- [Quant Lab](https://quantedgesyndicate.com/analysis/): research in plain English, each piece tested before publishing, with forecasts scored in public.
+- [January, frozen](https://quantedgesyndicate.com/analysis/january-frozen/): twelve January-realistic attackers frozen with forecasts and 80% ranges, scored in May 2027.
+- [Best players by position](https://quantedgesyndicate.com/best/): 106 pages of 1 to 20 ratings by position and division.
+- [Player cards](https://quantedgesyndicate.com/analysis/player-cards/): every regular outfield player in 15 divisions rated 1 to 20.
+- [Team cards](https://quantedgesyndicate.com/analysis/team-cards/): 288 clubs rated 1 to 20.
+- [Arsenal's left wing](https://quantedgesyndicate.com/analysis/arsenal-left-wing/): a worked example, 120 left wingers filtered to 3.
+
+## Research
+- [What a league move does to a player's shots](https://quantedgesyndicate.com/analysis/what-a-league-move-does-to-shots/)
+- [What actually predicts a footballer's injuries](https://quantedgesyndicate.com/analysis/what-predicts-football-injuries/)
+- [Which football stats actually mean anything](https://quantedgesyndicate.com/analysis/which-football-stats-persist/)
+- [How much of a striker's finishing is real](https://quantedgesyndicate.com/analysis/how-much-finishing-is-real/)
+- [Where will they finish? We scored ourselves](https://quantedgesyndicate.com/analysis/league-forecasts-scored/)
+
+## Best players by position, every page
+- [Best attackers in League One](https://quantedgesyndicate.com/best/attackers/league-one/): 94 players
+- [Best midfielders in League One](https://quantedgesyndicate.com/best/midfielders/league-one/): 169 players
+- [Best defenders in League One](https://quantedgesyndicate.com/best/defenders/league-one/): 150 players
+- [Best strikers in the Premier League](https://quantedgesyndicate.com/best/strikers/premier-league/): 31 players
+- [Best strikers in the Championship](https://quantedgesyndicate.com/best/strikers/championship/): 52 players
+- [Best strikers in La Liga](https://quantedgesyndicate.com/best/strikers/la-liga/): 42 players
+- [Best strikers in Segunda División](https://quantedgesyndicate.com/best/strikers/segunda-division/): 43 players
+- [Best strikers in Serie A](https://quantedgesyndicate.com/best/strikers/serie-a/): 47 players
+- [Best strikers in Serie B](https://quantedgesyndicate.com/best/strikers/serie-b/): 53 players
+- [Best strikers in the Bundesliga](https://quantedgesyndicate.com/best/strikers/bundesliga/): 30 players
+- [Best strikers in the 2. Bundesliga](https://quantedgesyndicate.com/best/strikers/2-bundesliga/): 25 players
+- [Best strikers in Ligue 1](https://quantedgesyndicate.com/best/strikers/ligue-1/): 30 players
+- [Best strikers in Ligue 2](https://quantedgesyndicate.com/best/strikers/ligue-2/): 23 players
+- [Best strikers in the Eredivisie](https://quantedgesyndicate.com/best/strikers/eredivisie/): 28 players
+- [Best strikers in the Primeira Liga](https://quantedgesyndicate.com/best/strikers/primeira-liga/): 31 players
+- [Best strikers in the Belgian Pro League](https://quantedgesyndicate.com/best/strikers/jupiler-pro-league/): 36 players
+- [Best strikers in the Scottish Premiership](https://quantedgesyndicate.com/best/strikers/scottish-premiership/): 25 players
+- [Best left wingers in the Premier League](https://quantedgesyndicate.com/best/left-wingers/premier-league/): 19 players
+- [Best left wingers in the Championship](https://quantedgesyndicate.com/best/left-wingers/championship/): 28 players
+- [Best left wingers in La Liga](https://quantedgesyndicate.com/best/left-wingers/la-liga/): 25 players
+- [Best left wingers in Segunda División](https://quantedgesyndicate.com/best/left-wingers/segunda-division/): 33 players
+- [Best left wingers in Serie A](https://quantedgesyndicate.com/best/left-wingers/serie-a/): 10 players
+- [Best left wingers in the Bundesliga](https://quantedgesyndicate.com/best/left-wingers/bundesliga/): 10 players
+- [Best left wingers in Ligue 1](https://quantedgesyndicate.com/best/left-wingers/ligue-1/): 13 players
+- [Best left wingers in Ligue 2](https://quantedgesyndicate.com/best/left-wingers/ligue-2/): 16 players
+- [Best left wingers in the Eredivisie](https://quantedgesyndicate.com/best/left-wingers/eredivisie/): 19 players
+- [Best left wingers in the Primeira Liga](https://quantedgesyndicate.com/best/left-wingers/primeira-liga/): 18 players
+- [Best left wingers in the Belgian Pro League](https://quantedgesyndicate.com/best/left-wingers/jupiler-pro-league/): 10 players
+- [Best right wingers in the Premier League](https://quantedgesyndicate.com/best/right-wingers/premier-league/): 19 players
+- [Best right wingers in the Championship](https://quantedgesyndicate.com/best/right-wingers/championship/): 20 players
+- [Best right wingers in La Liga](https://quantedgesyndicate.com/best/right-wingers/la-liga/): 23 players
+- [Best right wingers in Segunda División](https://quantedgesyndicate.com/best/right-wingers/segunda-division/): 26 players
+- [Best right wingers in Serie A](https://quantedgesyndicate.com/best/right-wingers/serie-a/): 10 players
+- [Best right wingers in the 2. Bundesliga](https://quantedgesyndicate.com/best/right-wingers/2-bundesliga/): 11 players
+- [Best right wingers in Ligue 1](https://quantedgesyndicate.com/best/right-wingers/ligue-1/): 14 players
+- [Best right wingers in Ligue 2](https://quantedgesyndicate.com/best/right-wingers/ligue-2/): 12 players
+- [Best right wingers in the Eredivisie](https://quantedgesyndicate.com/best/right-wingers/eredivisie/): 20 players
+- [Best right wingers in the Primeira Liga](https://quantedgesyndicate.com/best/right-wingers/primeira-liga/): 16 players
+- [Best attacking midfielders in the Premier League](https://quantedgesyndicate.com/best/attacking-midfielders/premier-league/): 21 players
+- [Best attacking midfielders in the Championship](https://quantedgesyndicate.com/best/attacking-midfielders/championship/): 26 players
+- [Best attacking midfielders in La Liga](https://quantedgesyndicate.com/best/attacking-midfielders/la-liga/): 10 players
+- [Best attacking midfielders in Serie A](https://quantedgesyndicate.com/best/attacking-midfielders/serie-a/): 11 players
+- [Best attacking midfielders in Serie B](https://quantedgesyndicate.com/best/attacking-midfielders/serie-b/): 22 players
+- [Best attacking midfielders in the Bundesliga](https://quantedgesyndicate.com/best/attacking-midfielders/bundesliga/): 20 players
+- [Best attacking midfielders in the 2. Bundesliga](https://quantedgesyndicate.com/best/attacking-midfielders/2-bundesliga/): 14 players
+- [Best attacking midfielders in Ligue 1](https://quantedgesyndicate.com/best/attacking-midfielders/ligue-1/): 17 players
+- [Best attacking midfielders in the Eredivisie](https://quantedgesyndicate.com/best/attacking-midfielders/eredivisie/): 12 players
+- [Best attacking midfielders in the Belgian Pro League](https://quantedgesyndicate.com/best/attacking-midfielders/jupiler-pro-league/): 14 players
+- [Best central midfielders in the Premier League](https://quantedgesyndicate.com/best/central-midfielders/premier-league/): 56 players
+- [Best central midfielders in the Championship](https://quantedgesyndicate.com/best/central-midfielders/championship/): 74 players
+- [Best central midfielders in La Liga](https://quantedgesyndicate.com/best/central-midfielders/la-liga/): 60 players
+- [Best central midfielders in Segunda División](https://quantedgesyndicate.com/best/central-midfielders/segunda-division/): 57 players
+- [Best central midfielders in Serie A](https://quantedgesyndicate.com/best/central-midfielders/serie-a/): 55 players
+- [Best central midfielders in Serie B](https://quantedgesyndicate.com/best/central-midfielders/serie-b/): 48 players
+- [Best central midfielders in the Bundesliga](https://quantedgesyndicate.com/best/central-midfielders/bundesliga/): 47 players
+- [Best central midfielders in the 2. Bundesliga](https://quantedgesyndicate.com/best/central-midfielders/2-bundesliga/): 34 players
+- [Best central midfielders in Ligue 1](https://quantedgesyndicate.com/best/central-midfielders/ligue-1/): 40 players
+- [Best central midfielders in Ligue 2](https://quantedgesyndicate.com/best/central-midfielders/ligue-2/): 35 players
+- [Best central midfielders in the Eredivisie](https://quantedgesyndicate.com/best/central-midfielders/eredivisie/): 42 players
+- [Best central midfielders in the Primeira Liga](https://quantedgesyndicate.com/best/central-midfielders/primeira-liga/): 46 players
+- [Best central midfielders in the Belgian Pro League](https://quantedgesyndicate.com/best/central-midfielders/jupiler-pro-league/): 44 players
+- [Best central midfielders in the Scottish Premiership](https://quantedgesyndicate.com/best/central-midfielders/scottish-premiership/): 27 players
+- [Best defensive midfielders in Serie A](https://quantedgesyndicate.com/best/defensive-midfielders/serie-a/): 13 players
+- [Best defensive midfielders in Serie B](https://quantedgesyndicate.com/best/defensive-midfielders/serie-b/): 12 players
+- [Best centre backs in the Premier League](https://quantedgesyndicate.com/best/centre-backs/premier-league/): 63 players
+- [Best centre backs in the Championship](https://quantedgesyndicate.com/best/centre-backs/championship/): 75 players
+- [Best centre backs in La Liga](https://quantedgesyndicate.com/best/centre-backs/la-liga/): 66 players
+- [Best centre backs in Segunda División](https://quantedgesyndicate.com/best/centre-backs/segunda-division/): 62 players
+- [Best centre backs in Serie A](https://quantedgesyndicate.com/best/centre-backs/serie-a/): 65 players
+- [Best centre backs in Serie B](https://quantedgesyndicate.com/best/centre-backs/serie-b/): 78 players
+- [Best centre backs in the Bundesliga](https://quantedgesyndicate.com/best/centre-backs/bundesliga/): 56 players
+- [Best centre backs in the 2. Bundesliga](https://quantedgesyndicate.com/best/centre-backs/2-bundesliga/): 54 players
+- [Best centre backs in Ligue 1](https://quantedgesyndicate.com/best/centre-backs/ligue-1/): 55 players
+- [Best centre backs in Ligue 2](https://quantedgesyndicate.com/best/centre-backs/ligue-2/): 57 players
+- [Best centre backs in the Eredivisie](https://quantedgesyndicate.com/best/centre-backs/eredivisie/): 47 players
+- [Best centre backs in the Primeira Liga](https://quantedgesyndicate.com/best/centre-backs/primeira-liga/): 57 players
+- [Best centre backs in the Belgian Pro League](https://quantedgesyndicate.com/best/centre-backs/jupiler-pro-league/): 55 players
+- [Best centre backs in the Scottish Premiership](https://quantedgesyndicate.com/best/centre-backs/scottish-premiership/): 39 players
+- [Best left backs and left wing backs in the Premier League](https://quantedgesyndicate.com/best/left-backs/premier-league/): 30 players
+- [Best left backs and left wing backs in the Championship](https://quantedgesyndicate.com/best/left-backs/championship/): 34 players
+- [Best left backs and left wing backs in La Liga](https://quantedgesyndicate.com/best/left-backs/la-liga/): 28 players
+- [Best left backs and left wing backs in Segunda División](https://quantedgesyndicate.com/best/left-backs/segunda-division/): 35 players
+- [Best left backs and left wing backs in Serie A](https://quantedgesyndicate.com/best/left-backs/serie-a/): 26 players
+- [Best left backs and left wing backs in Serie B](https://quantedgesyndicate.com/best/left-backs/serie-b/): 27 players
+- [Best left backs and left wing backs in the Bundesliga](https://quantedgesyndicate.com/best/left-backs/bundesliga/): 19 players
+- [Best left backs and left wing backs in the 2. Bundesliga](https://quantedgesyndicate.com/best/left-backs/2-bundesliga/): 22 players
+- [Best left backs and left wing backs in Ligue 1](https://quantedgesyndicate.com/best/left-backs/ligue-1/): 22 players
+- [Best left backs and left wing backs in Ligue 2](https://quantedgesyndicate.com/best/left-backs/ligue-2/): 16 players
+- [Best left backs and left wing backs in the Eredivisie](https://quantedgesyndicate.com/best/left-backs/eredivisie/): 21 players
+- [Best left backs and left wing backs in the Primeira Liga](https://quantedgesyndicate.com/best/left-backs/primeira-liga/): 21 players
+- [Best left backs and left wing backs in the Belgian Pro League](https://quantedgesyndicate.com/best/left-backs/jupiler-pro-league/): 21 players
+- [Best left backs and left wing backs in the Scottish Premiership](https://quantedgesyndicate.com/best/left-backs/scottish-premiership/): 11 players
+- [Best right backs and right wing backs in the Premier League](https://quantedgesyndicate.com/best/right-backs/premier-league/): 26 players
+- [Best right backs and right wing backs in the Championship](https://quantedgesyndicate.com/best/right-backs/championship/): 31 players
+- [Best right backs and right wing backs in La Liga](https://quantedgesyndicate.com/best/right-backs/la-liga/): 28 players
+- [Best right backs and right wing backs in Segunda División](https://quantedgesyndicate.com/best/right-backs/segunda-division/): 30 players
+- [Best right backs and right wing backs in Serie A](https://quantedgesyndicate.com/best/right-backs/serie-a/): 27 players
+- [Best right backs and right wing backs in Serie B](https://quantedgesyndicate.com/best/right-backs/serie-b/): 26 players
+- [Best right backs and right wing backs in the Bundesliga](https://quantedgesyndicate.com/best/right-backs/bundesliga/): 25 players
+- [Best right backs and right wing backs in the 2. Bundesliga](https://quantedgesyndicate.com/best/right-backs/2-bundesliga/): 19 players
+- [Best right backs and right wing backs in Ligue 1](https://quantedgesyndicate.com/best/right-backs/ligue-1/): 18 players
+- [Best right backs and right wing backs in Ligue 2](https://quantedgesyndicate.com/best/right-backs/ligue-2/): 21 players
+- [Best right backs and right wing backs in the Eredivisie](https://quantedgesyndicate.com/best/right-backs/eredivisie/): 26 players
+- [Best right backs and right wing backs in the Primeira Liga](https://quantedgesyndicate.com/best/right-backs/primeira-liga/): 26 players
+- [Best right backs and right wing backs in the Belgian Pro League](https://quantedgesyndicate.com/best/right-backs/jupiler-pro-league/): 21 players
+- [Best right backs and right wing backs in the Scottish Premiership](https://quantedgesyndicate.com/best/right-backs/scottish-premiership/): 16 players

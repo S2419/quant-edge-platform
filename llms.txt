@@ -1,0 +1,21 @@
+# Quant Edge Syndicate
+
+> Football predictive intelligence. Player and club ratings from 1 to 20, transfer projections with 80% ranges, transfer destination scores and injury risk, each tested on seasons or moves the model had not seen.
+
+Ratings cover 4,378 players and 288 clubs in 15 divisions. Transfer projections cover 14 divisions (not League One) and were tested on 389 moves the model had never seen: 80% ranges held 79% to 85% of outcomes. Destination score was tested on 920 real moves: the club a player actually joined ranked on average 82% of the way up the list. Injury risk covers 7 leagues (Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie), built from 5,133 player-seasons.
+
+## Key pages
+- [Licensing](https://quantedgesyndicate.com/licensing/): what clubs and scouting platforms can license (derived outputs and platform access, not raw data) and how to book a call.
+- [Quant Lab](https://quantedgesyndicate.com/analysis/): research in plain English, each piece tested before publishing, with forecasts scored in public.
+- [January, frozen](https://quantedgesyndicate.com/analysis/january-frozen/): twelve January-realistic attackers frozen with forecasts and 80% ranges, scored in May 2027.
+- [Best players by position](https://quantedgesyndicate.com/best/): 106 pages of 1 to 20 ratings by position and division.
+- [Player cards](https://quantedgesyndicate.com/analysis/player-cards/): every regular outfield player in 15 divisions rated 1 to 20.
+- [Team cards](https://quantedgesyndicate.com/analysis/team-cards/): 288 clubs rated 1 to 20.
+- [Arsenal's left wing](https://quantedgesyndicate.com/analysis/arsenal-left-wing/): a worked example, 120 left wingers filtered to 3.
+
+## Research
+- [What a league move does to a player's shots](https://quantedgesyndicate.com/analysis/what-a-league-move-does-to-shots/)
+- [What actually predicts a footballer's injuries](https://quantedgesyndicate.com/analysis/what-predicts-football-injuries/)
+- [Which football stats actually mean anything](https://quantedgesyndicate.com/analysis/which-football-stats-persist/)
+- [How much of a striker's finishing is real](https://quantedgesyndicate.com/analysis/how-much-finishing-is-real/)
+- [Where will they finish? We scored ourselves](https://quantedgesyndicate.com/analysis/league-forecasts-scored/)
