@@ -130,3 +130,33 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBar);
   else addBar();
 })();
+
+/* Conversion clicks (only sent if the visitor accepted analytics; nothing loads otherwise).
+ * licensing_cta_click: any link to /licensing/, with the page type it came from.
+ * licensing_call_click: the "Book a 20-minute call" button (institutional licence).
+ * scout_pro_checkout_click: the Scout Pro checkout button.
+ * Each carries entry_page, the first page of the visit, so a checkout can be traced to a player or January page. */
+(function () {
+  var ENTRY = 'qes_entry';
+  try { if (!sessionStorage.getItem(ENTRY)) sessionStorage.setItem(ENTRY, location.pathname); } catch (e) {}
+  function entry() { try { return sessionStorage.getItem(ENTRY) || ''; } catch (e) { return ''; } }
+  function kind(p) {
+    var s = (p || '').split('/')[1] || 'home';
+    return s === 'players' ? 'player' : s === 'january' ? 'january' : s === 'best' ? 'best' : s;
+  }
+  function send(name, a) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, {
+      page_type: kind(location.pathname), source_page: location.pathname,
+      entry_page: entry(), entry_type: kind(entry()), link_url: a.href, transport_type: 'beacon'
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('buy.stripe.com/5kQ3cvcPS9hB4lA2dqejK04') >= 0) send('scout_pro_checkout_click', a);   // sp-buy carries this only once the business box is ticked
+    else if (h.indexOf('buy.stripe.com/5kQ7sL5nq51lcS65pCejK03') >= 0) send('licensing_call_click', a);
+    else if (/^(https:\/\/quantedgesyndicate\.com)?\/licensing\/?(#.*)?$/.test(h)) send('licensing_cta_click', a);
+  }, true);
+})();

@@ -27,3 +27,6 @@ Ratings cover 4,378 players and 288 clubs in 15 divisions. Transfer projections 
 - [Which football stats actually mean anything](https://quantedgesyndicate.com/analysis/which-football-stats-persist/)
 - [How much of a striker's finishing is real](https://quantedgesyndicate.com/analysis/how-much-finishing-is-real/)
 - [Where will they finish? We scored ourselves](https://quantedgesyndicate.com/analysis/league-forecasts-scored/)
+
+## Sitemaps
+- https://quantedgesyndicate.com/sitemap-index.xml

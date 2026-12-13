@@ -8,17 +8,17 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate icon" href="/favicon.png">
 <title>Player cards: every player rated 1 to 20 | Quant Edge Syndicate</title>
-<meta name="description" content="4,400 players in 15 divisions, rated 1 to 20 against their position and division, with the real number behind every rating, this season's stats and injury risk.">
+<meta name="description" content="4,378 players in 15 divisions, rated 1 to 20 against their position and division, with the real number behind every rating, this season's stats and injury risk.">
 <link rel="canonical" href="https://quantedgesyndicate.com/analysis/player-cards/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Player cards: every player rated 1 to 20">
-<meta property="og:description" content="4,400 players in 15 divisions, rated 1 to 20 against their position and division, with the real number behind every rating, this season's stats and injury risk.">
+<meta property="og:description" content="4,378 players in 15 divisions, rated 1 to 20 against their position and division, with the real number behind every rating, this season's stats and injury risk.">
 <meta property="og:url" content="https://quantedgesyndicate.com/analysis/player-cards/">
 <meta property="og:image" content="https://quantedgesyndicate.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Player cards: every player rated 1 to 20">
-<meta name="twitter:description" content="4,400 players in 15 divisions, rated 1 to 20 against their position and division, with the real number behind every rating, this season's stats and injury risk.">
+<meta name="twitter:description" content="4,378 players in 15 divisions, rated 1 to 20 against their position and division, with the real number behind every rating, this season's stats and injury risk.">
 <meta name="twitter:image" content="https://quantedgesyndicate.com/og.png">
 <style>
   :root {
@@ -312,7 +312,7 @@
       bottom quarter.</p>
     </div>
     <div class="pc-intro">
-      <p class="lede">4,416 outfield players across 15 divisions. Each rating
+      <p class="lede">4,378 outfield players across 15 divisions. Each rating
       ranks a player against everyone in his position and division who played
       900+ league minutes in 2025/26.</p>
       <ul>
@@ -507,7 +507,8 @@
       hits.sort(function (a, b) { return whole(a[0]) - whole(b[0]) || P[a[0]].n.localeCompare(P[b[0]].n); });
     }
     var cap = (t || L || X || k >= 0) ? 30 : 6;
-    cnt.textContent = hits.length.toLocaleString("en-GB") + " players" +
+    var seen = {}; hits.forEach(function (h) { seen[P[h[0]].id] = 1; });   // a player who moved mid-season has two cards
+    cnt.textContent = Object.keys(seen).length.toLocaleString("en-GB") + " players" +
       (hits.length > cap ? ", showing the first " + cap + (cap === 6 ? ". Search or filter to find anyone." : "") : "");
     res.innerHTML = hits.slice(0, cap).map(function (h) {
       var p = P[h[0]];
