@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics, only after consent: see /consent.js -->
+<script src="/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.png">
+<title>The highest rated League One players, and the Championship question | Quant Edge</title>
+<meta name="description" content="The highest rated League One attackers last season (2025/26), by our ratings, are Tyler Roberts, Kasey Palmer and Aaron Connolly. Whether they are ready...">
+<link rel="canonical" href="https://quantedgesyndicate.com/january/highest-rated-league-one-players/">
+<meta property="og:title" content="The highest rated League One players, and the Championship question | Quant Edge">
+<meta property="og:description" content="The highest rated League One attackers last season (2025/26), by our ratings, are Tyler Roberts, Kasey Palmer and Aaron Connolly. Whether they are ready...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantedgesyndicate.com/january/highest-rated-league-one-players/">
+<meta property="og:image" content="https://quantedgesyndicate.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --bg2: #0c0c0c; --bg3: #141414; --fg: #ffffff; --muted: #9a9a9a; --dim: #6b6b6b;
+    --accent: #a6f000; --border: #1f1f1f; --border-hi: #2c2c2c;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+    color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 99; }
+  .skip:focus { left: 8px; }
+
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .bar .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font: 700 20px var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .bar .logo:hover { text-decoration: none; }
+  .bar .logo img { height: 40px; width: 40px; display: block; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--fg); background: var(--bg3); text-decoration: none; }
+  .bar nav a.cta-mini { color: #000; background: var(--accent); }
+  @media (max-width: 640px) { .bar nav a.hide-s { display: none; } .bar .logo img { height: 34px; width: 34px; } .bar .logo { font-size: 17px; } }
+
+  .hero { position: relative; padding: 56px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -60px 0 auto; height: 560px; pointer-events: none; z-index: -1;
+    background: radial-gradient(600px 340px at 78% 30%, rgba(166,240,0,.12), transparent 70%); }
+  .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font: 700 clamp(38px, 6.4vw, 68px)/0.95 var(--cond); letter-spacing: -.01em; margin: 0 0 14px; text-transform: uppercase; max-width: 900px; }
+  .h1-sub { font: 600 clamp(22px, 3.2vw, 32px)/1.1 var(--cond); text-transform: uppercase; color: var(--accent); margin: 0 0 22px; letter-spacing: .01em; }
+  .lede { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 { font: 700 clamp(28px, 4vw, 40px)/1 var(--cond); text-transform: uppercase; margin: 0 0 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .stat .n { font: 700 46px/1 var(--cond); color: var(--accent); margin: 0 0 6px; }
+  .stat h3 { font-size: 17px; margin: 0 0 6px; }
+  .stat p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .example { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; display: grid; gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  @media (max-width: 760px) { .example { grid-template-columns: 1fr; } }
+  .funnel { display: flex; align-items: baseline; gap: 14px; font: 700 64px/1 var(--cond); }
+  .funnel .arrow { color: var(--dim); font-size: 40px; }
+  .funnel .to { color: var(--accent); }
+  .funnel small { display: block; font: 600 13px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .example p { color: var(--muted); margin: 0 0 10px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .box { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .box h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 0 0 12px; }
+  .box.no h3 { color: var(--muted); }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 0 0 10px; color: var(--muted); }
+  .box li b { color: var(--fg); font-weight: 600; }
+
+  form { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; max-width: 620px; display: grid; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input { background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--fg); font-size: 16px; padding: 12px; min-height: 46px; }
+  input:focus { border-color: var(--accent); outline: none; }
+  .hp { position: absolute; left: -9999px; }
+  .fine { color: var(--dim); font-size: 13px; margin: 0; }
+  button.btn { border: 0; cursor: pointer; justify-self: start; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+
+  .crumb { color: var(--dim); font-size: 13px; margin: 26px 0 0; }
+  .crumb a { color: var(--muted); }
+  .note { color: var(--muted); max-width: 760px; }
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-hi); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; background: var(--bg2); position: sticky; top: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hi { color: var(--accent); font-weight: 700; }
+  .leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .leaders .box ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  .leaders .box li b { color: var(--fg); }
+  .cta { background: var(--bg2); border: 1px solid var(--accent); border-radius: 12px; padding: 20px 22px; }
+  .hub h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 22px 0 8px; }
+  .hub ul { margin: 0; padding-left: 18px; columns: 2; } @media (max-width: 640px) { .hub ul { columns: 1; } }
+  blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 0 4px 18px; color: var(--fg); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The highest rated League One players, and the Championship question", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "publisher": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "mainEntityOfPage": "https://quantedgesyndicate.com/january/highest-rated-league-one-players/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Quant Edge Syndicate, home"><img src="/qes_logo.png" alt="" width="40" height="40">Quant Edge</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="/analysis/player-cards/">Players</a>
+      <a class="hide-s" href="/analysis/team-cards/">Teams</a>
+      <a class="hide-s" href="/analysis/">Quant Lab</a>
+      <a class="cta-mini" href="/licensing/">Licensing</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> / <a href="/january/">January</a> / The highest rated League One players, and the Championship question</p>
+<div class="hero" style="padding-top:28px"><p class="eyebrow">Frozen 13 December 2026 &middot; scored in May 2027</p>
+<h1>The highest rated League One players, and the Championship question</h1>
+<p class="lede">The highest rated League One attackers last season (2025/26), by our ratings, are Tyler Roberts, Kasey Palmer and Aaron Connolly. Whether they are ready for the Championship is not something we have tested yet, so we do not claim it: thirty names, frozen on 13 December 2026, scored in May.</p></div>
+<section aria-labelledby="list"><h2 id="list">The list</h2><h3>Attackers</h3><div class='tw'><table><thead><tr><th class='n'>#</th><th>Player</th><th>Club</th><th class='n'>Average rating on measures that carry over</th><th>Top three ratings (1 to 20)</th></tr></thead><tbody><tr><td class='n'>1</td><td><a href='/players/tyler-roberts/'>Tyler Roberts</a></td><td>Mansfield Town</td><td class='n'>15.9</td><td>Wins fouls 20, Dribbling 19, Involvement 18</td></tr><tr><td class='n'>2</td><td><a href='/players/kasey-palmer/'>Kasey Palmer</a></td><td>Luton</td><td class='n'>15.8</td><td>Involvement 20, Creativity 19, Shooting 17</td></tr><tr><td class='n'>3</td><td><a href='/players/aaron-connolly/'>Aaron Connolly</a></td><td>Leyton Orient</td><td class='n'>15.4</td><td>Shooting 20, Final ball 19, Wins fouls 19</td></tr><tr><td class='n'>4</td><td><a href='/players/jordan-clark/'>Jordan Clark</a></td><td>Luton</td><td class='n'>15.1</td><td>Involvement 20, Dribbling 18, Discipline 17</td></tr><tr><td class='n'>5</td><td><a href='/players/gideon-kodua/'>Gideon Kodua</a></td><td>Luton</td><td class='n'>14.2</td><td>Discipline 18, Wins fouls 16, Duels 15</td></tr><tr><td class='n'>6</td><td><a href='/players/bobby-pointon/'>Bobby Pointon</a></td><td>Bradford</td><td class='n'>14.0</td><td>Creativity 18, Involvement 18, Duels 15</td></tr><tr><td class='n'>7</td><td><a href='/players/rhys-oates/'>Rhys Oates</a></td><td>Mansfield Town</td><td class='n'>13.4</td><td>Dribbling 20, Shooting 19, Creativity 16</td></tr><tr><td class='n'>8</td><td><a href='/players/stephen-humphrys/'>Stephen Humphrys</a></td><td>Bradford</td><td class='n'>13.2</td><td>Discipline 20, Dribbling 19, Shooting 18</td></tr><tr><td class='n'>9</td><td><a href='/players/isaiah-jones/'>Isaiah Jones</a></td><td>Luton</td><td class='n'>13.0</td><td>Duels 20, Involvement 19, Wins fouls 19</td></tr><tr><td class='n'>10</td><td><a href='/players/akeel-higgins/'>Akeel Higgins</a></td><td>Wigan</td><td class='n'>13.0</td><td>Dribbling 18, Discipline 18, Duels 15</td></tr></tbody></table></div><h3>Midfielders</h3><div class='tw'><table><thead><tr><th class='n'>#</th><th>Player</th><th>Club</th><th class='n'>Average rating on measures that carry over</th><th>Top three ratings (1 to 20)</th></tr></thead><tbody><tr><td class='n'>1</td><td><a href='/players/lewis-wing/'>Lewis Wing</a></td><td>Reading</td><td class='n'>15.2</td><td>Involvement 20, Final ball 19, Interceptions 19</td></tr><tr><td class='n'>2</td><td><a href='/players/caolan-boyd-munce/'>Caolan Boyd-Munce</a></td><td>Wycombe</td><td class='n'>15.2</td><td>Interceptions 20, Tackles made 19, Duels 17</td></tr><tr><td class='n'>3</td><td><a href='/players/cameron-humphreys-326763/'>Cameron Humphreys</a></td><td>Huddersfield</td><td class='n'>14.0</td><td>Tackles made 20, Wins fouls 20, Creativity 19</td></tr><tr><td class='n'>4</td><td><a href='/players/armando-quitirna/'>Armando Quitirna</a></td><td>Wycombe</td><td class='n'>13.9</td><td>Goal threat 20, Dribbling 20, Wins fouls 19</td></tr><tr><td class='n'>5</td><td><a href='/players/oliver-norwood/'>Oliver Norwood</a></td><td>Stockport County</td><td class='n'>13.6</td><td>Creativity 20, Final ball 20, Involvement 20</td></tr><tr><td class='n'>6</td><td><a href='/players/hakeem-odoffin/'>Hakeem Odoffin</a></td><td>Luton</td><td class='n'>13.5</td><td>Interceptions 20, Duels 20, Wins fouls 18</td></tr><tr><td class='n'>7</td><td><a href='/players/james-tilley/'>James Tilley</a></td><td>AFC Wimbledon</td><td class='n'>13.5</td><td>Discipline 19, Tackles made 18, Shooting 17</td></tr><tr><td class='n'>8</td><td><a href='/players/ethon-archer/'>Ethon Archer</a></td><td>Bromley</td><td class='n'>13.5</td><td>Creativity 19, Dribbling 19, Goal threat 18</td></tr><tr><td class='n'>9</td><td><a href='/players/charles-webster/'>Charles Webster</a></td><td>Burton Albion</td><td class='n'>13.3</td><td>Shooting 20, Goal threat 19, Dribbling 18</td></tr><tr><td class='n'>10</td><td><a href='/players/bradley-ibrahim/'>Bradley Ibrahim</a></td><td>Plymouth</td><td class='n'>13.0</td><td>Goal threat 18, Dribbling 18, Tackles made 17</td></tr></tbody></table></div><h3>Defenders</h3><div class='tw'><table><thead><tr><th class='n'>#</th><th>Player</th><th>Club</th><th class='n'>Average rating on measures that carry over</th><th>Top three ratings (1 to 20)</th></tr></thead><tbody><tr><td class='n'>1</td><td><a href='/players/radinio-balker/'>Radinio Balker</a></td><td>Huddersfield</td><td class='n'>13.8</td><td>Discipline 20, Interceptions 18, Duels 17</td></tr><tr><td class='n'>2</td><td><a href='/players/carl-johnston/'>Carl Johnston</a></td><td>Peterborough</td><td class='n'>13.6</td><td>Discipline 19, Interceptions 18, Creativity 17</td></tr><tr><td class='n'>3</td><td><a href='/players/alex-hartridge/'>Alex Hartridge</a></td><td>Plymouth</td><td class='n'>13.5</td><td>Interceptions 17, Discipline 16, Creativity 15</td></tr><tr><td class='n'>4</td><td><a href='/players/harley-mills/'>Harley Mills</a></td><td>Peterborough</td><td class='n'>13.2</td><td>Dribbling 20, Creativity 19, Involvement 18</td></tr><tr><td class='n'>5</td><td><a href='/players/tennai-watson/'>Tennai Watson</a></td><td>Bromley</td><td class='n'>13.0</td><td>Tackles made 19, Dribbling 18, Interceptions 16</td></tr><tr><td class='n'>6</td><td><a href='/players/ethan-pye/'>Ethan Pye</a></td><td>Stockport County</td><td class='n'>12.6</td><td>Involvement 19, Interceptions 19, Tackles made 16</td></tr><tr><td class='n'>7</td><td><a href='/players/joseph-johnson/'>Joseph Johnson</a></td><td>Luton</td><td class='n'>12.6</td><td>Tackles made 19, Creativity 17, Dribbling 16</td></tr><tr><td class='n'>8</td><td><a href='/players/thomas-o-connor/'>Thomas O&#x27;Connor</a></td><td>Peterborough</td><td class='n'>12.5</td><td>Involvement 20, Creativity 18, Dribbling 15</td></tr><tr><td class='n'>9</td><td><a href='/players/finley-burns/'>Finley Burns</a></td><td>Wigan</td><td class='n'>12.5</td><td>Interceptions 20, Tackles made 17, Involvement 16</td></tr><tr><td class='n'>10</td><td><a href='/players/jack-grimmer/'>Jack Grimmer</a></td><td>Wycombe</td><td class='n'>12.4</td><td>Discipline 20, Final ball 17, Creativity 16</td></tr></tbody></table></div>
+<p class="fine">Ratings rank a player against his position in League One in 2025/26. No forecast and no injury risk: League One is rated but not projected, and injury risk does not cover it. Model output only, not reported interest, links or advice to any club.</p></section>
+<section aria-labelledby="how"><h2 id="how">How we picked</h2><p class="note">Every League One outfield player with 900+ league minutes in 2025/26 who is still at a League One club, grouped as attackers, midfielders and defenders. Each is ranked by his average rating on the measures that carry over from season to season for his group (holds or partly holds, tested on about 7,000 cases). Top ten per group. <b>What this is not:</b> a projection. League One failed our projection test, so we publish no forecast for League One players, and the step up to the Championship is a separate test we have not run yet.</p></section>
+<section aria-labelledby="score"><h2 id="score">How it will be scored</h2><p class="note">At the end of 2026/27 we report each player's ratings on the same measures. The list passes in a group if its ten keep a higher average rating than the median League One player in that group; we expect some fall back, because top ratings in one season tend to. For anyone who moves up, we publish his Championship ratings on a separate line. The frozen list is kept with a fingerprint (sha256 437be1a51a3a6ac0) so it cannot be changed after the fact.</p></section>
+<section><div class="cta"><p class="note">Clubs can license ratings and club shortlists: <a href='/licensing/'>see licensing</a>. More January lists: <a href="/january/">all January pages</a>. Every player rated: <a href="/players/">player pages</a>. Method: <a href="/analysis/what-a-league-move-does-to-shots/">What a league move does to a player's shots</a>.</p></div></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/players/">Players</a>
+    <a href="/january/">January lists</a>
+    <a href="/best/">Best players by position</a>
+    <a href="/analysis/player-cards/">Player cards</a>
+    <a href="/analysis/team-cards/">Team cards</a>
+    <a href="/analysis/">Quant Lab</a>
+    <a href="/licensing/">Licensing</a>
+    <a href="/legal.html">Legal</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <p>&copy; 2026 Quant Edge Syndicate</p>
+  </div>
+</footer>
+</body>
+</html>

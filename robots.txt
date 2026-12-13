@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://quantedgesyndicate.com/sitemap.xml
+Sitemap: https://quantedgesyndicate.com/sitemap-index.xml

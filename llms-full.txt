@@ -13,6 +13,14 @@ Ratings cover 4,378 players and 288 clubs in 15 divisions. Transfer projections 
 - [Team cards](https://quantedgesyndicate.com/analysis/team-cards/): 288 clubs rated 1 to 20.
 - [Arsenal's left wing](https://quantedgesyndicate.com/analysis/arsenal-left-wing/): a worked example, 120 left wingers filtered to 3.
 
+## Players and January (added 2026-12-13)
+- [Player pages](https://quantedgesyndicate.com/players/): one page per player, 4,378 players in 15 divisions: ratings 1 to 20 against position and division, a tested shots forecast where one exists, injury risk in 7 leagues, and the three best-fit clubs by destination score.
+- [January lists](https://quantedgesyndicate.com/january/): frozen lists scored in May 2027.
+- [Who should Arsenal sign in January](https://quantedgesyndicate.com/january/who-should-arsenal-sign/): three names per attacking role, frozen with a date.
+- [The best left wingers available in January](https://quantedgesyndicate.com/january/best-left-wingers-available/): ten names from a rule written before any name was drawn.
+- [The highest rated League One players](https://quantedgesyndicate.com/january/highest-rated-league-one-players/): thirty names; the step up to the Championship is not tested and not claimed.
+- [Championship strikers with the highest shots forecast](https://quantedgesyndicate.com/january/championship-strikers-for-the-premier-league/): ten names; no Premier League number, because that step is not calibrated.
+
 ## Research
 - [What a league move does to a player's shots](https://quantedgesyndicate.com/analysis/what-a-league-move-does-to-shots/)
 - [What actually predicts a footballer's injuries](https://quantedgesyndicate.com/analysis/what-predicts-football-injuries/)
@@ -128,3 +136,6 @@ Ratings cover 4,378 players and 288 clubs in 15 divisions. Transfer projections 
 - [Best right backs and right wing backs in the Primeira Liga](https://quantedgesyndicate.com/best/right-backs/primeira-liga/): 26 players
 - [Best right backs and right wing backs in the Belgian Pro League](https://quantedgesyndicate.com/best/right-backs/jupiler-pro-league/): 21 players
 - [Best right backs and right wing backs in the Scottish Premiership](https://quantedgesyndicate.com/best/right-backs/scottish-premiership/): 16 players
+
+## Sitemaps
+- https://quantedgesyndicate.com/sitemap-index.xml

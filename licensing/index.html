@@ -97,7 +97,7 @@
   footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
   footer a { color: var(--muted); margin-right: 14px; }
 </style>
-</head>
+<!-- qe:css --><style>.qe-answer{border:1px solid var(--accent);border-radius:12px;padding:16px 20px;margin:22px 0}.qe-answer p{margin:0 0 10px}.qe-answer table{margin-top:6px}.qe-faq h3{font-size:17px;margin:18px 0 4px}.qe-faq p{color:var(--muted);max-width:760px;margin:0}</style><!-- /qe:css --><!-- qe:ld --><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Licensing | Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/licensing/", "dateModified": "2026-12-13", "publisher": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "about": "Licensed football player ratings, forecasts, destination scores and injury risk"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What can I license?", "acceptedAnswer": {"@type": "Answer", "text": "Derived outputs: player and club ratings, forecasts with 80% ranges, destination scores and injury risk, as described on this page."}}, {"@type": "Question", "name": "Do you sell raw data?", "acceptedAnswer": {"@type": "Answer", "text": "No. We license our own model outputs only, not fixtures, scores, line-ups, injury news, xG, photos, badges or odds."}}, {"@type": "Question", "name": "Who is Scout Pro for?", "acceptedAnswer": {"@type": "Answer", "text": "Scouts and analysts buying for their business: one seat, for internal professional use, through our tool. Businesses only."}}, {"@type": "Question", "name": "How were the outputs tested?", "acceptedAnswer": {"@type": "Answer", "text": "Each on data the model had not seen: forecasts on 389 held-out moves, destination score on 920 real moves, injury risk on a held-out season. See the table above."}}]}]}</script><!-- /qe:ld --></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
@@ -156,7 +156,7 @@
         })();
       </script>
     </div>
-  </div>
+  </div><!-- qe:answer --><div class='qe-answer'><p><b>In short.</b> Quant Edge licenses derived football outputs, not raw data: player ratings 1 to 20 for 4,378 players and 288 clubs in 15 divisions, shots forecasts with 80% ranges in 14 divisions, destination scores, and injury risk in 7 leagues. Clubs and platforms take a licence; individual scouts and analysts working for a business take Scout Pro.</p><div class='tw'><table><tbody><tr><td>Players rated</td><td class='n'>4,378</td></tr><tr><td>Clubs rated</td><td class='n'>288</td></tr><tr><td>Divisions</td><td class='n'>15</td></tr><tr><td>Divisions with forecasts</td><td class='n'>14 (not League One)</td></tr><tr><td>Leagues with injury risk</td><td class='n'>7</td></tr></tbody></table></div><p style='margin-top:12px'><b>How it was tested.</b></p><div class='tw'><table><thead><tr><th>What</th><th>Tested on</th><th>Result</th></tr></thead><tbody><tr><td>Ratings, 1 to 20</td><td>about 7,000 cases of the same player in two seasons running</td><td>each measure labelled holds, partly holds or mostly this season</td></tr><tr><td>Shots forecasts</td><td>389 moves the model had never seen</td><td>80% ranges held between 79% and 85% of outcomes</td></tr><tr><td>Destination score</td><td>920 real moves</td><td>the club a player joined ranked on average 82% of the way up the list</td></tr><tr><td>Injury risk</td><td>1,709 player-seasons from a season the model had not seen</td><td>6.1% better than each league&#x27;s average rate; modest, and it underrates the most injury-prone</td></tr></tbody></table></div></div><!-- /qe:answer -->
 
   <section aria-labelledby="what">
     <div class="wrap">
@@ -239,11 +239,13 @@
       </form>
     </div>
   </section>
-</main>
+<!-- qe:faq --><section class='qe-faq' aria-labelledby='faq'><div class=wrap><h2 id='faq'>Questions</h2><h3>What can I license?</h3><p>Derived outputs: player and club ratings, forecasts with 80% ranges, destination scores and injury risk, as described on this page.</p><h3>Do you sell raw data?</h3><p>No. We license our own model outputs only, not fixtures, scores, line-ups, injury news, xG, photos, badges or odds.</p><h3>Who is Scout Pro for?</h3><p>Scouts and analysts buying for their business: one seat, for internal professional use, through our tool. Businesses only.</p><h3>How were the outputs tested?</h3><p>Each on data the model had not seen: forecasts on 389 held-out moves, destination score on 920 real moves, injury risk on a held-out season. See the table above.</p></div></section><!-- /qe:faq --></main>
 
 <footer>
   <div class="wrap">
-    <a href="/analysis/player-cards/">Player cards</a>
+    <!-- qe:foot --><a href="/players/">Players</a>
+    <a href="/january/">January lists</a>
+    <!-- /qe:foot --><a href="/analysis/player-cards/">Player cards</a>
     <a href="/analysis/team-cards/">Team cards</a>
     <a href="/analysis/">Quant Lab</a>
     <a href="/legal.html">Legal</a>

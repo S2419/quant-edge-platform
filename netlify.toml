@@ -4,3 +4,35 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Stage 1 SEO (local, held): one public address. The Netlify subdomain served a full
+# duplicate of the site with a 200; send it to the real domain, path kept.
+[[redirects]]
+  from = "https://quant-edge-syndicate.netlify.app/*"
+  to = "https://quantedgesyndicate.com/:splat"
+  status = 301
+  force = true
+
+# Canonicals as headers for pages whose content is not to be edited (ledger, legal, proof).
+[[headers]]
+  for = "/ledger.html"
+  [headers.values]
+    Link = "<https://quantedgesyndicate.com/ledger.html>; rel=\"canonical\""
+[[headers]]
+  for = "/legal.html"
+  [headers.values]
+    Link = "<https://quantedgesyndicate.com/legal.html>; rel=\"canonical\""
+[[headers]]
+  for = "/proof.html"
+  [headers.values]
+    Link = "<https://quantedgesyndicate.com/proof.html>; rel=\"canonical\""
+
+# Post-payment pages: never in search results.
+[[headers]]
+  for = "/success.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/licensing/thanks/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
