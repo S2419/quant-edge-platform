@@ -36,3 +36,9 @@
   for = "/licensing/thanks/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Step Up Checker snapshot files: data for the tool, not pages.
+[[headers]]
+  for = "/tools/step-up-checker/*.json"
+  [headers.values]
+    X-Robots-Tag = "noindex"

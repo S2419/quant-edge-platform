@@ -21,6 +21,11 @@ Ratings cover 4,378 players and 288 clubs in 15 divisions. Transfer projections 
 - [The highest rated League One players](https://quantedgesyndicate.com/january/highest-rated-league-one-players/): thirty names; the step up to the Championship is not tested and not claimed.
 - [Championship strikers with the highest shots forecast](https://quantedgesyndicate.com/january/championship-strikers-for-the-premier-league/): ten names; no Premier League number, because that step is not calibrated.
 
+## Free tool: Step Up Checker
+- [Step Up Checker](https://quantedgesyndicate.com/tools/step-up-checker/): will a second division player produce one division up? Pick one player from the Championship, Serie B, 2. Bundesliga, Ligue 2 or Segunda División (1,585 players, 2025/26, 900+ league minutes) and see his ratings 1 to 20, his three best-fit clubs in the division above by destination score, and, for Serie B, 2. Bundesliga, Ligue 2 and Segunda División, a projection of shots and goals plus assists per 90 at a typical club in the division above, with an 80% range.
+- Tested: projections on 389 moves the model had never seen (80% ranges held 79% to 85% of outcomes), 23 of them on these four step ups (83% for shots, 78% for goals plus assists: a small sample). Destination score on 920 real moves (the club joined ranked on average 82% of the way up the list). Injury risk modelled from 5,133 player seasons.
+- Limits: no Premier League projection for Championship players, because that step has not passed our test; they get ratings and, for most, best-fit clubs (344 of 394) and injury risk (348 of 394). Injury risk covers 7 leagues only, so none is shown for Serie B, 2. Bundesliga, Ligue 2 or Segunda División players. Projections are for attackers and midfielders only. League One is coming after our step up test (no projection, destination score or injury risk). League Two is not rated. Model output only, built from 2025/26; not reported interest or advice.
+
 ## Research
 - [What a league move does to a player's shots](https://quantedgesyndicate.com/analysis/what-a-league-move-does-to-shots/)
 - [What actually predicts a footballer's injuries](https://quantedgesyndicate.com/analysis/what-predicts-football-injuries/)

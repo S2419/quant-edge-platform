@@ -1,0 +1,108 @@
+/* Step Up Checker: reads the precomputed snapshot for one division and shows one player's result.
+ * Built by step_up_checker.py, which copies this file to /tools/step-up-checker/app.js.
+ * No result URLs: the page address never changes, so there is nothing per player to index. */
+(function () {
+  var divSel = document.getElementById('su-div'), plSel = document.getElementById('su-player');
+  var out = document.getElementById('su-result'), mail = document.getElementById('su-email');
+  if (!divSel || !plSel || !out) return;
+  var data = null, cache = {};
+  var POS = { Attacker: 'attackers', Midfielder: 'midfielders', Defender: 'defenders' };
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function f2(x) { return Number(x).toFixed(2); }
+  function why(x) { var t = x.replace(/^INSUFFICIENT_DATA: /, ''); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function track(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params); }
+  function hideMail() { if (mail) mail.hidden = true; }
+
+  divSel.addEventListener('change', function () {
+    out.innerHTML = ''; hideMail();
+    plSel.innerHTML = ''; plSel.disabled = true;
+    var key = divSel.value;
+    if (!key) { plSel.innerHTML = '<option value="">Choose a division first</option>'; return; }
+    if (key === 'league-one') {
+      plSel.innerHTML = '<option value="">Not available yet</option>';
+      out.innerHTML = '<p><b>League One: coming after our step up test.</b> A Championship projection is not yet available for ' +
+        'League One players. Our projections cover 14 divisions and League One is not one of them, so we show no League One ' +
+        'projection, destination score or injury risk until the test is done and published. Their 2025/26 ratings are on the ' +
+        '<a href="/players/">player pages</a>.</p>';
+      return;
+    }
+    plSel.innerHTML = '<option value="">Loading players</option>';
+    var go = function (d) {
+      data = d;
+      var groups = {}, order = [];
+      d.players.forEach(function (p, i) {
+        if (!groups[p.c]) { groups[p.c] = []; order.push(p.c); }
+        groups[p.c].push('<option value="' + i + '">' + esc(p.n) + ' (' + esc(p.p) + ')</option>');
+      });
+      plSel.innerHTML = '<option value="">Choose a player (' + d.players.length + ')</option>' +
+        order.map(function (c) { return '<optgroup label="' + esc(c) + '">' + groups[c].join('') + '</optgroup>'; }).join('');
+      plSel.disabled = false;
+    };
+    if (cache[key]) return go(cache[key]);
+    fetch('/tools/step-up-checker/' + key + '.json').then(function (r) { return r.json(); })
+      .then(function (d) { cache[key] = d; if (divSel.value === key) go(d); })
+      .catch(function () { plSel.innerHTML = '<option value="">Could not load the players, please try again</option>'; });
+  });
+
+  plSel.addEventListener('change', function () {
+    if (!data || plSel.value === '') { out.innerHTML = ''; hideMail(); return; }
+    var p = data.players[+plSel.value], d = data, pos = POS[p.g] || 'players';
+    var h = '<h3>' + esc(p.n) + '</h3><p class="fine">' + esc(p.p.charAt(0).toUpperCase() + p.p.slice(1)) + ', ' + esc(p.c) + ', ' +
+      d.the_div + esc(d.div) + ' 2025/26, ' + p.m.toLocaleString('en-GB') + ' league minutes</p>';
+    var THE = { 'Premier League': 1, 'Championship': 1, 'Eredivisie': 1, 'Scottish Premiership': 1, 'Premiership': 1, 'Jupiler Pro League': 1, 'Primeira Liga': 1 };
+    if (p.mv) h += '<p class="fine">' + (p.mv[2] ? esc(p.mv[0]) + ' now play in ' + (THE[p.mv[1]] ? 'the ' : '') + esc(p.mv[1]) + '.'
+      : 'He has moved to ' + esc(p.mv[0]) + ' (' + esc(p.mv[1]) + ') since 2025/26.') +
+      ' The numbers below are still worked out from 2025/26.</p>';
+    h += '<h4>Ratings, 1 to 20 against ' + pos + ' in ' + d.the_div + esc(d.div) + '</h4><div class="tw"><table><thead><tr><th>Measure</th>' +
+      '<th class="n">Rating</th></tr></thead><tbody>' +
+      p.r.map(function (x) { return '<tr><td>' + esc(d.attrs[x[0]]) + '</td><td class="n">' + x[1] + '</td></tr>'; }).join('') +
+      '</tbody></table></div>';
+    h += '<h4>Projection at a typical ' + esc(d.to) + ' club</h4>';
+    if (p.pr.x) {
+      h += '<p>' + (p.pr.x === 'championship step'
+        ? 'No projection: the step from the Championship to the Premier League has not passed our test, so we publish no ' +
+          'Premier League number for Championship players.'
+        : p.pr.x.indexOf('attackers and midfielders') === 0
+        ? 'No projection: our projections are tested on attackers and midfielders only.'
+        : 'No projection: INSUFFICIENT_DATA. ' + esc(why(p.pr.x)) + '.') + '</p>';
+    } else {
+      h += '<p>Shots per 90 minutes: <b>' + f2(p.pr.s[0]) + '</b> (80% range ' + f2(p.pr.s[1]) + ' to ' + f2(p.pr.s[2]) + '), more than ' +
+        p.pr.sp + '% of ' + esc(d.to) + ' ' + pos + ' managed in 2025/26.</p>' +
+        '<p>Goals plus assists per 90 minutes: <b>' + f2(p.pr.g[0]) + '</b> (80% range ' + f2(p.pr.g[1]) + ' to ' + f2(p.pr.g[2]) + '), more than ' +
+        p.pr.gp + '% of ' + esc(d.to) + ' ' + pos + ' managed in 2025/26.</p>';
+    }
+    h += '<h4>Best-fit clubs in ' + d.the_to + esc(d.to) + '</h4>';
+    if (p.d.x) {
+      h += '<p>No destination scores: INSUFFICIENT_DATA. ' + esc(why(p.d.x)) + '.</p>';
+    } else {
+      h += '<div class="tw"><table><thead><tr><th>Club</th><th class="n">Destination score</th></tr></thead><tbody>' +
+        p.d.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td class="n">' + f2(x[1]) + '</td></tr>'; }).join('') +
+        '</tbody></table></div>';
+    }
+    h += '<h4>Injury risk</h4>';
+    h += p.j ? '<p>A <b>' + p.j[0] + '%</b> chance of missing five or more games injured in 2026/27, against ' + p.j[1] +
+      '% typical for the Championship.</p>'
+      : (d.div === 'Championship'
+        ? '<p>Not shown: INSUFFICIENT_DATA. We have no injury risk score for him for 2026/27.</p>'
+        : '<p>Not shown: our injury risk covers 7 leagues only, and ' + d.the_div + esc(d.div) + ' is not one of them.</p>');
+    if (p.u) h += '<p><a href="/players/' + esc(p.u) + '/">' + esc(p.n) + ': full player page</a></p>';
+    h += '<p class="fine">Model output only, not reported interest or advice. Shortlists by club and role, with injury risk scores, ' +
+      'are available to licensees: <a href="/licensing/">see licensing</a>.</p>';
+    out.innerHTML = h;
+    if (mail) {
+      document.getElementById('su-e-player').value = p.n + ' (' + p.i + ')';
+      document.getElementById('su-e-div').value = d.div;
+      document.getElementById('su-e-pos').value = p.p;
+      mail.querySelector('p b').nextSibling.textContent = ' leave a work email and we will send you the full shortlist for ' +
+        p.p + 's in ' + d.the_div + d.div + '.';
+      mail.hidden = false;
+    }
+    track('step_up_check', { division: d.div, position: p.p });
+  });
+
+  if (mail) mail.addEventListener('submit', function () { track('step_up_email_submit', { division: document.getElementById('su-e-div').value }); });
+})();

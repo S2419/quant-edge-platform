@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics, only after consent: see /consent.js -->
+<script src="/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.png">
+<title>Step Up Checker: will a player produce one division up? | Quant Edge</title>
+<meta name="description" content="Free tool. Pick a Championship, Serie B, 2. Bundesliga, Ligue 2 or Segunda División player: ratings, the best-fit clubs one division up and, outside the Championship, a tested projection with an 80% range.">
+<link rel="canonical" href="https://quantedgesyndicate.com/tools/step-up-checker/">
+<meta property="og:title" content="Step Up Checker: will a player produce one division up? | Quant Edge">
+<meta property="og:description" content="Free tool. Pick a Championship, Serie B, 2. Bundesliga, Ligue 2 or Segunda División player: ratings, the best-fit clubs one division up and, outside the Championship, a tested projection with an 80% range.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantedgesyndicate.com/tools/step-up-checker/">
+<meta property="og:image" content="https://quantedgesyndicate.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --bg2: #0c0c0c; --bg3: #141414; --fg: #ffffff; --muted: #9a9a9a; --dim: #6b6b6b;
+    --accent: #a6f000; --border: #1f1f1f; --border-hi: #2c2c2c;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+    color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 99; }
+  .skip:focus { left: 8px; }
+
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .bar .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font: 700 20px var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .bar .logo:hover { text-decoration: none; }
+  .bar .logo img { height: 40px; width: 40px; display: block; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--fg); background: var(--bg3); text-decoration: none; }
+  .bar nav a.cta-mini { color: #000; background: var(--accent); }
+  @media (max-width: 640px) { .bar nav a.hide-s { display: none; } .bar .logo img { height: 34px; width: 34px; } .bar .logo { font-size: 17px; } }
+
+  .hero { position: relative; padding: 56px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -60px 0 auto; height: 560px; pointer-events: none; z-index: -1;
+    background: radial-gradient(600px 340px at 78% 30%, rgba(166,240,0,.12), transparent 70%); }
+  .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font: 700 clamp(38px, 6.4vw, 68px)/0.95 var(--cond); letter-spacing: -.01em; margin: 0 0 14px; text-transform: uppercase; max-width: 900px; }
+  .h1-sub { font: 600 clamp(22px, 3.2vw, 32px)/1.1 var(--cond); text-transform: uppercase; color: var(--accent); margin: 0 0 22px; letter-spacing: .01em; }
+  .lede { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 { font: 700 clamp(28px, 4vw, 40px)/1 var(--cond); text-transform: uppercase; margin: 0 0 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .stat .n { font: 700 46px/1 var(--cond); color: var(--accent); margin: 0 0 6px; }
+  .stat h3 { font-size: 17px; margin: 0 0 6px; }
+  .stat p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .example { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; display: grid; gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  @media (max-width: 760px) { .example { grid-template-columns: 1fr; } }
+  .funnel { display: flex; align-items: baseline; gap: 14px; font: 700 64px/1 var(--cond); }
+  .funnel .arrow { color: var(--dim); font-size: 40px; }
+  .funnel .to { color: var(--accent); }
+  .funnel small { display: block; font: 600 13px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .example p { color: var(--muted); margin: 0 0 10px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .box { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .box h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 0 0 12px; }
+  .box.no h3 { color: var(--muted); }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 0 0 10px; color: var(--muted); }
+  .box li b { color: var(--fg); font-weight: 600; }
+
+  form { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; max-width: 620px; display: grid; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input { background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--fg); font-size: 16px; padding: 12px; min-height: 46px; }
+  input:focus { border-color: var(--accent); outline: none; }
+  .hp { position: absolute; left: -9999px; }
+  .fine { color: var(--dim); font-size: 13px; margin: 0; }
+  button.btn { border: 0; cursor: pointer; justify-self: start; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+
+  .crumb { color: var(--dim); font-size: 13px; margin: 26px 0 0; }
+  .crumb a { color: var(--muted); }
+  .note { color: var(--muted); max-width: 760px; }
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-hi); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; background: var(--bg2); position: sticky; top: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hi { color: var(--accent); font-weight: 700; }
+  .leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .leaders .box ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  .leaders .box li b { color: var(--fg); }
+  .cta { background: var(--bg2); border: 1px solid var(--accent); border-radius: 12px; padding: 20px 22px; }
+  .hub h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 22px 0 8px; }
+  .hub ul { margin: 0; padding-left: 18px; columns: 2; } @media (max-width: 640px) { .hub ul { columns: 1; } }
+  blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 0 4px 18px; color: var(--fg); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://quantedgesyndicate.com/tools/step-up-checker/", "name": "Step Up Checker", "dateModified": "2026-12-15", "description": "Free tool: ratings, best-fit clubs one division up and, for four step ups, a tested projection for second division players.", "publisher": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://quantedgesyndicate.com/"}, {"@type": "ListItem", "position": 2, "name": "Step Up Checker", "item": "https://quantedgesyndicate.com/tools/step-up-checker/"}]}]}</script>
+<style>
+  .su-form { display: grid; gap: 12px; max-width: 560px; }
+  .su-form label, .su-email label { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+  .su-form select, .su-email input { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-hi);
+    background: var(--bg2); color: var(--fg); width: 100%; max-width: 100%; }
+  .su-result { margin-top: 18px; max-width: 760px; }
+  .su-result:empty { display: none; }
+  .su-result h3 { font: 700 26px var(--cond); text-transform: uppercase; margin: 0 0 4px; }
+  .su-result h4 { margin: 18px 0 8px; font-size: 16px; }
+  .su-result p { color: var(--muted); margin: 6px 0; }
+  .su-result b { color: var(--fg); }
+  .su-static { border: 1px solid var(--border-hi); border-radius: 12px; padding: 16px 18px; }
+  .su-email { margin-top: 22px; max-width: 560px; border: 1px solid var(--accent); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; }
+  .su-email[hidden] { display: none; }
+  .su-email p { margin: 0; color: var(--muted); }
+  .hp { position: absolute; left: -9999px; }
+</style>
+<script src="/tools/step-up-checker/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Quant Edge Syndicate, home"><img src="/qes_logo.png" alt="" width="40" height="40">Quant Edge</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="/analysis/player-cards/">Players</a>
+      <a class="hide-s" href="/analysis/team-cards/">Teams</a>
+      <a class="hide-s" href="/analysis/">Quant Lab</a>
+      <a class="cta-mini" href="/licensing/">Licensing</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> / Tools / Step Up Checker</p>
+<div class="hero" style="padding-top:28px"><p class="eyebrow">Free tool &middot; ratings 2025/26 &middot; updated 15 December 2026</p>
+<h1>Step Up Checker</h1>
+<p class="lede">Will a second division player produce one division up? Pick a player from the Championship, Serie B, 2. Bundesliga, Ligue 2 or Segunda División. You see his ratings, the three clubs one division up that fit him best and, for four of the five step ups, a tested projection of his shots and goals plus assists at a typical club there, with an 80% range.</p></div>
+
+<section aria-labelledby="cov"><h2 id="cov">What it covers</h2>
+<ul class="note">
+<li><b>Ratings:</b> 15 divisions, 2025/26, outfield players with 900+ league minutes, rated 1 to 20 against their position in their own division.</li>
+<li><b>Projections:</b> 14 divisions, not 15. In this tool, four step ups get a projection: Serie B to Serie A, 2. Bundesliga to Bundesliga, Ligue 2 to Ligue 1 and Segunda División to La Liga. Attackers and midfielders only; defenders get ratings and best-fit clubs.</li>
+<li><b>Championship to Premier League: no projection.</b> That step has not passed our test, so we publish no Premier League number for Championship players. Most get ratings, best-fit Premier League clubs and injury risk.</li>
+<li><b>League One: coming after our step up test.</b> League One is the division our projections do not cover, so a Championship projection is not yet available for League One players. We will add them once the test is done and published. Until then the tool shows no League One projection, destination score or injury risk.</li>
+<li><b>Injury risk:</b> 7 leagues only (Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie). In this tool that means Championship players only: Serie B, 2. Bundesliga, Ligue 2 and Segunda División are not among the 7, so we show no injury risk for their players.</li>
+</ul></section>
+
+<section aria-labelledby="tool"><h2 id="tool">Check a player</h2>
+<form id="su-form" class="su-form" onsubmit="return false">
+<label>Division <select id="su-div"><option value="">Choose a division</option><option value='championship'>Championship to Premier League (394 players)</option><option value='serie-b'>Serie B to Serie A (319 players)</option><option value='2-bundesliga'>2. Bundesliga to Bundesliga (254 players)</option><option value='ligue-2'>Ligue 2 to Ligue 1 (267 players)</option><option value='segunda-division'>Segunda División to La Liga (351 players)</option><option value="league-one">League One to Championship: coming after our step up test</option></select></label>
+<label>Player <select id="su-player" disabled><option value="">Choose a division first</option></select></label>
+</form>
+<noscript><p class="note">The checker needs JavaScript. The worked example below shows exactly what it returns.</p></noscript>
+<div id="su-result" class="su-result" aria-live="polite"></div>
+<form id="su-email" name="step-up-shortlist" method="POST" action="/licensing/thanks/" data-netlify="true" netlify-honeypot="company_website" class="su-email" hidden>
+<input type="hidden" name="form-name" value="step-up-shortlist">
+<input type="hidden" name="player" id="su-e-player"><input type="hidden" name="division" id="su-e-div"><input type="hidden" name="position" id="su-e-pos">
+<p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+<p><b>Optional:</b> leave a work email and we will send you the full shortlist for this position in this division.</p>
+<label>Work email <input name="email" type="email" required autocomplete="email"></label>
+<p class="fine">We use your email only to send the shortlist and reply to you. See our <a href="/legal.html#licensing-enquiries">privacy notice</a>.</p>
+<button class="btn" type="submit">Send me the shortlist</button>
+</form></section>
+
+<section aria-labelledby="how"><h2 id="how">How it is worked out</h2>
+<ul class="note">
+<li><b>Ratings</b> place him against every player in his position in his division in 2025/26, measure by measure. 20 is the top 5%.</li>
+<li><b>Projection</b> starts from his own 2025/26 numbers, pulls them part of the way back towards the average (one strong season tends to fade), and allows for the step up in club level, using an adjustment for moving up a division that we measured on past moves. It is worked out for a club at the middle of the division above. The comparison ("more than X% of ...") is against players in his position in that division in 2025/26 with 900+ minutes.</li>
+<li><b>Tested on moves the model had never seen:</b> 389 moves into 2025/26, where the 80% ranges held 84% of outcomes for shots and 79% for goals plus assists. 23 of those moves were one of the four step ups we project; on those 23 the ranges held 83% for shots and 78% for goals plus assists. That is a small sample, so read the step up numbers as a guide, not a guarantee.</li>
+<li><b>Destination score</b> ranks every club he could move to by how often players move between the two leagues and whether the club's level suits a player of his standing. Tested on 920 real moves: the club a player actually joined ranked on average 82% of the way up the list. Here we show the top three clubs in the division above. Scores compare clubs for this player, not players with each other.</li>
+<li><b>Injury risk</b> is a player's chance of missing five or more games injured, modelled from 5,133 player seasons in the 7 leagues it covers.</li>
+</ul></section>
+
+<section aria-labelledby="ex"><h2 id="ex">Worked example: Juan Otero</h2>
+<p class="note">Juan Otero (Sporting Gijon, Segunda División) is projected at 1.88 shots and 0.55 goals plus assists per 90 minutes at a typical La Liga club, with best-fit La Liga clubs Deportivo La Coruna, Racing Santander and Malaga. These are the numbers the checker returns for him, built 15 December 2026.</p>
+<div class="su-result su-static"><h3>Juan Otero</h3><p class='fine'>Striker, Sporting Gijon, Segunda División 2025/26, 2,826 league minutes</p><h4>Ratings, 1 to 20 against attackers in Segunda División</h4><div class='tw'><table><thead><tr><th>Measure</th><th class='n'>Rating</th></tr></thead><tbody><tr><td>Final ball</td><td class='n'>20</td></tr><tr><td>Shooting</td><td class='n'>18</td></tr><tr><td>Goal threat</td><td class='n'>18</td></tr><tr><td>Wins fouls</td><td class='n'>18</td></tr><tr><td>Duels</td><td class='n'>15</td></tr><tr><td>Dribbling</td><td class='n'>14</td></tr><tr><td>Involvement</td><td class='n'>14</td></tr><tr><td>Creativity</td><td class='n'>11</td></tr><tr><td>Discipline</td><td class='n'>9</td></tr></tbody></table></div><h4>Projection at a typical La Liga club</h4><p>Shots per 90 minutes: <b>1.88</b> (80% range 1.38 to 2.53), more than 59% of La Liga attackers managed in 2025/26.</p><p>Goals plus assists per 90 minutes: <b>0.55</b> (80% range 0.35 to 0.77), more than 66% of La Liga attackers managed in 2025/26.</p><h4>Best-fit clubs in La Liga</h4><div class='tw'><table><thead><tr><th>Club</th><th class='n'>Destination score</th></tr></thead><tbody><tr><td>Deportivo La Coruna</td><td class='n'>0.22</td></tr><tr><td>Racing Santander</td><td class='n'>0.22</td></tr><tr><td>Malaga</td><td class='n'>0.22</td></tr></tbody></table></div><h4>Injury risk</h4><p>Not shown: our injury risk covers 7 leagues only, and Segunda División is not one of them.</p></div></section>
+
+<section aria-labelledby="lim"><h2 id="lim">Limits</h2>
+<ul class="note">
+<li>Model output only. It is not reported interest from any club, not a valuation and not advice.</li>
+<li>Built from 2025/26. It does not know about form, injuries or contract news since then.</li>
+<li>Where a player has moved club since 2025/26, we say so; the numbers are still worked out from his 2025/26 club.</li>
+<li>League Two is not rated, so it is not in the checker.</li>
+</ul></section>
+
+<section><div class="cta"><p class="note">The full shortlist for a club and role, with projections, destination scores and injury risk scores, is available to licensees: <a href="/licensing/">see licensing</a>. Scouts and analysts working for a business can use <a href="/licensing/">Scout Pro</a>.</p></div></section>
+<p class="fine">Season: ratings are 2025/26; projections and injury risk are for 2026/27. Last updated 15 December 2026. Derived ratings and model outputs only.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/players/">Players</a>
+    <a href="/january/">January lists</a>
+    <a href="/best/">Best players by position</a>
+    <a href="/analysis/player-cards/">Player cards</a>
+    <a href="/analysis/team-cards/">Team cards</a>
+    <a href="/analysis/">Quant Lab</a>
+    <a href="/licensing/">Licensing</a>
+    <a href="/legal.html">Legal</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <p>&copy; 2026 Quant Edge Syndicate</p>
+  </div>
+</footer>
+</body>
+</html>
