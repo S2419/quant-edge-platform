@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics, only after consent: see /consent.js -->
+<script src="/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.png">
+<title>The 61 striker calls at halfway | Quant Edge</title>
+<meta name="description" content="61 finishing calls frozen in September 2026, checked at mid-season with data to 15 December 2026. Not scored until the season ends; every call shown, including the ones going against us.">
+<link rel="canonical" href="https://quantedgesyndicate.com/analysis/61-striker-calls-halfway/">
+<meta property="og:title" content="The 61 striker calls at halfway | Quant Edge">
+<meta property="og:description" content="61 finishing calls frozen in September 2026, checked at mid-season with data to 15 December 2026. Not scored until the season ends; every call shown, including the ones going against us.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantedgesyndicate.com/analysis/61-striker-calls-halfway/">
+<meta property="og:image" content="https://quantedgesyndicate.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --bg2: #0c0c0c; --bg3: #141414; --fg: #ffffff; --muted: #9a9a9a; --dim: #6b6b6b;
+    --accent: #a6f000; --border: #1f1f1f; --border-hi: #2c2c2c;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+    color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 99; }
+  .skip:focus { left: 8px; }
+
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .bar .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font: 700 20px var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .bar .logo:hover { text-decoration: none; }
+  .bar .logo img { height: 40px; width: 40px; display: block; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--fg); background: var(--bg3); text-decoration: none; }
+  .bar nav a.cta-mini { color: #000; background: var(--accent); }
+  @media (max-width: 640px) { .bar nav a.hide-s { display: none; } .bar .logo img { height: 34px; width: 34px; } .bar .logo { font-size: 17px; } }
+
+  .hero { position: relative; padding: 56px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -60px 0 auto; height: 560px; pointer-events: none; z-index: -1;
+    background: radial-gradient(600px 340px at 78% 30%, rgba(166,240,0,.12), transparent 70%); }
+  .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font: 700 clamp(38px, 6.4vw, 68px)/0.95 var(--cond); letter-spacing: -.01em; margin: 0 0 14px; text-transform: uppercase; max-width: 900px; }
+  .h1-sub { font: 600 clamp(22px, 3.2vw, 32px)/1.1 var(--cond); text-transform: uppercase; color: var(--accent); margin: 0 0 22px; letter-spacing: .01em; }
+  .lede { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 { font: 700 clamp(28px, 4vw, 40px)/1 var(--cond); text-transform: uppercase; margin: 0 0 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .stat .n { font: 700 46px/1 var(--cond); color: var(--accent); margin: 0 0 6px; }
+  .stat h3 { font-size: 17px; margin: 0 0 6px; }
+  .stat p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .example { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; display: grid; gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  @media (max-width: 760px) { .example { grid-template-columns: 1fr; } }
+  .funnel { display: flex; align-items: baseline; gap: 14px; font: 700 64px/1 var(--cond); }
+  .funnel .arrow { color: var(--dim); font-size: 40px; }
+  .funnel .to { color: var(--accent); }
+  .funnel small { display: block; font: 600 13px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .example p { color: var(--muted); margin: 0 0 10px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .box { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .box h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 0 0 12px; }
+  .box.no h3 { color: var(--muted); }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 0 0 10px; color: var(--muted); }
+  .box li b { color: var(--fg); font-weight: 600; }
+
+  form { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; max-width: 620px; display: grid; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input { background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--fg); font-size: 16px; padding: 12px; min-height: 46px; }
+  input:focus { border-color: var(--accent); outline: none; }
+  .hp { position: absolute; left: -9999px; }
+  .fine { color: var(--dim); font-size: 13px; margin: 0; }
+  button.btn { border: 0; cursor: pointer; justify-self: start; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+
+  .crumb { color: var(--dim); font-size: 13px; margin: 26px 0 0; }
+  .crumb a { color: var(--muted); }
+  .note { color: var(--muted); max-width: 760px; }
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-hi); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; background: var(--bg2); position: sticky; top: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hi { color: var(--accent); font-weight: 700; }
+  .leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .leaders .box ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  .leaders .box li b { color: var(--fg); }
+  .cta { background: var(--bg2); border: 1px solid var(--accent); border-radius: 12px; padding: 20px 22px; }
+  .hub h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 22px 0 8px; }
+  .hub ul { margin: 0; padding-left: 18px; columns: 2; } @media (max-width: 640px) { .hub ul { columns: 1; } }
+  blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 0 4px 18px; color: var(--fg); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The 61 striker calls at halfway", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "publisher": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "mainEntityOfPage": "https://quantedgesyndicate.com/analysis/61-striker-calls-halfway/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Quant Edge Syndicate, home"><img src="/qes_logo.png" alt="" width="40" height="40">Quant Edge</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="/analysis/player-cards/">Players</a>
+      <a class="hide-s" href="/analysis/team-cards/">Teams</a>
+      <a class="hide-s" href="/analysis/">Quant Lab</a>
+      <a class="cta-mini" href="/licensing/">Licensing</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> / <a href="/analysis/">Quant Lab</a> / The 61 striker calls at halfway</p>
+<div class="hero" style="padding-top:28px"><p class="eyebrow">Quant Lab &middot; mid-season check, data to 15 December 2026 &middot; scored after the last round of 2026/27</p>
+<h1>The 61 striker calls at halfway: not scored yet, here is where they stand</h1>
+<p class="lede">In September we froze 61 calls on attackers whose finishing had just jumped well above their own norm: each would fall back part of the way. At mid-season, 36 of the 48 still in the same league have a shot on target, and 22 of those 36 are finishing below last season&#x27;s rate so far. Only 7 have the 15 shots on target a call needs to count. Nothing is scored until each league&#x27;s last round.</p></div>
+<section aria-labelledby="what"><h2 id="what">What we said in September</h2>
+<p class="note">On 22 September 2026 we ran one rule over last season and froze every player it returned: attackers whose 2025/26 league conversion (goals per shot on target) was at least 1.25 times their own established rate, with 15+ shots on target before it and in it. That gave 61 players in 13 leagues, none added or removed by hand. For each we wrote down a call for 2026/27 and a range we expect it to land in four times out of five. The method and the rules are in <a href="/analysis/how-much-finishing-is-real/">How much of a striker's finishing is real</a>. The register is public and unchanged: <a href="/analysis/preregistered-calls-2026-09-22.json">preregistered-calls-2026-09-22.json</a>, fingerprint (SHA-256) <code>de4967ca53e1797784ee3133fa6422dd860b7b9b2a7cf13b0582a167f90d389f</code>.</p></section>
+<section aria-labelledby="half"><h2 id="half">Mid-season, in numbers</h2>
+<div class="tw"><table><tbody>
+<tr><td>Calls in the register</td><td class="n">61</td></tr>
+<tr><td>Moved league since 2025/26, before or during this season (reported separately, not in the main score)</td><td class="n">13</td></tr>
+<tr><td>Same league, no league data for him in our feed yet</td><td class="n">9</td></tr>
+<tr><td>Same league, played, no shots on target yet</td><td class="n">3</td></tr>
+<tr><td>Same league, with shots on target</td><td class="n">36</td></tr>
+<tr><td>Of those, finishing below last season's rate so far</td><td class="n">22 of 36</td></tr>
+<tr><td>Of those, finishing below our call so far</td><td class="n">19 of 36</td></tr>
+<tr><td>Already past the 15 shots on target a call needs to count</td><td class="n">7</td></tr>
+</tbody></table></div>
+<p class="note">Falling below last season is what almost every call expected, so that count alone proves little. Against our own call it is 19 below and 17 above so far.</p>
+<p class="note">How far off, on average, in percentage points of conversion: across all 36, our calls are 18.5 points from what has happened so far, against 21.9 for simply repeating last season, so our call is ahead, though much of that gap comes from players with five or fewer shots on target. On the 7 already past 15 shots on target it is 17.9 against 15.9, so repeating last season is ahead there. Both are mid-season readings on small numbers. With a dozen shots on target, one goal moves a player's rate by eight points, so these will move a lot before the season ends.</p>
+<p class="fine">Why there is no score yet: the register settles each call on the whole 2026/27 season, and the 80% ranges were set for a full season's shots. Judging them now, on half the shots, would mark too many as misses. We show where each call stands, not whether it has passed. For the record, 16 of 36 sit inside their range today, and 3 of the 7 past 15 shots on target. That is not a score, for the reason above.</p></section>
+<section aria-labelledby="all"><h2 id="all">Every call</h2>
+<div class="tw"><table><thead><tr><th>Player</th><th>League in 2025/26</th><th class="n">2025/26</th><th class="n">His norm</th><th class="n">Our call (80% range)</th><th>2026/27 so far: goals from shots on target</th><th>Counts in May?</th></tr></thead>
+<tbody><tr><td><a href='/players/abdessamad-ezzalzouli/'>Abdessamad Ezzalzouli</a></td><td>La Liga</td><td class='n'>38%</td><td class='n'>14%</td><td class='n'>26% (13% to 39%)</td><td>5 from 12 (42%)</td><td>12 on target: needs 15 to count</td></tr><tr><td><a href='/players/christoph-daferner/'>Christoph Daferner</a></td><td>2. Bundesliga</td><td class='n'>41%</td><td class='n'>18%</td><td class='n'>32% (18% to 47%)</td><td>0 from 3 (0%)</td><td>3 on target: needs 15 to count</td></tr><tr><td><a href='/players/arbnor-muja/'>Arbnor Muja</a></td><td>Belgian Pro League</td><td class='n'>38%</td><td class='n'>17%</td><td class='n'>29% (12% to 47%)</td><td>0 from 2 (0%)</td><td>2 on target: needs 15 to count</td></tr><tr><td><a href='/players/yann-gboho/'>Yann Gboho</a></td><td>Ligue 1</td><td class='n'>50%</td><td class='n'>24%</td><td class='n'>33% (18% to 47%)</td><td>Moved to Premier League during 2026/27: reported separately</td><td></td></tr><tr><td><a href='/players/guilherme-schettine/'>Guilherme Schettine</a></td><td>Primeira Liga</td><td class='n'>53%</td><td class='n'>25%</td><td class='n'>36% (22% to 56%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/dominic-calvert-lewin/'>Dominic Calvert-Lewin</a></td><td>Premier League</td><td class='n'>41%</td><td class='n'>20%</td><td class='n'>28% (17% to 42%)</td><td>8 from 17 (47%)</td><td>15+ on target: would count</td></tr><tr><td><a href='/players/damien-durand/'>Damien Durand</a></td><td>Ligue 2</td><td class='n'>62%</td><td class='n'>32%</td><td class='n'>43% (27% to 59%)</td><td>5 from 14 (36%)</td><td>14 on target: needs 15 to count</td></tr><tr><td><a href='/players/zan-vipotnik/'>Žan Vipotnik</a></td><td>Championship</td><td class='n'>64%</td><td class='n'>33%</td><td class='n'>49% (36% to 64%)</td><td>5 from 13 (38%)</td><td>13 on target: needs 15 to count</td></tr><tr><td><a href='/players/alfonso-trezza/'>Alfonso Trezza</a></td><td>Primeira Liga</td><td class='n'>47%</td><td class='n'>25%</td><td class='n'>35% (15% to 54%)</td><td>1 from 2 (50%)</td><td>2 on target: needs 15 to count</td></tr><tr><td><a href='/players/dani-gomez/'>Dani Gómez</a></td><td>Segunda División</td><td class='n'>47%</td><td class='n'>25%</td><td class='n'>33% (17% to 50%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/ivan-prtajin/'>Ivan Prtajin</a></td><td>2. Bundesliga</td><td class='n'>50%</td><td class='n'>27%</td><td class='n'>34% (22% to 47%)</td><td>No shots on target yet</td><td></td></tr><tr><td><a href='/players/filippo-pittarello/'>Filippo Pittarello</a></td><td>Serie B</td><td class='n'>38%</td><td class='n'>22%</td><td class='n'>30% (17% to 43%)</td><td>5 from 11 (45%)</td><td>11 on target: needs 15 to count</td></tr><tr><td><a href='/players/beto/'>Beto</a></td><td>Premier League</td><td class='n'>53%</td><td class='n'>31%</td><td class='n'>37% (22% to 56%)</td><td>Moved to Serie A: reported separately</td><td></td></tr><tr><td><a href='/players/gerard-moreno/'>Gerard Moreno</a></td><td>La Liga</td><td class='n'>62%</td><td class='n'>36%</td><td class='n'>41% (22% to 56%)</td><td>2 from 4 (50%)</td><td>4 on target: needs 15 to count</td></tr><tr><td><a href='/players/zuriko-davitashvili/'>Zuriko Davitashvili</a></td><td>Ligue 2</td><td class='n'>56%</td><td class='n'>33%</td><td class='n'>41% (24% to 57%)</td><td>2 from 7 (29%)</td><td>7 on target: needs 15 to count</td></tr><tr><td><a href='/players/yira-sor/'>Yira Sor</a></td><td>Belgian Pro League</td><td class='n'>24%</td><td class='n'>14%</td><td class='n'>22% (7% to 40%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/lassine-sinayoko/'>Lassine Sinayoko</a></td><td>Ligue 1</td><td class='n'>32%</td><td class='n'>19%</td><td class='n'>28% (13% to 43%)</td><td>9 from 21 (43%)</td><td>15+ on target: would count</td></tr><tr><td><a href='/players/largie-ramazani/'>Largie Ramazani</a></td><td>La Liga</td><td class='n'>32%</td><td class='n'>19%</td><td class='n'>27% (12% to 41%)</td><td>Moved to Championship: reported separately</td><td></td></tr><tr><td><a href='/players/c-ramirez/'>C. Ramírez</a></td><td>Primeira Liga</td><td class='n'>40%</td><td class='n'>25%</td><td class='n'>35% (23% to 50%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/morgan-whittaker/'>Morgan Whittaker</a></td><td>Championship</td><td class='n'>42%</td><td class='n'>27%</td><td class='n'>32% (21% to 42%)</td><td>0 from 2 (0%)</td><td>2 on target: needs 15 to count</td></tr><tr><td><a href='/players/raphinha/'>Raphinha</a></td><td>La Liga</td><td class='n'>54%</td><td class='n'>34%</td><td class='n'>38% (25% to 50%)</td><td>22 from 28 (79%)</td><td>15+ on target: would count</td></tr><tr><td><a href='/players/ibrahima-balde/'>Ibrahima Baldé</a></td><td>Ligue 2</td><td class='n'>52%</td><td class='n'>33%</td><td class='n'>41% (25% to 56%)</td><td>Moved to Ligue 1 during 2026/27: reported separately</td><td></td></tr><tr><td><a href='/players/jeremy-doku/'>Jérémy Doku</a></td><td>Premier League</td><td class='n'>33%</td><td class='n'>21%</td><td class='n'>28% (14% to 43%)</td><td>1 from 4 (25%)</td><td>4 on target: needs 15 to count</td></tr><tr><td><a href='/players/ismaila-sarr/'>Ismaïla Sarr</a></td><td>Premier League</td><td class='n'>43%</td><td class='n'>28%</td><td class='n'>34% (20% to 48%)</td><td>No shots on target yet</td><td></td></tr><tr><td><a href='/players/luca-schuler/'>Luca Schuler</a></td><td>2. Bundesliga</td><td class='n'>50%</td><td class='n'>32%</td><td class='n'>38% (17% to 58%)</td><td>0 from 5 (0%)</td><td>5 on target: needs 15 to count</td></tr><tr><td><a href='/players/carlton-morris/'>Carlton Morris</a></td><td>Championship</td><td class='n'>60%</td><td class='n'>39%</td><td class='n'>43% (30% to 57%)</td><td>1 from 11 (9%)</td><td>11 on target: needs 15 to count</td></tr><tr><td><a href='/players/tobias-lauritsen/'>Tobias Lauritsen</a></td><td>Eredivisie</td><td class='n'>44%</td><td class='n'>29%</td><td class='n'>32% (21% to 42%)</td><td>Moved to Serie B: reported separately</td><td></td></tr><tr><td><a href='/players/mika-godts/'>Mika Godts</a></td><td>Eredivisie</td><td class='n'>40%</td><td class='n'>27%</td><td class='n'>37% (21% to 50%)</td><td>Moved to Ligue 1: reported separately</td><td></td></tr><tr><td><a href='/players/ousmane-dembele/'>Ousmane Dembélé</a></td><td>Ligue 1</td><td class='n'>56%</td><td class='n'>37%</td><td class='n'>40% (25% to 54%)</td><td>2 from 10 (20%)</td><td>10 on target: needs 15 to count</td></tr><tr><td><a href='/players/shunsuke-mito/'>Shunsuke Mito</a></td><td>Eredivisie</td><td class='n'>39%</td><td class='n'>26%</td><td class='n'>32% (13% to 53%)</td><td>0 from 4 (0%)</td><td>4 on target: needs 15 to count</td></tr><tr><td><a href='/players/rasmus-hojlund/'>Rasmus Højlund</a></td><td>Serie A</td><td class='n'>48%</td><td class='n'>32%</td><td class='n'>38% (23% to 54%)</td><td>3 from 14 (21%)</td><td>14 on target: needs 15 to count</td></tr><tr><td><a href='/players/andre-luiz/'>André Luiz</a></td><td>Primeira Liga</td><td class='n'>37%</td><td class='n'>25%</td><td class='n'>31% (14% to 50%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/raul-jimenez/'>Raúl Jiménez</a></td><td>Premier League</td><td class='n'>47%</td><td class='n'>32%</td><td class='n'>36% (20% to 50%)</td><td>Moved to Championship: reported separately</td><td></td></tr><tr><td><a href='/players/toni-martinez/'>Toni Martínez</a></td><td>La Liga</td><td class='n'>39%</td><td class='n'>27%</td><td class='n'>35% (23% to 50%)</td><td>5 from 9 (56%)</td><td>9 on target: needs 15 to count</td></tr><tr><td><a href='/players/lucas-boye/'>Lucas Boyé</a></td><td>La Liga</td><td class='n'>52%</td><td class='n'>36%</td><td class='n'>41% (26% to 58%)</td><td>7 from 16 (44%)</td><td>15+ on target: would count</td></tr><tr><td><a href='/players/ayase-ueda/'>Ayase Ueda</a></td><td>Eredivisie</td><td class='n'>54%</td><td class='n'>38%</td><td class='n'>45% (31% to 62%)</td><td>Moved to Ligue 1 during 2026/27: reported separately</td><td></td></tr><tr><td><a href='/players/amine-gouiri/'>Amine Gouiri</a></td><td>Ligue 1</td><td class='n'>47%</td><td class='n'>33%</td><td class='n'>36% (22% to 52%)</td><td>11 from 20 (55%)</td><td>15+ on target: would count</td></tr><tr><td><a href='/players/gabriel-silva/'>Gabriel Silva</a></td><td>Primeira Liga</td><td class='n'>33%</td><td class='n'>24%</td><td class='n'>28% (14% to 43%)</td><td>1 from 5 (20%)</td><td>5 on target: needs 15 to count</td></tr><tr><td><a href='/players/daniel-welbeck/'>Daniel Welbeck</a></td><td>Premier League</td><td class='n'>46%</td><td class='n'>33%</td><td class='n'>37% (22% to 52%)</td><td>0 from 1 (0%)</td><td>1 on target: needs 15 to count</td></tr><tr><td><a href='/players/oliver-mcburnie/'>Oliver McBurnie</a></td><td>Championship</td><td class='n'>44%</td><td class='n'>32%</td><td class='n'>37% (27% to 49%)</td><td>Moved to Premier League: reported separately</td><td></td></tr><tr><td><a href='/players/gabriele-moncini/'>Gabriele Moncini</a></td><td>Serie B</td><td class='n'>52%</td><td class='n'>38%</td><td class='n'>40% (27% to 55%)</td><td>1 from 3 (33%)</td><td>3 on target: needs 15 to count</td></tr><tr><td><a href='/players/fabio-abiuso/'>Fabio Abiuso</a></td><td>Serie B</td><td class='n'>44%</td><td class='n'>32%</td><td class='n'>38% (19% to 56%)</td><td>4 from 13 (31%)</td><td>13 on target: needs 15 to count</td></tr><tr><td><a href='/players/richarlison/'>Richarlison</a></td><td>Premier League</td><td class='n'>42%</td><td class='n'>31%</td><td class='n'>35% (23% to 50%)</td><td>No shots on target yet</td><td></td></tr><tr><td><a href='/players/andrija-novakovic/'>Andrija Novaković</a></td><td>Serie B</td><td class='n'>31%</td><td class='n'>23%</td><td class='n'>28% (14% to 43%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/murilo/'>Murilo</a></td><td>Primeira Liga</td><td class='n'>34%</td><td class='n'>26%</td><td class='n'>30% (14% to 43%)</td><td>3 from 8 (38%)</td><td>8 on target: needs 15 to count</td></tr><tr><td><a href='/players/jorge-de-frutos/'>Jorge de Frutos</a></td><td>La Liga</td><td class='n'>36%</td><td class='n'>27%</td><td class='n'>32% (16% to 47%)</td><td>4 from 12 (33%)</td><td>12 on target: needs 15 to count</td></tr><tr><td><a href='/players/ettore-gliozzi/'>Ettore Gliozzi</a></td><td>Serie B</td><td class='n'>35%</td><td class='n'>27%</td><td class='n'>33% (13% to 53%)</td><td>3 from 8 (38%)</td><td>8 on target: needs 15 to count</td></tr><tr><td><a href='/players/brandon-thomas-asante/'>Brandon Thomas-Asante</a></td><td>Championship</td><td class='n'>50%</td><td class='n'>38%</td><td class='n'>41% (24% to 57%)</td><td>Moved to Premier League: reported separately</td><td></td></tr><tr><td><a href='/players/noel-futkeu/'>Noel Futkeu</a></td><td>2. Bundesliga</td><td class='n'>69%</td><td class='n'>52%</td><td class='n'>56% (40% to 72%)</td><td>Moved to Bundesliga: reported separately</td><td></td></tr><tr><td><a href='/players/joel-pohjanpalo/'>Joel Pohjanpalo</a></td><td>Serie B</td><td class='n'>68%</td><td class='n'>52%</td><td class='n'>54% (42% to 68%)</td><td>6 from 17 (35%)</td><td>15+ on target: would count</td></tr><tr><td><a href='/players/george-hirst/'>George Hirst</a></td><td>Championship</td><td class='n'>38%</td><td class='n'>29%</td><td class='n'>34% (19% to 50%)</td><td>5 from 9 (56%)</td><td>9 on target: needs 15 to count</td></tr><tr><td><a href='/players/ronald/'>Ronald</a></td><td>Championship</td><td class='n'>25%</td><td class='n'>19%</td><td class='n'>25% (7% to 43%)</td><td>2 from 3 (67%)</td><td>3 on target: needs 15 to count</td></tr><tr><td><a href='/players/joao-pedro/'>João Pedro</a></td><td>Premier League</td><td class='n'>54%</td><td class='n'>41%</td><td class='n'>44% (28% to 60%)</td><td>5 from 8 (62%)</td><td>8 on target: needs 15 to count</td></tr><tr><td><a href='/players/ermedin-demirovic/'>Ermedin Demirović</a></td><td>Bundesliga</td><td class='n'>55%</td><td class='n'>42%</td><td class='n'>44% (32% to 57%)</td><td>5 from 15 (33%)</td><td>15+ on target: would count</td></tr><tr><td><a href='/players/clayton/'>Clayton</a></td><td>Primeira Liga</td><td class='n'>43%</td><td class='n'>34%</td><td class='n'>36% (24% to 48%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/christos-tzolis/'>Christos Tzolis</a></td><td>Belgian Pro League</td><td class='n'>39%</td><td class='n'>30%</td><td class='n'>34% (23% to 46%)</td><td>Moved to Premier League: reported separately</td><td></td></tr><tr><td><a href='/players/gustav-isaksen/'>Gustav Isaksen</a></td><td>Serie A</td><td class='n'>26%</td><td class='n'>21%</td><td class='n'>25% (11% to 39%)</td><td>5 from 9 (56%)</td><td>9 on target: needs 15 to count</td></tr><tr><td><a href='/players/vincent-vermeij/'>Vincent Vermeij</a></td><td>2. Bundesliga</td><td class='n'>61%</td><td class='n'>48%</td><td class='n'>49% (32% to 64%)</td><td>2 from 6 (33%)</td><td>6 on target: needs 15 to count</td></tr><tr><td><a href='/players/fabian-schleusener/'>Fabian Schleusener</a></td><td>2. Bundesliga</td><td class='n'>46%</td><td class='n'>37%</td><td class='n'>39% (25% to 54%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/famara-diedhiou/'>Famara Diédhiou</a></td><td>Ligue 2</td><td class='n'>50%</td><td class='n'>40%</td><td class='n'>42% (28% to 61%)</td><td>No league data for him in our feed yet</td><td></td></tr><tr><td><a href='/players/federico-bonazzoli/'>Federico Bonazzoli</a></td><td>Serie A</td><td class='n'>31%</td><td class='n'>25%</td><td class='n'>30% (12% to 47%)</td><td>Moved to Serie B: reported separately</td><td></td></tr></tbody></table></div>
+<p class="fine">Conversion is league goals divided by league shots on target, in the same league as 2025/26. "His norm" is his established rate before 2025/26. Data to 15 December 2026, from the same feed as the register. A player with no league data may be injured, out of the side or missing from our feed; we do not guess which.</p></section>
+<section aria-labelledby="next"><h2 id="next">What happens next</h2>
+<p class="note">After the last round of each league we publish the full score: how many calls land inside their 80% range (calibrated if near 80%), and whether our calls are closer than repeating last season. Below 15 shots on target a call counts neither way. Players who moved are reported on their own line. Every call is published, including the ones that go against us.</p></section>
+<section><div class="cta"><p class="note">The same finishing read is built into every player page: <a href="/players/">player pages</a>. Clubs and scouts can run it on any shortlist: <a href="/licensing/">see licensing</a>. More frozen calls: <a href="/january/">January lists, scored in May</a>.</p></div></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/players/">Players</a>
+    <a href="/january/">January lists</a>
+    <a href="/best/">Best players by position</a>
+    <a href="/analysis/player-cards/">Player cards</a>
+    <a href="/analysis/team-cards/">Team cards</a>
+    <a href="/analysis/">Quant Lab</a>
+    <a href="/licensing/">Licensing</a>
+    <a href="/legal.html">Legal</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <p>&copy; 2026 Quant Edge Syndicate</p>
+  </div>
+</footer>
+</body>
+</html>
