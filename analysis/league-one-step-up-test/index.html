@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics, only after consent: see /consent.js -->
+<script src="/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.png">
+<title>League One to the Championship: the step up test | Quant Edge</title>
+<meta name="description" content="A pre-registered test on 76 League One to Championship moves: the projections passed. Provisional until 38 players stepping up this season are scored in May 2027.">
+<link rel="canonical" href="https://quantedgesyndicate.com/analysis/league-one-step-up-test/">
+<meta property="og:title" content="League One to the Championship: the step up test | Quant Edge">
+<meta property="og:description" content="A pre-registered test on 76 League One to Championship moves: the projections passed. Provisional until 38 players stepping up this season are scored in May 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantedgesyndicate.com/analysis/league-one-step-up-test/">
+<meta property="og:image" content="https://quantedgesyndicate.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --bg2: #0c0c0c; --bg3: #141414; --fg: #ffffff; --muted: #9a9a9a; --dim: #6b6b6b;
+    --accent: #a6f000; --border: #1f1f1f; --border-hi: #2c2c2c;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+    color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 99; }
+  .skip:focus { left: 8px; }
+
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .bar .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font: 700 20px var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .bar .logo:hover { text-decoration: none; }
+  .bar .logo img { height: 40px; width: 40px; display: block; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--fg); background: var(--bg3); text-decoration: none; }
+  .bar nav a.cta-mini { color: #000; background: var(--accent); }
+  @media (max-width: 640px) { .bar nav a.hide-s { display: none; } .bar .logo img { height: 34px; width: 34px; } .bar .logo { font-size: 17px; } }
+
+  .hero { position: relative; padding: 56px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -60px 0 auto; height: 560px; pointer-events: none; z-index: -1;
+    background: radial-gradient(600px 340px at 78% 30%, rgba(166,240,0,.12), transparent 70%); }
+  .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font: 700 clamp(38px, 6.4vw, 68px)/0.95 var(--cond); letter-spacing: -.01em; margin: 0 0 14px; text-transform: uppercase; max-width: 900px; }
+  .h1-sub { font: 600 clamp(22px, 3.2vw, 32px)/1.1 var(--cond); text-transform: uppercase; color: var(--accent); margin: 0 0 22px; letter-spacing: .01em; }
+  .lede { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 { font: 700 clamp(28px, 4vw, 40px)/1 var(--cond); text-transform: uppercase; margin: 0 0 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .stat .n { font: 700 46px/1 var(--cond); color: var(--accent); margin: 0 0 6px; }
+  .stat h3 { font-size: 17px; margin: 0 0 6px; }
+  .stat p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .example { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; display: grid; gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  @media (max-width: 760px) { .example { grid-template-columns: 1fr; } }
+  .funnel { display: flex; align-items: baseline; gap: 14px; font: 700 64px/1 var(--cond); }
+  .funnel .arrow { color: var(--dim); font-size: 40px; }
+  .funnel .to { color: var(--accent); }
+  .funnel small { display: block; font: 600 13px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .example p { color: var(--muted); margin: 0 0 10px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .box { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .box h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 0 0 12px; }
+  .box.no h3 { color: var(--muted); }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 0 0 10px; color: var(--muted); }
+  .box li b { color: var(--fg); font-weight: 600; }
+
+  form { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; max-width: 620px; display: grid; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input { background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--fg); font-size: 16px; padding: 12px; min-height: 46px; }
+  input:focus { border-color: var(--accent); outline: none; }
+  .hp { position: absolute; left: -9999px; }
+  .fine { color: var(--dim); font-size: 13px; margin: 0; }
+  button.btn { border: 0; cursor: pointer; justify-self: start; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+
+  .crumb { color: var(--dim); font-size: 13px; margin: 26px 0 0; }
+  .crumb a { color: var(--muted); }
+  .note { color: var(--muted); max-width: 760px; }
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-hi); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; background: var(--bg2); position: sticky; top: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hi { color: var(--accent); font-weight: 700; }
+  .leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .leaders .box ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  .leaders .box li b { color: var(--fg); }
+  .cta { background: var(--bg2); border: 1px solid var(--accent); border-radius: 12px; padding: 20px 22px; }
+  .hub h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 22px 0 8px; }
+  .hub ul { margin: 0; padding-left: 18px; columns: 2; } @media (max-width: 640px) { .hub ul { columns: 1; } }
+  blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 0 4px 18px; color: var(--fg); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "League One to the Championship: our step up test passed, provisionally", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "publisher": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "mainEntityOfPage": "https://quantedgesyndicate.com/analysis/league-one-step-up-test/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Quant Edge Syndicate, home"><img src="/qes_logo.png" alt="" width="40" height="40">Quant Edge</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="/analysis/player-cards/">Players</a>
+      <a class="hide-s" href="/analysis/team-cards/">Teams</a>
+      <a class="hide-s" href="/analysis/">Quant Lab</a>
+      <a class="cta-mini" href="/licensing/">Licensing</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> / <a href="/analysis/">Quant Lab</a> / League One to the Championship</p>
+<div class="hero" style="padding-top:28px"><p class="eyebrow">Quant Lab &middot; pre-registered test &middot; 16 December 2026</p>
+<h1>League One to the Championship: our step up test passed, provisionally</h1>
+<p class="lede">We wrote the test down before running it: do our transfer projections hold for players stepping up from League One to the Championship? On 76 past moves they did, for both numbers we project. The 80% ranges held 65 of 76 outcomes for shots and 68 of 76 for goals plus assists, and the projection was closer than simply repeating a player&#x27;s League One numbers. So League One players now get a provisional Championship projection in the Step Up Checker. A second test, on the 38 players who stepped up this season, is frozen today and scored in May 2027.</p></div>
+<section aria-labelledby="q"><h2 id="q">The question, and the rules we fixed first</h2>
+<p class="note">Clubs looking at January ask the same thing about League One players: will his numbers hold a division up? Our projections were built on moves between 14 divisions, and League One was not one of them, so until now we published no League One projection.</p>
+<p class="note">Before any result was worked out, we wrote down the test and the pass mark, and signed them off on 16 December 2026:</p>
+<ul class="note">
+<li><b>Who:</b> attackers and midfielders with 900+ League One minutes in one season and 900+ Championship minutes the next, arriving in 2023/24, 2024/25 or 2025/26. Players who changed club and players promoted with their club both count.</li>
+<li><b>What:</b> shots, and goals plus assists, per 90 minutes in league games. Each projection uses his League One season only, made at the club he actually joined, with the same step up adjustment for shots that the rest of the Step Up Checker uses.</li>
+<li><b>Pass mark, per number:</b> the 80% ranges must hold between 70% and 90% of outcomes, and the projection must be closer than simply repeating his League One numbers, with the 95% interval of the difference entirely below zero. Both, or it fails.</li>
+<li><b>If it failed:</b> no League One projection on the site, and we publish the failure.</li>
+</ul></section>
+<section aria-labelledby="res"><h2 id="res">The result</h2>
+<div class="tw"><table><thead><tr><th>Per 90 minutes</th><th class="n">80% range held</th><th class="n">Projection off by</th><th class="n">Repeating League One off by</th><th class="n">95% interval of the difference</th><th>Pass mark</th></tr></thead>
+<tbody><tr><td>Shots</td><td class='n'>65 of 76 (85.5%)</td><td class='n'>0.29</td><td class='n'>0.40</td><td class='n'>-0.16 to -0.06</td><td>Passed</td></tr><tr><td>Goals plus assists</td><td class='n'>68 of 76 (89.5%)</td><td class='n'>0.11</td><td class='n'>0.17</td><td class='n'>-0.09 to -0.04</td><td>Passed</td></tr></tbody></table></div>
+<p class="note">"Off by" is the average gap between the number and what the player actually did in the Championship. Both numbers passed both parts of the test.</p>
+<p class="note">Split by route, reported but not judged on its own because the groups are small:</p>
+<div class="tw"><table><thead><tr><th>Group</th><th class="n">Moves</th><th class="n">Shots: range held</th><th class="n">Shots: off by, projection v repeat</th><th class="n">Goals plus assists: range held</th><th class="n">Goals plus assists: off by, projection v repeat</th></tr></thead>
+<tbody><tr><td>Changed club</td><td class='n'>36</td><td class='n'>30 of 36</td><td class='n'>0.30 v 0.43</td><td class='n'>32 of 36</td><td class='n'>0.12 v 0.17</td></tr><tr><td>Promoted with their club</td><td class='n'>40</td><td class='n'>35 of 40</td><td class='n'>0.28 v 0.37</td><td class='n'>36 of 40</td><td class='n'>0.09 v 0.17</td></tr></tbody></table></div></section>
+<section aria-labelledby="lim"><h2 id="lim">What this does not show</h2>
+<ul class="note">
+<li><b>Not fully blind.</b> In November we looked at 34 of the players who changed club, in a narrower check. It showed the projection running high on shots. That look came before this test was written, and we chose the step up adjustment for shots knowing it. We said so in the rules.</li>
+<li><b>The bar is a plain one.</b> Repeating a player's League One numbers overshoots badly a division up (by 0.25 shots per 90 on average), so beating it shows the projection adds something. It does not show the projection is sharp. Our projection still runs slightly high too: +0.07 shots and +0.02 goals plus assists per 90 on average.</li>
+<li><b>Goals plus assists only just passed on its ranges.</b> 68 of 76 is 89.5%, just under the 90% ceiling. Those ranges are on the wide, cautious side.</li>
+<li><b>It says nothing about getting a game.</b> 47 more players met every rule except 900 Championship minutes the season after; half of them played fewer than 337. A projection is what a player does when he plays, not whether he is picked.</li>
+<li><b>76 moves is small.</b> It can show a clear failure, or a projection that roughly holds. It cannot fine tune anything, and nothing was tuned on it.</li>
+<li><b>One correction, made before any result.</b> Our draft rules said 81 moves. That count had five players with two clubs in one season counted twice; the real number is 76. The rules did not change. Separately, the draft counted 39 players for the second test below; the same count run on publication day, with this season's data updated since, gives 38. No player was removed by hand.</li>
+</ul></section>
+<section aria-labelledby="site"><h2 id="site">What changes on the site</h2>
+<ul class="note">
+<li>The free <a href="/tools/step-up-checker/">Step Up Checker</a> now covers League One: ratings, plus a projection of shots and goals plus assists at a typical Championship club, with an 80% range, labelled provisional. Attackers and midfielders only.</li>
+<li>The checker shows no destination score and no injury risk for League One players: neither is built for League One.</li>
+<li>Still no forecast for League One players who stay in League One. That is a different question, and it failed its own test in November.</li>
+<li>League Two is not rated.</li>
+</ul></section>
+<section aria-labelledby="s2"><h2 id="s2">The second test, frozen today</h2>
+<p class="note">The 76 moves above are seasons that had already finished. The clean test is players whose Championship season has not: the 38 League One attackers and midfielders from 2025/26 now playing in the Championship. About half of their season is already played, and we picked them because they are playing in the Championship now; the projections use nothing from this season. They are frozen today, from 2025/26 alone, at their current club: <a href="/analysis/league-one-step-up-2026-27.json">league-one-step-up-2026-27.json</a>, fingerprint (SHA-256) <code>a52f756a421357e9e288c46246892aa4fd167680b74658815c793b8591ebf05e</code>.</p>
+<p class="note">After the last Championship round of 2026/27 we score every one with 900+ minutes by the same pass mark. Fewer than 25 scoreable players and we call it insufficient evidence, with no verdict, and the label stays provisional. If it fails, the League One projection comes off the site and we publish the failure.</p></section>
+<section><div class="cta"><p class="note">Try any League One player in the free <a href="/tools/step-up-checker/">Step Up Checker</a>. Clubs and scouting platforms can license the full outputs: <a href="/licensing/">see licensing</a>. More frozen calls: <a href="/analysis/january-frozen/">January, frozen</a>.</p></div></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/players/">Players</a>
+    <a href="/january/">January lists</a>
+    <a href="/best/">Best players by position</a>
+    <a href="/analysis/player-cards/">Player cards</a>
+    <a href="/analysis/team-cards/">Team cards</a>
+    <a href="/analysis/">Quant Lab</a>
+    <a href="/licensing/">Licensing</a>
+    <a href="/legal.html">Legal</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <p>&copy; 2026 Quant Edge Syndicate</p>
+  </div>
+</footer>
+</body>
+</html>

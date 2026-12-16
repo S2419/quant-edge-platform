@@ -1,0 +1,843 @@
+{
+ "title": "League One to Championship step up test, stage 2: frozen projections",
+ "frozen": "2026-12-16",
+ "rule": "league_one_2025_26_per90 is the baseline: his League One rate, repeated. Each projection is [central, 80% range low, 80% range high] per 90 minutes, league only, from 2025/26 alone, at his 2026/27 Championship club. Scored after the last Championship round of 2026/27 on players with 900+ Championship minutes. A stat passes if its 80% ranges hold 70% to 90% of outcomes and the projection is closer than repeating his League One rate (bootstrap 95% interval below zero). Fewer than 25 scoreable players: insufficient evidence, no verdict.",
+ "players": [
+  {
+   "player_id": 284467,
+   "name": "J. Fevrier",
+   "league_one_club_2025_26": "Stockport County",
+   "championship_club_2026_27": "Blackburn",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.82,
+    "goals_assists": 0.182,
+    "minutes": 989
+   },
+   "shots_per90_80": [
+    1.47,
+    0.97,
+    2.12
+   ],
+   "goals_assists_per90_80": [
+    0.35,
+    0.15,
+    0.58
+   ]
+  },
+  {
+   "player_id": 45007,
+   "name": "E. Erhahon",
+   "league_one_club_2025_26": "Bolton",
+   "championship_club_2026_27": "Bolton",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 0.096,
+    "goals_assists": 0.144,
+    "minutes": 1877
+   },
+   "shots_per90_80": [
+    0.37,
+    0.0,
+    1.01
+   ],
+   "goals_assists_per90_80": [
+    0.05,
+    0,
+    0.28
+   ]
+  },
+  {
+   "player_id": 82034,
+   "name": "J. Sheehan",
+   "league_one_club_2025_26": "Bolton",
+   "championship_club_2026_27": "Bolton",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 0.93,
+    "goals_assists": 0.21,
+    "minutes": 3000
+   },
+   "shots_per90_80": [
+    0.9,
+    0.41,
+    1.54
+   ],
+   "goals_assists_per90_80": [
+    0.12,
+    0,
+    0.34
+   ]
+  },
+  {
+   "player_id": 17878,
+   "name": "S. Dalby",
+   "league_one_club_2025_26": "Bolton",
+   "championship_club_2026_27": "Bolton",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.819,
+    "goals_assists": 0.568,
+    "minutes": 2375
+   },
+   "shots_per90_80": [
+    1.47,
+    0.97,
+    2.12
+   ],
+   "goals_assists_per90_80": [
+    0.41,
+    0.21,
+    0.63
+   ]
+  },
+  {
+   "player_id": 123610,
+   "name": "T. Gale",
+   "league_one_club_2025_26": "Bolton",
+   "championship_club_2026_27": "Bolton",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 2.274,
+    "goals_assists": 0.426,
+    "minutes": 1900
+   },
+   "shots_per90_80": [
+    1.77,
+    1.26,
+    2.41
+   ],
+   "goals_assists_per90_80": [
+    0.43,
+    0.24,
+    0.66
+   ]
+  },
+  {
+   "player_id": 152952,
+   "name": "X. Simons",
+   "league_one_club_2025_26": "Bolton",
+   "championship_club_2026_27": "Bolton",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 0.932,
+    "goals_assists": 0.089,
+    "minutes": 2028
+   },
+   "shots_per90_80": [
+    0.9,
+    0.41,
+    1.55
+   ],
+   "goals_assists_per90_80": [
+    0.14,
+    0,
+    0.37
+   ]
+  },
+  {
+   "player_id": 303460,
+   "name": "D. Ballard",
+   "league_one_club_2025_26": "Leyton Orient",
+   "championship_club_2026_27": "Bristol City",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.76,
+    "goals_assists": 0.699,
+    "minutes": 3478
+   },
+   "shots_per90_80": [
+    1.43,
+    0.94,
+    2.07
+   ],
+   "goals_assists_per90_80": [
+    0.46,
+    0.27,
+    0.69
+   ]
+  },
+  {
+   "player_id": 180556,
+   "name": "L. Tolaj",
+   "league_one_club_2025_26": "Plymouth",
+   "championship_club_2026_27": "Bristol City",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 2.983,
+    "goals_assists": 0.932,
+    "minutes": 2414
+   },
+   "shots_per90_80": [
+    2.22,
+    1.71,
+    2.86
+   ],
+   "goals_assists_per90_80": [
+    0.62,
+    0.42,
+    0.84
+   ]
+  },
+  {
+   "player_id": 294904,
+   "name": "S. Bell",
+   "league_one_club_2025_26": "Wycombe",
+   "championship_club_2026_27": "Bristol City",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.339,
+    "goals_assists": 0.51,
+    "minutes": 1411
+   },
+   "shots_per90_80": [
+    1.16,
+    0.67,
+    1.81
+   ],
+   "goals_assists_per90_80": [
+    0.39,
+    0.19,
+    0.62
+   ]
+  },
+  {
+   "player_id": 288109,
+   "name": "A. Robertson",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.29,
+    "goals_assists": 0.374,
+    "minutes": 2163
+   },
+   "shots_per90_80": [
+    1.14,
+    0.63,
+    1.78
+   ],
+   "goals_assists_per90_80": [
+    0.24,
+    0.04,
+    0.47
+   ]
+  },
+  {
+   "player_id": 19462,
+   "name": "C. Robinson",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 2.727,
+    "goals_assists": 0.811,
+    "minutes": 1221
+   },
+   "shots_per90_80": [
+    2.06,
+    1.55,
+    2.7
+   ],
+   "goals_assists_per90_80": [
+    0.57,
+    0.38,
+    0.8
+   ]
+  },
+  {
+   "player_id": 41597,
+   "name": "C. Willock",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.241,
+    "goals_assists": 0.548,
+    "minutes": 2465
+   },
+   "shots_per90_80": [
+    1.1,
+    0.6,
+    1.75
+   ],
+   "goals_assists_per90_80": [
+    0.33,
+    0.14,
+    0.56
+   ]
+  },
+  {
+   "player_id": 383815,
+   "name": "Cian Ashford",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.321,
+    "goals_assists": 0.289,
+    "minutes": 2180
+   },
+   "shots_per90_80": [
+    1.15,
+    0.65,
+    1.79
+   ],
+   "goals_assists_per90_80": [
+    0.29,
+    0.09,
+    0.52
+   ]
+  },
+  {
+   "player_id": 44929,
+   "name": "D. Turnbull",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.261,
+    "goals_assists": 0.291,
+    "minutes": 1856
+   },
+   "shots_per90_80": [
+    1.12,
+    0.61,
+    1.76
+   ],
+   "goals_assists_per90_80": [
+    0.16,
+    0,
+    0.38
+   ]
+  },
+  {
+   "player_id": 379621,
+   "name": "J. Colwill",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 0.973,
+    "goals_assists": 0.324,
+    "minutes": 1943
+   },
+   "shots_per90_80": [
+    0.93,
+    0.43,
+    1.57
+   ],
+   "goals_assists_per90_80": [
+    0.24,
+    0.04,
+    0.46
+   ]
+  },
+  {
+   "player_id": 161803,
+   "name": "J. Moylan",
+   "league_one_club_2025_26": "Lincoln",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 2.319,
+    "goals_assists": 0.744,
+    "minutes": 2057
+   },
+   "shots_per90_80": [
+    1.79,
+    1.29,
+    2.44
+   ],
+   "goals_assists_per90_80": [
+    0.53,
+    0.33,
+    0.75
+   ]
+  },
+  {
+   "player_id": 137071,
+   "name": "O. Tanner",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.544,
+    "goals_assists": 0.681,
+    "minutes": 1982
+   },
+   "shots_per90_80": [
+    1.3,
+    0.79,
+    1.94
+   ],
+   "goals_assists_per90_80": [
+    0.36,
+    0.16,
+    0.59
+   ]
+  },
+  {
+   "player_id": 301184,
+   "name": "R. Colwill",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.94,
+    "goals_assists": 0.522,
+    "minutes": 2412
+   },
+   "shots_per90_80": [
+    1.55,
+    1.05,
+    2.19
+   ],
+   "goals_assists_per90_80": [
+    0.41,
+    0.21,
+    0.63
+   ]
+  },
+  {
+   "player_id": 320017,
+   "name": "Y. Salech",
+   "league_one_club_2025_26": "Cardiff",
+   "championship_club_2026_27": "Cardiff",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 2.925,
+    "goals_assists": 0.684,
+    "minutes": 2369
+   },
+   "shots_per90_80": [
+    2.18,
+    1.68,
+    2.82
+   ],
+   "goals_assists_per90_80": [
+    0.55,
+    0.35,
+    0.77
+   ]
+  },
+  {
+   "player_id": 180997,
+   "name": "M. Alli",
+   "league_one_club_2025_26": "Luton",
+   "championship_club_2026_27": "Charlton",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.43,
+    "goals_assists": 0.268,
+    "minutes": 1007
+   },
+   "shots_per90_80": [
+    1.23,
+    0.72,
+    1.87
+   ],
+   "goals_assists_per90_80": [
+    0.26,
+    0.07,
+    0.49
+   ]
+  },
+  {
+   "player_id": 17730,
+   "name": "B. House",
+   "league_one_club_2025_26": "Lincoln",
+   "championship_club_2026_27": "Lincoln",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.422,
+    "goals_assists": 0.376,
+    "minutes": 2152
+   },
+   "shots_per90_80": [
+    1.22,
+    0.72,
+    1.86
+   ],
+   "goals_assists_per90_80": [
+    0.37,
+    0.18,
+    0.6
+   ]
+  },
+  {
+   "player_id": 17438,
+   "name": "C. McGrandles",
+   "league_one_club_2025_26": "Lincoln",
+   "championship_club_2026_27": "Lincoln",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 0.228,
+    "goals_assists": 0.16,
+    "minutes": 3941
+   },
+   "shots_per90_80": [
+    0.45,
+    0.0,
+    1.1
+   ],
+   "goals_assists_per90_80": [
+    0.1,
+    0,
+    0.32
+   ]
+  },
+  {
+   "player_id": 362270,
+   "name": "E. Wheatley",
+   "league_one_club_2025_26": "Northampton",
+   "championship_club_2026_27": "Lincoln",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.192,
+    "goals_assists": 0.227,
+    "minutes": 1585
+   },
+   "shots_per90_80": [
+    1.07,
+    0.57,
+    1.71
+   ],
+   "goals_assists_per90_80": [
+    0.34,
+    0.14,
+    0.56
+   ]
+  },
+  {
+   "player_id": 297232,
+   "name": "F. Draper",
+   "league_one_club_2025_26": "Lincoln",
+   "championship_club_2026_27": "Lincoln",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.945,
+    "goals_assists": 0.463,
+    "minutes": 1943
+   },
+   "shots_per90_80": [
+    1.55,
+    1.06,
+    2.2
+   ],
+   "goals_assists_per90_80": [
+    0.44,
+    0.24,
+    0.67
+   ]
+  },
+  {
+   "player_id": 304249,
+   "name": "I. Varfolomeev",
+   "league_one_club_2025_26": "Lincoln",
+   "championship_club_2026_27": "Lincoln",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 0.75,
+    "goals_assists": 0.107,
+    "minutes": 1679
+   },
+   "shots_per90_80": [
+    0.78,
+    0.29,
+    1.43
+   ],
+   "goals_assists_per90_80": [
+    0.21,
+    0.02,
+    0.44
+   ]
+  },
+  {
+   "player_id": 18372,
+   "name": "R. Hackett",
+   "league_one_club_2025_26": "Lincoln",
+   "championship_club_2026_27": "Lincoln",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.461,
+    "goals_assists": 0.59,
+    "minutes": 2896
+   },
+   "shots_per90_80": [
+    1.24,
+    0.74,
+    1.89
+   ],
+   "goals_assists_per90_80": [
+    0.42,
+    0.23,
+    0.65
+   ]
+  },
+  {
+   "player_id": 298049,
+   "name": "R. Street",
+   "league_one_club_2025_26": "Lincoln",
+   "championship_club_2026_27": "Lincoln",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 1.539,
+    "goals_assists": 0.399,
+    "minutes": 3158
+   },
+   "shots_per90_80": [
+    1.29,
+    0.79,
+    1.94
+   ],
+   "goals_assists_per90_80": [
+    0.38,
+    0.18,
+    0.61
+   ]
+  },
+  {
+   "player_id": 19993,
+   "name": "T. Bayliss",
+   "league_one_club_2025_26": "Lincoln",
+   "championship_club_2026_27": "Lincoln",
+   "kind": "promoted with club",
+   "league_one_2025_26_per90": {
+    "shots": 0.722,
+    "goals_assists": 0.19,
+    "minutes": 2370
+   },
+   "shots_per90_80": [
+    0.77,
+    0.27,
+    1.42
+   ],
+   "goals_assists_per90_80": [
+    0.22,
+    0.02,
+    0.45
+   ]
+  },
+  {
+   "player_id": 309501,
+   "name": "A. Cozier-Duberry",
+   "league_one_club_2025_26": "Bolton",
+   "championship_club_2026_27": "Middlesbrough",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 2.249,
+    "goals_assists": 0.585,
+    "minutes": 2921
+   },
+   "shots_per90_80": [
+    1.75,
+    1.24,
+    2.39
+   ],
+   "goals_assists_per90_80": [
+    0.44,
+    0.24,
+    0.66
+   ]
+  },
+  {
+   "player_id": 286773,
+   "name": "Leo Castledine",
+   "league_one_club_2025_26": "Huddersfield",
+   "championship_club_2026_27": "Middlesbrough",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 2.09,
+    "goals_assists": 0.784,
+    "minutes": 1378
+   },
+   "shots_per90_80": [
+    1.65,
+    1.15,
+    2.29
+   ],
+   "goals_assists_per90_80": [
+    0.53,
+    0.33,
+    0.76
+   ]
+  },
+  {
+   "player_id": 297641,
+   "name": "Jenson Metcalfe",
+   "league_one_club_2025_26": "Bradford",
+   "championship_club_2026_27": "Millwall",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.192,
+    "goals_assists": 0.06,
+    "minutes": 3021
+   },
+   "shots_per90_80": [
+    1.07,
+    0.57,
+    1.71
+   ],
+   "goals_assists_per90_80": [
+    0.18,
+    0,
+    0.41
+   ]
+  },
+  {
+   "player_id": 405300,
+   "name": "K. Lisbie",
+   "league_one_club_2025_26": "Peterborough",
+   "championship_club_2026_27": "Millwall",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.394,
+    "goals_assists": 0.502,
+    "minutes": 3229
+   },
+   "shots_per90_80": [
+    1.2,
+    0.7,
+    1.84
+   ],
+   "goals_assists_per90_80": [
+    0.4,
+    0.2,
+    0.63
+   ]
+  },
+  {
+   "player_id": 82023,
+   "name": "O. Bailey",
+   "league_one_club_2025_26": "Stockport County",
+   "championship_club_2026_27": "Portsmouth",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 0.934,
+    "goals_assists": 0.234,
+    "minutes": 3082
+   },
+   "shots_per90_80": [
+    0.9,
+    0.41,
+    1.55
+   ],
+   "goals_assists_per90_80": [
+    0.18,
+    0,
+    0.41
+   ]
+  },
+  {
+   "player_id": 82967,
+   "name": "T. Shade",
+   "league_one_club_2025_26": "Burton Albion",
+   "championship_club_2026_27": "Portsmouth",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 2.042,
+    "goals_assists": 0.324,
+    "minutes": 2777
+   },
+   "shots_per90_80": [
+    1.61,
+    1.12,
+    2.25
+   ],
+   "goals_assists_per90_80": [
+    0.41,
+    0.21,
+    0.64
+   ]
+  },
+  {
+   "player_id": 308868,
+   "name": "J. Kenny",
+   "league_one_club_2025_26": "Bolton",
+   "championship_club_2026_27": "Preston",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 2.693,
+    "goals_assists": 0.836,
+    "minutes": 969
+   },
+   "shots_per90_80": [
+    2.03,
+    1.53,
+    2.68
+   ],
+   "goals_assists_per90_80": [
+    0.61,
+    0.41,
+    0.84
+   ]
+  },
+  {
+   "player_id": 171059,
+   "name": "J. Baptiste",
+   "league_one_club_2025_26": "Rotherham",
+   "championship_club_2026_27": "Sheffield Utd",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 0.416,
+    "goals_assists": 0.059,
+    "minutes": 3031
+   },
+   "shots_per90_80": [
+    0.58,
+    0.07,
+    1.22
+   ],
+   "goals_assists_per90_80": [
+    0.09,
+    0,
+    0.32
+   ]
+  },
+  {
+   "player_id": 330982,
+   "name": "J. Morgan",
+   "league_one_club_2025_26": "Peterborough",
+   "championship_club_2026_27": "West Brom",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.446,
+    "goals_assists": 0.571,
+    "minutes": 2365
+   },
+   "shots_per90_80": [
+    1.24,
+    0.73,
+    1.88
+   ],
+   "goals_assists_per90_80": [
+    0.35,
+    0.15,
+    0.58
+   ]
+  },
+  {
+   "player_id": 45322,
+   "name": "D. Keillor-Dunn",
+   "league_one_club_2025_26": "Barnsley",
+   "championship_club_2026_27": "Wrexham",
+   "kind": "changed club",
+   "league_one_2025_26_per90": {
+    "shots": 1.903,
+    "goals_assists": 0.634,
+    "minutes": 1986
+   },
+   "shots_per90_80": [
+    1.52,
+    1.03,
+    2.17
+   ],
+   "goals_assists_per90_80": [
+    0.47,
+    0.28,
+    0.7
+   ]
+  }
+ ]
+}

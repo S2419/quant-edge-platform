@@ -23,14 +23,6 @@
     plSel.innerHTML = ''; plSel.disabled = true;
     var key = divSel.value;
     if (!key) { plSel.innerHTML = '<option value="">Choose a division first</option>'; return; }
-    if (key === 'league-one') {
-      plSel.innerHTML = '<option value="">Not available yet</option>';
-      out.innerHTML = '<p><b>League One: coming after our step up test.</b> A Championship projection is not yet available for ' +
-        'League One players. Our projections cover 14 divisions and League One is not one of them, so we show no League One ' +
-        'projection, destination score or injury risk until the test is done and published. Their 2025/26 ratings are on the ' +
-        '<a href="/players/">player pages</a>.</p>';
-      return;
-    }
     plSel.innerHTML = '<option value="">Loading players</option>';
     var go = function (d) {
       data = d;
@@ -68,7 +60,9 @@
       '<th class="n">Rating</th></tr></thead><tbody>' +
       p.r.map(function (x) { return '<tr><td>' + esc(d.attrs[x[0]]) + '</td><td class="n">' + x[1] + '</td></tr>'; }).join('') +
       '</tbody></table></div>';
-    h += '<h4>Projection at a typical ' + esc(d.to) + ' club</h4>';
+    h += '<h4>Projection at a typical ' + esc(d.to) + ' club' + (d.provisional && !p.pr.x ? ', provisional' : '') + '</h4>';
+    if (d.provisional && !p.pr.x) h += '<p class="fine">Provisional: it passed our test on past moves and is scored again on ' +
+      'players stepping up this season in May 2027. <a href="' + esc(d.provisional) + '">How we tested it</a>.</p>';
     if (p.pr.x) {
       h += '<p>' + (p.pr.x === 'championship step'
         ? 'No projection: the step from the Championship to the Premier League has not passed our test, so we publish no ' +
@@ -83,7 +77,9 @@
         p.pr.gp + '% of ' + esc(d.to) + ' ' + pos + ' managed in 2025/26.</p>';
     }
     h += '<h4>Best-fit clubs in ' + d.the_to + esc(d.to) + '</h4>';
-    if (p.d.x) {
+    if (p.d.x === 'league one') {
+      h += '<p>Not shown: destination scores do not cover League One.</p>';
+    } else if (p.d.x) {
       h += '<p>No destination scores: INSUFFICIENT_DATA. ' + esc(why(p.d.x)) + '.</p>';
     } else {
       h += '<div class="tw"><table><thead><tr><th>Club</th><th class="n">Destination score</th></tr></thead><tbody>' +
