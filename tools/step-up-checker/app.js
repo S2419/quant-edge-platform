@@ -1,11 +1,12 @@
 /* Step Up Checker: reads the precomputed snapshot for one division and shows one player's result.
  * Built by step_up_checker.py, which copies this file to /tools/step-up-checker/app.js.
- * No result URLs: the page address never changes, so there is nothing per player to index. */
+ * No result URLs: the page address never changes, so there is nothing per player to index. A link from a player page
+ * may add ?div=<division key>&id=<player id> to open on his result; the canonical URL stays the tool page. */
 (function () {
   var divSel = document.getElementById('su-div'), plSel = document.getElementById('su-player');
   var out = document.getElementById('su-result'), mail = document.getElementById('su-email');
   if (!divSel || !plSel || !out) return;
-  var data = null, cache = {};
+  var data = null, cache = {}, want = null;
   var POS = { Attacker: 'attackers', Midfielder: 'midfielders', Defender: 'defenders' };
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -41,6 +42,12 @@
       plSel.innerHTML = '<option value="">Choose a player (' + d.players.length + ')</option>' +
         order.map(function (c) { return '<optgroup label="' + esc(c) + '">' + groups[c].join('') + '</optgroup>'; }).join('');
       plSel.disabled = false;
+      if (want) {
+        var at = -1;
+        d.players.forEach(function (p, i) { if (String(p.i) === want) at = i; });
+        want = null;
+        if (at >= 0) { plSel.value = String(at); plSel.dispatchEvent(new Event('change')); }
+      }
     };
     if (cache[key]) return go(cache[key]);
     fetch('/tools/step-up-checker/' + key + '.json').then(function (r) { return r.json(); })
@@ -103,6 +110,11 @@
     }
     track('step_up_check', { division: d.div, position: p.p });
   });
+
+  var q = new URLSearchParams(location.search), qd = (q.get('div') || '').replace(/[^a-z0-9-]/g, ''), qi = q.get('id');
+  if (qd && /^\d+$/.test(qi || '') && divSel.querySelector('option[value="' + qd + '"]')) {
+    want = qi; divSel.value = qd; divSel.dispatchEvent(new Event('change'));
+  }
 
   if (mail) mail.addEventListener('submit', function () { track('step_up_email_submit', { division: document.getElementById('su-e-div').value }); });
 })();

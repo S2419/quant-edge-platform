@@ -133,12 +133,19 @@
 
 /* Conversion clicks (only sent if the visitor accepted analytics; nothing loads otherwise).
  * licensing_cta_click: any link to /licensing/, with the page type it came from.
- * licensing_call_click: the "Book a 20-minute call" button (institutional licence).
+ * licensing_call_click: any "Book a call" link (#call on /licensing/, or /licensing/#call from another page).
  * scout_pro_checkout_click: the Scout Pro checkout button.
- * Each carries entry_page, the first page of the visit, so a checkout can be traced to a player or January page. */
+ * licence_checkout_click: the institutional licence checkout button.
+ * Each carries entry_page, the first page of the visit, so a checkout can be traced to a player or January page.
+ * The entry page is kept in this tab's sessionStorage only once the visitor has accepted analytics. */
 (function () {
   var ENTRY = 'qes_entry';
-  try { if (!sessionStorage.getItem(ENTRY)) sessionStorage.setItem(ENTRY, location.pathname); } catch (e) {}
+  function ok() { try { return localStorage.getItem('qes_analytics') === 'granted'; } catch (e) { return false; } }
+  function mark() { try { if (ok() && !sessionStorage.getItem(ENTRY)) sessionStorage.setItem(ENTRY, location.pathname); } catch (e) {} }
+  mark();
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-choice="granted"]')) setTimeout(mark, 0);
+  }, true);
   function entry() { try { return sessionStorage.getItem(ENTRY) || ''; } catch (e) { return ''; } }
   function kind(p) {
     var s = (p || '').split('/')[1] || 'home';
@@ -156,7 +163,8 @@
     if (!a) return;
     var h = a.getAttribute('href') || '';
     if (h.indexOf('buy.stripe.com/5kQ3cvcPS9hB4lA2dqejK04') >= 0) send('scout_pro_checkout_click', a);   // sp-buy carries this only once the business box is ticked
-    else if (h.indexOf('buy.stripe.com/5kQ7sL5nq51lcS65pCejK03') >= 0) send('licensing_call_click', a);
+    else if (h.indexOf('buy.stripe.com/5kQ7sL5nq51lcS65pCejK03') >= 0) send('licence_checkout_click', a);
+    else if (/^(https:\/\/quantedgesyndicate\.com)?(\/licensing\/)?#call$/.test(h)) send('licensing_call_click', a);
     else if (/^(https:\/\/quantedgesyndicate\.com)?\/licensing\/?(#.*)?$/.test(h)) send('licensing_cta_click', a);
   }, true);
 })();
