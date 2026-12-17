@@ -113,7 +113,7 @@
   .hub ul { margin: 0; padding-left: 18px; columns: 2; } @media (max-width: 640px) { .hub ul { columns: 1; } }
   blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 0 4px 18px; color: var(--fg); }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://quantedgesyndicate.com/tools/step-up-checker/", "name": "Step Up Checker", "dateModified": "2026-12-16", "description": "Free tool: ratings, best-fit clubs one division up and a tested projection for second division and League One players.", "publisher": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://quantedgesyndicate.com/"}, {"@type": "ListItem", "position": 2, "name": "Step Up Checker", "item": "https://quantedgesyndicate.com/tools/step-up-checker/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://quantedgesyndicate.com/tools/step-up-checker/", "name": "Step Up Checker", "dateModified": "2026-12-17", "description": "Free tool: ratings, best-fit clubs one division up and a tested projection for second division and League One players.", "publisher": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://quantedgesyndicate.com/"}, {"@type": "ListItem", "position": 2, "name": "Step Up Checker", "item": "https://quantedgesyndicate.com/tools/step-up-checker/"}]}]}</script>
 <style>
   .su-form { display: grid; gap: 12px; max-width: 560px; }
   .su-form label, .su-email label { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
@@ -129,6 +129,9 @@
   .su-email { margin-top: 22px; max-width: 560px; border: 1px solid var(--accent); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; }
   .su-email[hidden] { display: none; }
   .su-email p { margin: 0; color: var(--muted); }
+  .su-email h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 0; }
+  .su-email .su-ok { color: var(--accent); } .su-email .su-err { color: #ff8a8a; }
+  .su-email .qe-proof { font-size: 14px; }
   .hp { position: absolute; left: -9999px; }
 </style>
 <script src="/tools/step-up-checker/app.js" defer></script>
@@ -169,14 +172,21 @@
 </form>
 <noscript><p class="note">The checker needs JavaScript. The worked example below shows exactly what it returns.</p></noscript>
 <div id="su-result" class="su-result" aria-live="polite"></div>
-<form id="su-email" name="step-up-shortlist" method="POST" action="/licensing/thanks/" data-netlify="true" netlify-honeypot="company_website" class="su-email" hidden>
+<form id="su-email" name="step-up-shortlist" method="POST" action="/tools/step-up-checker/thanks/" data-netlify="true" netlify-honeypot="company_website" class="su-email" hidden>
 <input type="hidden" name="form-name" value="step-up-shortlist">
-<input type="hidden" name="player" id="su-e-player"><input type="hidden" name="division" id="su-e-div"><input type="hidden" name="position" id="su-e-pos">
+<input type="hidden" name="player" id="su-e-player"><input type="hidden" name="division" id="su-e-div"><input type="hidden" name="position" id="su-e-pos"><input type="hidden" name="result_type" id="su-e-type">
 <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
-<p><b>Optional:</b> leave a work email and we will send you the full shortlist for this position in this division.</p>
+<h3>Free pilot: three names for one role</h3>
+<p>Pick one club and one role. We will run a pilot shortlist of three names for it, free, and you judge them against your own list. We reply within 48 working hours. Optional. Your result above stays free either way.</p>
+<p class="fine">For clubs in the 15 divisions we rate, outfield roles only. Names come from players we rate (900+ league minutes in 2025/26), with ratings and, where our tests support it, a projection. No Premier League projection for Championship players. League Two is not rated.</p>
+<label>Club <input name="club" required autocomplete="organization"></label>
+<label>Role <input name="role" id="su-e-role" required></label>
 <label>Work email <input name="email" type="email" required autocomplete="email"></label>
 <p class="fine">We use your email only to send the shortlist and reply to you. See our <a href="/legal.html#licensing-enquiries">privacy notice</a>.</p>
-<button class="btn" type="submit">Send me the shortlist</button>
+<button class="btn" type="submit">Request the free pilot</button>
+<p class="su-ok" id="su-ok" role="status" hidden><b>Thanks, your request is in.</b> We will reply by email with your three names within 48 working hours.</p>
+<p class="su-err" id="su-err" role="alert" hidden><b>That did not send.</b> Your details are still in the form, so please try again. If it fails again, email <a href="mailto:advanceddata7@gmail.com">advanceddata7@gmail.com</a>.</p>
+<p class="qe-proof">Our January lists are frozen and will be scored in public in May 2027, misses included: <a href="/january/">the January lists</a>.</p>
 </form></section>
 
 <section aria-labelledby="how"><h2 id="how">How it is worked out</h2>
@@ -200,7 +210,6 @@
 <li>League Two is not rated, so it is not in the checker.</li>
 </ul></section>
 
-<section><div class="cta"><p class="note">The full shortlist for a club and role, with projections, destination scores and injury risk scores, is available to licensees: <a href="/licensing/">see licensing</a>. Scouts and analysts working for a business can use <a href="/licensing/">Scout Pro</a>.</p></div></section>
 <p class="fine">Season: ratings are 2025/26; projections and injury risk are for 2026/27. Last updated 16 December 2026. Derived ratings and model outputs only.</p>
 </div>
 </main>
