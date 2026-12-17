@@ -14,7 +14,7 @@ Ratings cover 4,378 players and 288 clubs in 15 divisions. Transfer projections 
 - [Arsenal's left wing](https://quantedgesyndicate.com/analysis/arsenal-left-wing/): a worked example, 120 left wingers filtered to 3.
 
 ## Players and January (added 2026-12-13)
-- [Player pages](https://quantedgesyndicate.com/players/): one page per player, 4,378 players in 15 divisions: ratings 1 to 20 against position and division, a tested shots forecast where one exists, injury risk in 7 leagues, and the three best-fit clubs by destination score.
+- [Player pages](https://quantedgesyndicate.com/players/): one page per player, 4,378 players in 15 divisions: ratings 1 to 20 against position and division, a tested shots forecast where one exists, a provisional Championship projection for League One attackers and midfielders, injury risk in 7 leagues, and the three best-fit clubs by destination score.
 - [January lists](https://quantedgesyndicate.com/january/): frozen lists scored in May 2027.
 - [Who should Arsenal sign in January](https://quantedgesyndicate.com/january/who-should-arsenal-sign/): three names per attacking role, frozen with a date.
 - [The best left wingers available in January](https://quantedgesyndicate.com/january/best-left-wingers-available/): ten names from a rule written before any name was drawn.
