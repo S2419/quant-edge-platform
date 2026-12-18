@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics, only after consent: see /consent.js -->
+<script src="/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.png">
+<title>Young talent: a test scored over years | Quant Edge</title>
+<meta name="description" content="A pre-registered test of young player development. 71 under-21s flagged from 2025/26, frozen and scored after May 2028. Back-test on two past cohorts, limits included.">
+<link rel="canonical" href="https://quantedgesyndicate.com/analysis/young-talent-test/">
+<meta property="og:title" content="Young talent: a test scored over years | Quant Edge">
+<meta property="og:description" content="A pre-registered test of young player development. 71 under-21s flagged from 2025/26, frozen and scored after May 2028. Back-test on two past cohorts, limits included.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantedgesyndicate.com/analysis/young-talent-test/">
+<meta property="og:image" content="https://quantedgesyndicate.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --bg2: #0c0c0c; --bg3: #141414; --fg: #ffffff; --muted: #9a9a9a; --dim: #6b6b6b;
+    --accent: #a6f000; --border: #1f1f1f; --border-hi: #2c2c2c;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+    color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 99; }
+  .skip:focus { left: 8px; }
+
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .bar .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font: 700 20px var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .bar .logo:hover { text-decoration: none; }
+  .bar .logo img { height: 40px; width: 40px; display: block; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--fg); background: var(--bg3); text-decoration: none; }
+  .bar nav a.cta-mini { color: #000; background: var(--accent); }
+  @media (max-width: 640px) { .bar nav a.hide-s { display: none; } .bar .logo img { height: 34px; width: 34px; } .bar .logo { font-size: 17px; } }
+
+  .hero { position: relative; padding: 56px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -60px 0 auto; height: 560px; pointer-events: none; z-index: -1;
+    background: radial-gradient(600px 340px at 78% 30%, rgba(166,240,0,.12), transparent 70%); }
+  .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font: 700 clamp(38px, 6.4vw, 68px)/0.95 var(--cond); letter-spacing: -.01em; margin: 0 0 14px; text-transform: uppercase; max-width: 900px; }
+  .h1-sub { font: 600 clamp(22px, 3.2vw, 32px)/1.1 var(--cond); text-transform: uppercase; color: var(--accent); margin: 0 0 22px; letter-spacing: .01em; }
+  .lede { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 { font: 700 clamp(28px, 4vw, 40px)/1 var(--cond); text-transform: uppercase; margin: 0 0 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .stat .n { font: 700 46px/1 var(--cond); color: var(--accent); margin: 0 0 6px; }
+  .stat h3 { font-size: 17px; margin: 0 0 6px; }
+  .stat p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .example { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; display: grid; gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  @media (max-width: 760px) { .example { grid-template-columns: 1fr; } }
+  .funnel { display: flex; align-items: baseline; gap: 14px; font: 700 64px/1 var(--cond); }
+  .funnel .arrow { color: var(--dim); font-size: 40px; }
+  .funnel .to { color: var(--accent); }
+  .funnel small { display: block; font: 600 13px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .example p { color: var(--muted); margin: 0 0 10px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .box { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .box h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 0 0 12px; }
+  .box.no h3 { color: var(--muted); }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 0 0 10px; color: var(--muted); }
+  .box li b { color: var(--fg); font-weight: 600; }
+
+  form { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; max-width: 620px; display: grid; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input { background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--fg); font-size: 16px; padding: 12px; min-height: 46px; }
+  input:focus { border-color: var(--accent); outline: none; }
+  .hp { position: absolute; left: -9999px; }
+  .fine { color: var(--dim); font-size: 13px; margin: 0; }
+  button.btn { border: 0; cursor: pointer; justify-self: start; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+
+  .crumb { color: var(--dim); font-size: 13px; margin: 26px 0 0; }
+  .crumb a { color: var(--muted); }
+  .note { color: var(--muted); max-width: 760px; }
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-hi); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; background: var(--bg2); position: sticky; top: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hi { color: var(--accent); font-weight: 700; }
+  .leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .leaders .box ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  .leaders .box li b { color: var(--fg); }
+  .cta { background: var(--bg2); border: 1px solid var(--accent); border-radius: 12px; padding: 20px 22px; }
+  .hub h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 22px 0 8px; }
+  .hub ul { margin: 0; padding-left: 18px; columns: 2; } @media (max-width: 640px) { .hub ul { columns: 1; } }
+  blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 0 4px 18px; color: var(--fg); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Young talent: a test we score over years, not one season", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "publisher": {"@type": "Organization", "name": "Quant Edge Syndicate", "url": "https://quantedgesyndicate.com/"}, "mainEntityOfPage": "https://quantedgesyndicate.com/analysis/young-talent-test/"}</script>
+<!-- qe:authcss --><style>.qe-auth{border:1px solid var(--accent,var(--acc,#5BE12C));border-radius:12px;padding:16px 20px;margin:18px 0 26px;background:var(--bg2,transparent)}.qe-auth h2{font-size:20px;margin:0 0 8px}.qe-auth dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.qe-auth dt{font-weight:700}.qe-auth dd{margin:0;color:var(--fg,inherit)}.qe-auth .rel{margin:12px 0 0;font-size:14px;color:var(--muted,inherit)}.qe-auth .pre{margin:8px 0 0;font-size:13px;color:var(--muted,inherit)}@media(max-width:560px){.qe-auth dl{grid-template-columns:1fr}.qe-auth dd{margin-bottom:6px}}</style><!-- /qe:authcss --></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Quant Edge Syndicate, home"><img src="/qes_logo.png" alt="" width="40" height="40">Quant Edge</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="/analysis/player-cards/">Players</a>
+      <a class="hide-s" href="/analysis/team-cards/">Teams</a>
+      <a class="hide-s" href="/analysis/">Quant Lab</a>
+      <a class="cta-mini" href="/licensing/">Licensing</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> / <a href="/analysis/">Quant Lab</a> / Young talent</p>
+<div class="hero" style="padding-top:28px"><p class="eyebrow">Quant Lab &middot; pre-registered test &middot; 18 December 2026</p>
+<h1>Young talent: a test we score over years, not one season</h1>
+<p class="lede">Can a young player&#x27;s numbers tell you who will make it? We wrote the test down first and froze it to be scored over years, not one season. On two past cohorts the pattern showed up: under-21 regulars in the top 10% of our score were established two seasons later (a level up, or in the top half of the big five) 47% and 53% of the time, against 24% and 26% for the rest. That is seen data, so it proves less than it looks. The real test is the 71 players flagged from 2025/26, frozen today and first scored after May 2028.</p></div><!-- qe:authority --><aside class='qe-auth' aria-labelledby='qe-auth-h'><h2 id='qe-auth-h'>At a glance</h2><dl><dt>Question</dt><dd>Do a young regular's numbers pick out who goes on to play regularly at a higher level, beyond age, minutes, level and club strength?</dd><dt>Sample</dt><dd>Under-21 regulars with 900+ league minutes in 14 divisions: 607 in 2022/23 and 669 in 2023/24 for the back-test, and 673 in 2025/26 frozen for the real test.</dd><dt>Test</dt><dd>Rules fixed on 18 December 2026 before any result. The top 10% by score in each position group and level are flagged, then checked two and three seasons later. Each forward cohort needs all three parts of the pass mark, and the first two forward cohorts must pass at two seasons.</dd><dt>Result</dt><dd>Back-test only so far: flagged players were established 47% and 53% of the time two seasons later, against 24% and 26% for the rest. The 71 players flagged from 2025/26 are first scored after May 2028.</dd><dt>Limitation</dt><dd>The back-test is seen data and small. The signal is strongest in the big five, where the outcome partly measures numbers carrying over; outside it the groups are around 20 players. At three seasons the defenders failed. Minutes depend on managers and injuries as well as ability.</dd><dt>Decision use</dt><dd>Treat the flag as a reason to look again at a young player's numbers, next to video and live scouting, not as a finding. It is no verdict on any one player, or on price or fit.</dd></dl><p class='rel'>Related: <a href='/best/under-21s/'>Best under-21s by position</a> · <a href='/analysis/which-football-stats-persist/'>Which stats persist</a> · <a href='/best/'>Best players by position</a> · <a href='/tools/step-up-checker/'>Step Up Checker, free</a> · <a href='/analysis/january-frozen/'>January, frozen</a></p></aside><!-- /qe:authority -->
+<section aria-labelledby="q"><h2 id="q">The question</h2>
+<p class="note">Every scout has a list of young players who will make it. Most lists are never checked. Ours is a hypothesis: an under-21 regular whose numbers are high for his position, compared with under-21s at the same level, goes on to play regularly a level up more often than the rest. And it has to add something over the obvious signals a scout already has: age, minutes, the level he plays at and how strong his club is. A list led by the best-known teenagers at the biggest clubs would prove nothing.</p>
+<p class="note">Development takes two or three seasons to show, so one season cannot answer this. We freeze a cohort each year and score each one two and three seasons later.</p></section>
+<section aria-labelledby="rules"><h2 id="rules">The rules, fixed before any result</h2>
+<ul class="note">
+<li><b>Who:</b> outfield players aged 21 or under on 1 September, with 900+ league minutes at one club in one of 14 divisions: the big five, four other top divisions (Eredivisie, Primeira Liga, Belgian Pro League, Scottish Premiership) and five second divisions (Championship, Segunda División, Serie B, 2. Bundesliga, Ligue 2). League One, League Two and goalkeepers are out.</li>
+<li><b>Score:</b> his ratings for that season, each a rank against his position in his own division, averaged over the measures that carry over from one season to the next in our <a href="/analysis/which-football-stats-persist/">persistence test</a>. Every measure counts the same.</li>
+<li><b>The call:</b> flagged if he is in the top 10% of under-21s in his position group (attackers, midfielders, defenders) at his level (big five, other top divisions, second divisions). He is only compared with young players at the same level.</li>
+<li><b>Established a level up:</b> two and three seasons later, 900+ league minutes at one club in a higher level. For a player already in the big five: 900+ minutes in the big five and in the top half of his position there. A player who drops out of our divisions or plays less counts as not established.</li>
+<li><b>Pass mark for each frozen cohort, all three needed:</b> flagged players established more often than the rest overall (p under 0.05); flagged ahead of the rest in at least 2 of the 3 position groups; and a model with the score beats a model with only age, position, minutes, level and club strength, both fitted on past cohorts and frozen on the day the cohort is frozen. The first two forward cohorts must both pass at two seasons before we call it supported.</li>
+</ul></section>
+<section aria-labelledby="bt"><h2 id="bt">The back-test: two past cohorts</h2>
+<p class="note">Played out on the 607 under-21 regulars of 2022/23 and the 669 of 2023/24. Read it as a sanity check, not proof: the measures in the score were chosen with seasons that include these outcomes.</p>
+<h3>2022/23 cohort, two seasons later (2024/25)</h3>
+<div class="tw"><table><thead><tr><th>Group</th><th class='n'>Flagged, established</th><th class='n'>Not flagged, established</th><th class='n'>p</th></tr></thead><tbody><tr><td>Attackers</td><td class='n'>11 of 17 (65%)</td><td class='n'>39 of 141 (28%)</td><td class='n'>0.003</td></tr><tr><td>Midfielders</td><td class='n'>11 of 22 (50%)</td><td class='n'>51 of 188 (27%)</td><td class='n'>0.027</td></tr><tr><td>Defenders</td><td class='n'>8 of 25 (32%)</td><td class='n'>42 of 214 (20%)</td><td class='n'>0.121</td></tr><tr><td><b>All</b></td><td class='n'>30 of 64 (47%)</td><td class='n'>132 of 543 (24%)</td><td class='n'>under 0.001</td></tr></tbody></table></div>
+<h3>2023/24 cohort, two seasons later (2025/26)</h3>
+<div class="tw"><table><thead><tr><th>Group</th><th class='n'>Flagged, established</th><th class='n'>Not flagged, established</th><th class='n'>p</th></tr></thead><tbody><tr><td>Attackers</td><td class='n'>11 of 20 (55%)</td><td class='n'>43 of 159 (27%)</td><td class='n'>0.013</td></tr><tr><td>Midfielders</td><td class='n'>11 of 25 (44%)</td><td class='n'>51 of 215 (24%)</td><td class='n'>0.029</td></tr><tr><td>Defenders</td><td class='n'>16 of 27 (59%)</td><td class='n'>60 of 223 (27%)</td><td class='n'>under 0.001</td></tr><tr><td><b>All</b></td><td class='n'>38 of 72 (53%)</td><td class='n'>154 of 597 (26%)</td><td class='n'>under 0.001</td></tr></tbody></table></div>
+<h3>2022/23 cohort, three seasons later (2025/26)</h3>
+<div class="tw"><table><thead><tr><th>Group</th><th class='n'>Flagged, established</th><th class='n'>Not flagged, established</th><th class='n'>p</th></tr></thead><tbody><tr><td>Attackers</td><td class='n'>10 of 17 (59%)</td><td class='n'>45 of 141 (32%)</td><td class='n'>0.029</td></tr><tr><td>Midfielders</td><td class='n'>12 of 22 (55%)</td><td class='n'>52 of 188 (28%)</td><td class='n'>0.011</td></tr><tr><td>Defenders</td><td class='n'>5 of 25 (20%)</td><td class='n'>50 of 214 (23%)</td><td class='n'>0.727</td></tr><tr><td><b>All</b></td><td class='n'>27 of 64 (42%)</td><td class='n'>147 of 543 (27%)</td><td class='n'>0.010</td></tr></tbody></table></div>
+<p class="note">p is the one-sided Fisher exact test: the chance of a gap at least this large if the flag meant nothing. Against the plain model of age, position, minutes, level and club strength, adding the score lowered the log loss from 0.500 to 0.492 on the 2022/23 cohort and from 0.536 to 0.530 on 2023/24, each scored by a model fitted on the other cohort. Lower is better; the gain is small, and on seen data.</p>
+<p class="note">Both two-season checks would have met the pass mark, with the models fitted on the other cohort. At three seasons the defenders fell away: 5 of 25 flagged defenders against 50 of 214 of the rest. There is no model comparison at three seasons, because only one cohort has reached it, so that check cannot be scored against the pass mark.</p></section>
+<section aria-labelledby="tier"><h2 id="tier">Where the signal is strongest, and why that matters</h2>
+<p class="note">We split the results by level after seeing the headline, so this part was not in the rules. It changes how to read them. In the big five the outcome is staying in the top half, which partly measures numbers carrying over. In the other two levels it is a real step up.</p>
+<h3>Two seasons later, 2022/23 cohort</h3>
+<div class="tw"><table><thead><tr><th>Level</th><th class='n'>Flagged, established</th><th class='n'>Not flagged, established</th><th class='n'>p</th></tr></thead><tbody><tr><td>Big five top divisions</td><td class='n'>16 of 19 (84%)</td><td class='n'>53 of 159 (33%)</td><td class='n'>under 0.001</td></tr><tr><td>Other top divisions</td><td class='n'>3 of 20 (15%)</td><td class='n'>19 of 164 (12%)</td><td class='n'>0.439</td></tr><tr><td>Second divisions</td><td class='n'>11 of 25 (44%)</td><td class='n'>60 of 220 (27%)</td><td class='n'>0.068</td></tr></tbody></table></div>
+<h3>Two seasons later, 2023/24 cohort</h3>
+<div class="tw"><table><thead><tr><th>Level</th><th class='n'>Flagged, established</th><th class='n'>Not flagged, established</th><th class='n'>p</th></tr></thead><tbody><tr><td>Big five top divisions</td><td class='n'>17 of 23 (74%)</td><td class='n'>67 of 194 (35%)</td><td class='n'>under 0.001</td></tr><tr><td>Other top divisions</td><td class='n'>8 of 22 (36%)</td><td class='n'>20 of 174 (11%)</td><td class='n'>0.005</td></tr><tr><td>Second divisions</td><td class='n'>13 of 27 (48%)</td><td class='n'>67 of 229 (29%)</td><td class='n'>0.040</td></tr></tbody></table></div>
+<p class="note">Flagged players were established more often at every level in both two-season checks, but outside the big five the groups are around 20 players and the gaps are not always clear of chance. The strongest evidence is for the claim that matters least to a buying club: a young big five regular with good numbers tends to stay good.</p></section>
+<section aria-labelledby="lim"><h2 id="lim">What this does not show</h2>
+<ul class="note">
+<li><b>Two past cohorts is small,</b> and they are seen data. The forward cohorts are the test.</li>
+<li><b>Minutes are not only talent.</b> Managers, injuries, loans and transfer fees decide who plays. A flagged player who is not picked counts as a miss.</li>
+<li><b>Big clubs muddy it.</b> A young player at a top club can be good enough and still not play.</li>
+<li><b>It is about league football only,</b> in our 14 divisions. A player who moves to a league we do not cover counts as a miss, even if he thrives there.</li>
+<li><b>Ages come from birth dates on file;</b> a wrong one is possible.</li>
+<li><b>It says nothing about price or fit.</b> It ranks young regulars against each other; it does not say what any club should do.</li>
+</ul></section>
+<section aria-labelledby="fz"><h2 id="fz">The 2025/26 cohort, frozen today</h2>
+<p class="note">673 under-21 regulars in 2025/26; 71 flagged: 18 attackers, 29 midfielders and 24 defenders. Scored two seasons on (2027/28, after May 2028) and three (2028/29, after May 2029), misses included. One player, Otávio, has no club rating because our data placed him at the wrong club (Estrela Calheta, not Estrela da Amadora). Under the rules he is left out of the scoring. He was not flagged. The full cohort, with every player's score: <a href="/analysis/young-talent-test/cohort-2025-26.json">cohort-2025-26.json</a>, fingerprint of this file (SHA-256) <code>0a1722b0238b610c1216b44911ce40a230fcb2d3a7ad372235db525597e2be5e</code>.</p>
+<p class="note">Score out of 20 is the average of his ratings on the measures that carry over. Club is his 2025/26 club; some have moved since.</p>
+<h3>Attackers</h3><div class='tw'><table><thead><tr><th>Player</th><th>Club 2025/26</th><th>Division</th><th class='n'>Age on 1 Sep 2025</th><th class='n'>Score out of 20</th><th class='n'>Rank among under-21s at his level</th></tr></thead><tbody><tr><td><a href='/players/kenan-yildiz/'>K. Yıldız</a></td><td>Juventus</td><td>Serie A</td><td class='n'>20</td><td class='n'>16.5</td><td class='n'>1 of 52</td></tr><tr><td><a href='/players/desire-doue/'>D. Doué</a></td><td>Paris Saint Germain</td><td>Ligue 1</td><td class='n'>20</td><td class='n'>16.4</td><td class='n'>2 of 52</td></tr><tr><td><a href='/players/yan-diomande/'>Y. Diomande</a></td><td>RB Leipzig</td><td>Bundesliga</td><td class='n'>18</td><td class='n'>15.8</td><td class='n'>3 of 52</td></tr><tr><td><a href='/players/ibrahim-maza/'>I. Maza</a></td><td>Bayer Leverkusen</td><td>Bundesliga</td><td class='n'>19</td><td class='n'>14.8</td><td class='n'>4 of 52</td></tr><tr><td><a href='/players/a-rodriguez/'>Á. Rodríguez</a></td><td>Elche</td><td>La Liga</td><td class='n'>21</td><td class='n'>13.9</td><td class='n'>5 of 52</td></tr><tr><td><a href='/players/alejandro-garnacho/'>A. Garnacho</a></td><td>Chelsea</td><td>Premier League</td><td class='n'>21</td><td class='n'>13.4</td><td class='n'>6 of 52</td></tr><tr><td><a href='/players/mika-godts/'>M. Godts</a></td><td>Ajax</td><td>Eredivisie</td><td class='n'>20</td><td class='n'>16.0</td><td class='n'>1 of 50</td></tr><tr><td><a href='/players/esmir-bajraktarevic/'>E. Bajraktarevic</a></td><td>PSV Eindhoven</td><td>Eredivisie</td><td class='n'>20</td><td class='n'>14.6</td><td class='n'>2 of 50</td></tr><tr><td><a href='/players/andreas-schjelderup/'>A. Schjelderup</a></td><td>Benfica</td><td>Primeira Liga</td><td class='n'>21</td><td class='n'>14.4</td><td class='n'>3 of 50</td></tr><tr><td><a href='/players/nicolo-tresoldi/'>N. Tresoldi</a></td><td>Club Brugge KV</td><td>Belgian Pro League</td><td class='n'>21</td><td class='n'>14.4</td><td class='n'>4 of 50</td></tr><tr><td><a href='/players/djeidi-gassama/'>D. Gassama</a></td><td>Rangers</td><td>Scottish Premiership</td><td class='n'>21</td><td class='n'>14.3</td><td class='n'>5 of 50</td></tr><tr><td><a href='/players/alphadjo-cisse/'>A. Cissè</a></td><td>Catanzaro</td><td>Serie B</td><td class='n'>18</td><td class='n'>15.4</td><td class='n'>1 of 66</td></tr><tr><td><a href='/players/tommaso-marras/'>T. Marras</a></td><td>Mantova</td><td>Serie B</td><td class='n'>21</td><td class='n'>15.1</td><td class='n'>2 of 66</td></tr><tr><td><a href='/players/lucas-stassin/'>L. Stassin</a></td><td>Saint Etienne</td><td>Ligue 2</td><td class='n'>20</td><td class='n'>14.5</td><td class='n'>3 of 66</td></tr><tr><td><a href='/players/mohamed-zoma/'>M. Zoma</a></td><td>1. FC Nürnberg</td><td>2. Bundesliga</td><td class='n'>21</td><td class='n'>14.5</td><td class='n'>4 of 66</td></tr><tr><td><a href='/players/othmane-maamma/'>O. Maamma</a></td><td>Watford</td><td>Championship</td><td class='n'>19</td><td class='n'>14.4</td><td class='n'>5 of 66</td></tr><tr><td><a href='/players/antonino/'>Antonino</a></td><td>FC Andorra</td><td>Segunda División</td><td class='n'>21</td><td class='n'>14.3</td><td class='n'>6 of 66</td></tr><tr><td><a href='/players/nestory-irankunda/'>N. Irankunda</a></td><td>Watford</td><td>Championship</td><td class='n'>19</td><td class='n'>14.0</td><td class='n'>7 of 66</td></tr></tbody></table></div>
+<h3>Midfielders</h3><div class='tw'><table><thead><tr><th>Player</th><th>Club 2025/26</th><th>Division</th><th class='n'>Age on 1 Sep 2025</th><th class='n'>Score out of 20</th><th class='n'>Rank among under-21s at his level</th></tr></thead><tbody><tr><td><a href='/players/lamine-yamal/'>Lamine Yamal</a></td><td>Barcelona</td><td>La Liga</td><td class='n'>18</td><td class='n'>15.3</td><td class='n'>1 of 87</td></tr><tr><td><a href='/players/nicolas-paz/'>N. Paz</a></td><td>Como</td><td>Serie A</td><td class='n'>20</td><td class='n'>15.2</td><td class='n'>2 of 87</td></tr><tr><td><a href='/players/arda-guler/'>A. Güler</a></td><td>Real Madrid</td><td>La Liga</td><td class='n'>20</td><td class='n'>15.1</td><td class='n'>3 of 87</td></tr><tr><td><a href='/players/lamine-camara/'>L. Camara</a></td><td>Monaco</td><td>Ligue 1</td><td class='n'>21</td><td class='n'>15.1</td><td class='n'>4 of 87</td></tr><tr><td><a href='/players/lennart-karl/'>L. Karl</a></td><td>Bayern München</td><td>Bundesliga</td><td class='n'>17</td><td class='n'>14.0</td><td class='n'>5 of 87</td></tr><tr><td><a href='/players/arthur-avom/'>A. Avom</a></td><td>Lorient</td><td>Ligue 1</td><td class='n'>20</td><td class='n'>13.7</td><td class='n'>6 of 87</td></tr><tr><td><a href='/players/jean-bahoya/'>J. Bahoya</a></td><td>Eintracht Frankfurt</td><td>Bundesliga</td><td class='n'>20</td><td class='n'>13.6</td><td class='n'>7 of 87</td></tr><tr><td><a href='/players/valentin-barco/'>V. Barco</a></td><td>Strasbourg</td><td>Ligue 1</td><td class='n'>21</td><td class='n'>13.5</td><td class='n'>8 of 87</td></tr><tr><td><a href='/players/johan-manzambi/'>J. Manzambi</a></td><td>SC Freiburg</td><td>Bundesliga</td><td class='n'>19</td><td class='n'>13.2</td><td class='n'>9 of 87</td></tr><tr><td><a href='/players/findlay-curtis/'>Findlay Curtis</a></td><td>Kilmarnock</td><td>Scottish Premiership</td><td class='n'>18</td><td class='n'>14.5</td><td class='n'>1 of 79</td></tr><tr><td><a href='/players/arthur-piedfort/'>A. Piedfort</a></td><td>KVC Westerlo</td><td>Belgian Pro League</td><td class='n'>20</td><td class='n'>13.8</td><td class='n'>2 of 79</td></tr><tr><td><a href='/players/noah-adedeji-sternberg/'>Noah Adedeji-Sternberg</a></td><td>Genk</td><td>Belgian Pro League</td><td class='n'>20</td><td class='n'>13.4</td><td class='n'>3 of 79</td></tr><tr><td><a href='/players/gjivai-zechiel/'>G. Zechiël</a></td><td>Utrecht</td><td>Eredivisie</td><td class='n'>21</td><td class='n'>13.4</td><td class='n'>4 of 79</td></tr><tr><td><a href='/players/maho-dorgeles/'>M. Dorgeles</a></td><td>SC Braga</td><td>Primeira Liga</td><td class='n'>21</td><td class='n'>13.1</td><td class='n'>5 of 79</td></tr><tr><td><a href='/players/mathias-de-amorim/'>Mathias De Amorim</a></td><td>Famalicao</td><td>Primeira Liga</td><td class='n'>20</td><td class='n'>13.1</td><td class='n'>6 of 79</td></tr><tr><td><a href='/players/mauricio-benitez/'>M. Benítez</a></td><td>Antwerp</td><td>Belgian Pro League</td><td class='n'>21</td><td class='n'>13.0</td><td class='n'>7 of 79</td></tr><tr><td><a href='/players/jakob-breum/'>J. Breum</a></td><td>GO Ahead Eagles</td><td>Eredivisie</td><td class='n'>21</td><td class='n'>13.0</td><td class='n'>8 of 79</td></tr><tr><td><a href='/players/shea-charles/'>S. Charles</a></td><td>Southampton</td><td>Championship</td><td class='n'>21</td><td class='n'>14.3</td><td class='n'>1 of 119</td></tr><tr><td><a href='/players/ange-tia/'>A. Tia</a></td><td>Reims</td><td>Ligue 2</td><td class='n'>18</td><td class='n'>13.6</td><td class='n'>2 of 119</td></tr><tr><td><a href='/players/peio-canales/'>Peio Canales</a></td><td>Racing Santander</td><td>Segunda División</td><td class='n'>20</td><td class='n'>13.3</td><td class='n'>3 of 119</td></tr><tr><td><a href='/players/luis-hasa/'>L. Hasa</a></td><td>Carrarese</td><td>Serie B</td><td class='n'>21</td><td class='n'>13.3</td><td class='n'>4 of 119</td></tr><tr><td><a href='/players/terry-devlin/'>T. Devlin</a></td><td>Portsmouth</td><td>Championship</td><td class='n'>21</td><td class='n'>13.2</td><td class='n'>5 of 119</td></tr><tr><td><a href='/players/dariusz-stalmach/'>Dariusz Stalmach</a></td><td>1. FC Magdeburg</td><td>2. Bundesliga</td><td class='n'>19</td><td class='n'>13.2</td><td class='n'>6 of 119</td></tr><tr><td><a href='/players/luigi-cherubini/'>L. Cherubini</a></td><td>Sampdoria</td><td>Serie B</td><td class='n'>21</td><td class='n'>12.6</td><td class='n'>7 of 119</td></tr><tr><td><a href='/players/alexandre-bi-zaouai/'>Alexandre Bi Zaouai</a></td><td>Bastia</td><td>Ligue 2</td><td class='n'>20</td><td class='n'>12.4</td><td class='n'>8 of 119</td></tr><tr><td><a href='/players/laurin-ulrich/'>L. Ulrich</a></td><td>1. FC Magdeburg</td><td>2. Bundesliga</td><td class='n'>20</td><td class='n'>12.3</td><td class='n'>9 of 119</td></tr><tr><td><a href='/players/harry-amass/'>H. Amass</a></td><td>Sheffield Wednesday</td><td>Championship</td><td class='n'>18</td><td class='n'>12.2</td><td class='n'>10 of 119</td></tr><tr><td><a href='/players/reque/'>Reque</a></td><td>Cordoba</td><td>Segunda División</td><td class='n'>21</td><td class='n'>12.2</td><td class='n'>11 of 119</td></tr><tr><td><a href='/players/simone-pafundi/'>S. Pafundi</a></td><td>Sampdoria</td><td>Serie B</td><td class='n'>19</td><td class='n'>12.2</td><td class='n'>12 of 119</td></tr></tbody></table></div><p class="fine">Position groups come from our own position data; some wide forwards who play inside, such as Lamine Yamal, are grouped as midfielders.</p>
+<h3>Defenders</h3><div class='tw'><table><thead><tr><th>Player</th><th>Club 2025/26</th><th>Division</th><th class='n'>Age on 1 Sep 2025</th><th class='n'>Score out of 20</th><th class='n'>Rank among under-21s at his level</th></tr></thead><tbody><tr><td><a href='/players/giorgio-scalvini/'>G. Scalvini</a></td><td>Atalanta</td><td>Serie A</td><td class='n'>21</td><td class='n'>14.3</td><td class='n'>1 of 73</td></tr><tr><td><a href='/players/lewis-hall/'>L. Hall</a></td><td>Newcastle</td><td>Premier League</td><td class='n'>20</td><td class='n'>13.9</td><td class='n'>2 of 73</td></tr><tr><td><a href='/players/abduqodir-khusanov/'>A. Khusanov</a></td><td>Manchester City</td><td>Premier League</td><td class='n'>21</td><td class='n'>13.7</td><td class='n'>3 of 73</td></tr><tr><td><a href='/players/ismaelo-ganiou/'>I. Ganiou</a></td><td>Lens</td><td>Ligue 1</td><td class='n'>20</td><td class='n'>13.3</td><td class='n'>4 of 73</td></tr><tr><td><a href='/players/christian-mawissa-elebi/'>C. Mawissa Elebi</a></td><td>Monaco</td><td>Ligue 1</td><td class='n'>20</td><td class='n'>13.0</td><td class='n'>5 of 73</td></tr><tr><td><a href='/players/alejandro-balde/'>Alejandro Balde</a></td><td>Barcelona</td><td>La Liga</td><td class='n'>21</td><td class='n'>12.9</td><td class='n'>6 of 73</td></tr><tr><td><a href='/players/jon-martin/'>Jon Martín</a></td><td>Real Sociedad</td><td>La Liga</td><td class='n'>19</td><td class='n'>12.4</td><td class='n'>7 of 73</td></tr><tr><td><a href='/players/jorrel-hato/'>J. Hato</a></td><td>Chelsea</td><td>Premier League</td><td class='n'>19</td><td class='n'>12.0</td><td class='n'>8 of 73</td></tr><tr><td><a href='/players/luke-graham/'>L. Graham</a></td><td>Dundee</td><td>Scottish Premiership</td><td class='n'>21</td><td class='n'>14.2</td><td class='n'>1 of 63</td></tr><tr><td><a href='/players/matte-smets/'>M. Smets</a></td><td>Genk</td><td>Belgian Pro League</td><td class='n'>21</td><td class='n'>13.5</td><td class='n'>2 of 63</td></tr><tr><td><a href='/players/gilberto-batista/'>Gilberto Batista</a></td><td>Moreirense</td><td>Primeira Liga</td><td class='n'>21</td><td class='n'>13.3</td><td class='n'>3 of 63</td></tr><tr><td><a href='/players/kyriani-sabbe/'>K. Sabbe</a></td><td>Club Brugge KV</td><td>Belgian Pro League</td><td class='n'>20</td><td class='n'>13.2</td><td class='n'>4 of 63</td></tr><tr><td><a href='/players/ibrahima-ba/'>Ibrahima Ba</a></td><td>Famalicao</td><td>Primeira Liga</td><td class='n'>20</td><td class='n'>13.0</td><td class='n'>5 of 63</td></tr><tr><td><a href='/players/elijah-dijkstra/'>E. Dijkstra</a></td><td>AZ Alkmaar</td><td>Eredivisie</td><td class='n'>19</td><td class='n'>12.8</td><td class='n'>6 of 63</td></tr><tr><td><a href='/players/filip-lissah/'>F. Lissah</a></td><td>Falkirk</td><td>Scottish Premiership</td><td class='n'>20</td><td class='n'>12.5</td><td class='n'>7 of 63</td></tr><tr><td><a href='/players/alessandro-dellavalle/'>Alessandro Dellavalle</a></td><td>Modena</td><td>Serie B</td><td class='n'>21</td><td class='n'>13.7</td><td class='n'>1 of 84</td></tr><tr><td><a href='/players/ivan-m-bahia/'>I. M&#x27;Bahia</a></td><td>Clermont Foot</td><td>Ligue 2</td><td class='n'>20</td><td class='n'>13.5</td><td class='n'>2 of 84</td></tr><tr><td><a href='/players/naoufel-el-hannach/'>Naoufel El Hannach</a></td><td>Montpellier</td><td>Ligue 2</td><td class='n'>18</td><td class='n'>13.2</td><td class='n'>3 of 84</td></tr><tr><td><a href='/players/max-alleyne/'>Max Alleyne</a></td><td>Watford</td><td>Championship</td><td class='n'>20</td><td class='n'>12.6</td><td class='n'>4 of 84</td></tr><tr><td><a href='/players/zakaria-ariss/'>Z. Ariss</a></td><td>Bastia</td><td>Ligue 2</td><td class='n'>21</td><td class='n'>12.5</td><td class='n'>5 of 84</td></tr><tr><td><a href='/players/tyler-bindon/'>Tyler Bindon</a></td><td>Sheffield Utd</td><td>Championship</td><td class='n'>20</td><td class='n'>12.5</td><td class='n'>6 of 84</td></tr><tr><td><a href='/players/ruairi-mcconville/'>Ruairi McConville</a></td><td>Norwich</td><td>Championship</td><td class='n'>20</td><td class='n'>12.3</td><td class='n'>7 of 84</td></tr><tr><td><a href='/players/benjamin-nelson/'>B. Nelson</a></td><td>Leicester</td><td>Championship</td><td class='n'>21</td><td class='n'>12.3</td><td class='n'>8 of 84</td></tr><tr><td><a href='/players/kevin-pedro/'>K. Pedro</a></td><td>Saint Etienne</td><td>Ligue 2</td><td class='n'>19</td><td class='n'>12.1</td><td class='n'>9 of 84</td></tr></tbody></table></div>
+<p class="fine">Flagged by our model from league data alone. Not reported interest, not a scouting report and not advice to any club.</p></section>
+<section><div class="cta"><p class="note">Every under-21 regular, by position and division: <a href="/best/under-21s/">best under-21s</a>. Try any player in the free <a href="/tools/step-up-checker/">Step Up Checker</a>. More frozen calls: <a href="/analysis/january-frozen/">January, frozen</a>. For scouts and analysts: <a href="/licensing/#sp-business">Scout Pro</a>.</p></div></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/players/">Players</a>
+    <a href="/january/">January lists</a>
+    <a href="/best/">Best players by position</a>
+    <a href="/analysis/player-cards/">Player cards</a>
+    <a href="/analysis/team-cards/">Team cards</a>
+    <a href="/analysis/">Quant Lab</a>
+    <a href="/licensing/">Licensing</a>
+    <a href="/legal.html">Legal</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <p>&copy; 2026 Quant Edge Syndicate</p>
+  </div>
+</footer>
+</body>
+</html>

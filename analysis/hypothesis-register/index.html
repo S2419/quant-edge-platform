@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics, only after consent: see /consent.js -->
+<script src="/consent.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.png">
+<title>Quant Lab hypothesis register | Quant Edge</title>
+<meta name="description" content="Quant Lab tests with an ID, a freeze date, a scoring date and the failure rule where one was set before the result. Misses stay listed.">
+<link rel="canonical" href="https://quantedgesyndicate.com/analysis/hypothesis-register/">
+<meta property="og:title" content="Quant Lab hypothesis register | Quant Edge">
+<meta property="og:description" content="Quant Lab tests with an ID, a freeze date, a scoring date and the failure rule where one was set before the result. Misses stay listed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantedgesyndicate.com/analysis/hypothesis-register/">
+<meta property="og:image" content="https://quantedgesyndicate.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000; --bg2: #0c0c0c; --bg3: #141414; --fg: #ffffff; --muted: #9a9a9a; --dim: #6b6b6b;
+    --accent: #a6f000; --border: #1f1f1f; --border-hi: #2c2c2c;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg);
+    color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 99; }
+  .skip:focus { left: 8px; }
+
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(0,0,0,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .bar .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font: 700 20px var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .bar .logo:hover { text-decoration: none; }
+  .bar .logo img { height: 40px; width: 40px; display: block; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--fg); background: var(--bg3); text-decoration: none; }
+  .bar nav a.cta-mini { color: #000; background: var(--accent); }
+  @media (max-width: 640px) { .bar nav a.hide-s { display: none; } .bar .logo img { height: 34px; width: 34px; } .bar .logo { font-size: 17px; } }
+
+  .hero { position: relative; padding: 56px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -60px 0 auto; height: 560px; pointer-events: none; z-index: -1;
+    background: radial-gradient(600px 340px at 78% 30%, rgba(166,240,0,.12), transparent 70%); }
+  .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font: 700 clamp(38px, 6.4vw, 68px)/0.95 var(--cond); letter-spacing: -.01em; margin: 0 0 14px; text-transform: uppercase; max-width: 900px; }
+  .h1-sub { font: 600 clamp(22px, 3.2vw, 32px)/1.1 var(--cond); text-transform: uppercase; color: var(--accent); margin: 0 0 22px; letter-spacing: .01em; }
+  .lede { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--accent); color: #000;
+    font-weight: 700; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 { font: 700 clamp(28px, 4vw, 40px)/1 var(--cond); text-transform: uppercase; margin: 0 0 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .stat .n { font: 700 46px/1 var(--cond); color: var(--accent); margin: 0 0 6px; }
+  .stat h3 { font-size: 17px; margin: 0 0 6px; }
+  .stat p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .example { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; display: grid; gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  @media (max-width: 760px) { .example { grid-template-columns: 1fr; } }
+  .funnel { display: flex; align-items: baseline; gap: 14px; font: 700 64px/1 var(--cond); }
+  .funnel .arrow { color: var(--dim); font-size: 40px; }
+  .funnel .to { color: var(--accent); }
+  .funnel small { display: block; font: 600 13px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .example p { color: var(--muted); margin: 0 0 10px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .box { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 22px; }
+  .box h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 0 0 12px; }
+  .box.no h3 { color: var(--muted); }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 0 0 10px; color: var(--muted); }
+  .box li b { color: var(--fg); font-weight: 600; }
+
+  form { background: var(--bg2); border: 1px solid var(--border-hi); border-radius: 12px; padding: 24px; max-width: 620px; display: grid; gap: 14px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input { background: var(--bg); border: 1px solid var(--border-hi); border-radius: 8px; color: var(--fg); font-size: 16px; padding: 12px; min-height: 46px; }
+  input:focus { border-color: var(--accent); outline: none; }
+  .hp { position: absolute; left: -9999px; }
+  .fine { color: var(--dim); font-size: 13px; margin: 0; }
+  button.btn { border: 0; cursor: pointer; justify-self: start; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); margin-right: 14px; }
+
+  .crumb { color: var(--dim); font-size: 13px; margin: 26px 0 0; }
+  .crumb a { color: var(--muted); }
+  .note { color: var(--muted); max-width: 760px; }
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-hi); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; background: var(--bg2); position: sticky; top: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hi { color: var(--accent); font-weight: 700; }
+  .leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .leaders .box ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  .leaders .box li b { color: var(--fg); }
+  .cta { background: var(--bg2); border: 1px solid var(--accent); border-radius: 12px; padding: 20px 22px; }
+  .hub h3 { font: 700 22px var(--cond); text-transform: uppercase; margin: 22px 0 8px; }
+  .hub ul { margin: 0; padding-left: 18px; columns: 2; } @media (max-width: 640px) { .hub ul { columns: 1; } }
+  blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 0 4px 18px; color: var(--fg); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Quant Lab hypothesis register", "url": "https://quantedgesyndicate.com/analysis/hypothesis-register/"}</script>
+<style>.qe-auth{border:1px solid var(--accent,var(--acc,#5BE12C));border-radius:12px;padding:16px 20px;margin:18px 0 26px;background:var(--bg2,transparent)}.qe-auth h2{font-size:20px;margin:0 0 8px}.qe-auth dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.qe-auth dt{font-weight:700}.qe-auth dd{margin:0;color:var(--fg,inherit)}.qe-auth .rel{margin:12px 0 0;font-size:14px;color:var(--muted,inherit)}.qe-auth .pre{margin:8px 0 0;font-size:13px;color:var(--muted,inherit)}@media(max-width:560px){.qe-auth dl{grid-template-columns:1fr}.qe-auth dd{margin-bottom:6px}}</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Quant Edge Syndicate, home"><img src="/qes_logo.png" alt="" width="40" height="40">Quant Edge</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="/analysis/player-cards/">Players</a>
+      <a class="hide-s" href="/analysis/team-cards/">Teams</a>
+      <a class="hide-s" href="/analysis/">Quant Lab</a>
+      <a class="cta-mini" href="/licensing/">Licensing</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> / <a href="/analysis/">Quant Lab</a> / Hypothesis register</p>
+<div class="hero" style="padding-top:28px"><p class="eyebrow">Quant Lab &middot; register</p>
+<h1>The hypothesis register</h1>
+<p class="lede">Each Quant Lab test listed here has an ID, a hypothesis, a freeze date and a scoring date. Where a failure rule was written down before the result, it is quoted; where none was, the entry says so. When a test misses, it stays on this page. More entries are being added.</p></div>
+<section aria-labelledby="how"><h2 id="how">How to read it</h2>
+<p class="note">Status is one of: Frozen (written down, waiting for the season), Halfway (a progress check, not a score), Scored, Failed, Withdrawn, Provisional (passed a first test, a second is pending) and Not passed (we publish no number for it). Samples are counts of players or moves, divisions, seasons and the minutes needed to count. Where a rule was not fixed in advance, the entry says so.</p></section>
+<section aria-labelledby="all"><h2 id="all">All entries</h2>
+<div class="tw"><table><thead><tr><th>ID</th><th>Question</th><th>Status</th><th>Frozen</th><th>Article</th></tr></thead><tbody><tr><td><a href='#ql-001'>QL-001</a></td><td>Do our shots forecasts hold for attacking players picked by a fixed rule for January?</td><td>Frozen</td><td>8 December 2026</td><td><a href='/analysis/january-frozen/'>January, frozen</a></td></tr><tr><td><a href='#ql-002'>QL-002</a></td><td>Which players would close the gap between Arsenal&#x27;s attacking roles and the Premier League&#x27;s top six, and do their forecasts at Arsenal hold?</td><td>Frozen</td><td>13 December 2026</td><td><a href='/january/who-should-arsenal-sign/'>Who should Arsenal sign in January?</a></td></tr><tr><td><a href='#ql-003'>QL-003</a></td><td>When a striker&#x27;s finishing jumps well above his own norm, how much of it carries into the next season?</td><td>Halfway</td><td>22 September 2026</td><td><a href='/analysis/61-striker-calls-halfway/'>The 61 striker calls at halfway</a></td></tr><tr><td><a href='#ql-004'>QL-004</a></td><td>Do our projections hold for League One attackers and midfielders stepping up to the Championship?</td><td>Provisional</td><td>16 December 2026 (rules, and the second test)</td><td><a href='/analysis/league-one-step-up-test/'>League One to the Championship</a></td></tr><tr><td><a href='#ql-005'>QL-005</a></td><td>Do our projections hold for Championship players stepping up to the Premier League?</td><td>Not passed</td><td>No test frozen.</td><td><a href='/january/championship-strikers-for-the-premier-league/'>Championship strikers and the Premier League question</a></td></tr></tbody></table></div></section>
+<section class='qe-auth' id='ql-001' aria-labelledby='ql-001-h'><h2 id='ql-001-h'>QL-001: January, frozen</h2><dl><dt>Question</dt><dd>Do our shots forecasts hold for attacking players picked by a fixed rule for January?</dd><dt>Hypothesis</dt><dd>Of the twelve frozen names with 450+ minutes, at least 6 in 10 land inside their 80% shots per 90 range, and the average of each position&#x27;s three beats the median pool player at that position with 450+ minutes, in at least 3 of 4 positions.</dd><dt>Sample</dt><dd>Twelve names, three strikers, three left wingers, three right wingers and three number tens, from a pool of 312 strikers, wingers and number tens with a tested shots forecast and 900+ league minutes in 2025/26, aged 27 or under, in our 14 projected divisions, after filters for January realism (not at a top three club in his league, not a summer signing).</dd><dt>Frozen</dt><dd>8 December 2026</dd><dt>Scoring</dt><dd>After the last league round of 2026/27 (May 2027). Shots per 90 from 8 December 2026, 450+ minutes to count. A player who moves is scored at his new club and also reported on a separate line.</dd><dt>Failure rule</dt><dd>Fewer than 6 in 10 inside their 80% range is a failure. The position check needs 3 of 4 positions to pass.</dd><dt>Status</dt><dd>Frozen</dd><dt>Limitation</dt><dd>Shots per 90 is the only number scored: nothing on defending, goals or value. A half season is noisier than the full season the ranges were built for.</dd><dt>Decision use</dt><dd>A starting long list for attacking roles. Not a recommendation to sign: fee, wages, fit and whether the club will sell sit outside it.</dd></dl><p class='rel'>Article: <a href='/analysis/january-frozen/'>January, frozen</a></p></section><section class='qe-auth' id='ql-002' aria-labelledby='ql-002-h'><h2 id='ql-002-h'>QL-002: Who should Arsenal sign in January?</h2><dl><dt>Question</dt><dd>Which players would close the gap between Arsenal&#x27;s attacking roles and the Premier League&#x27;s top six, and do their forecasts at Arsenal hold?</dd><dt>Hypothesis</dt><dd>Of the named players who join Arsenal and play 450+ minutes, at least 6 in 10 land inside their 80% shots per 90 range.</dd><dt>Sample</dt><dd>Every player in our 14 projected divisions with 900+ league minutes in 2025/26, forecast at Arsenal. 8 players named in 9 places (Kenan Yıldız is named at left wing and at number ten). No right winger passes, because Saka and Madueke already cover the role.</dd><dt>Frozen</dt><dd>13 December 2026</dd><dt>Scoring</dt><dd>May 2027, on shots per 90 from his first game for Arsenal to the end of 2026/27.</dd><dt>Failure rule</dt><dd>Across those who are scored, fewer than 6 in 10 inside their range is a failure.</dd><dt>Status</dt><dd>Frozen</dd><dt>Limitation</dt><dd>Only a player who joins Arsenal is scored against his range. Anyone who stays put or moves elsewhere is reported on a separate line. No minimum number scored was fixed in advance. If no named player joins Arsenal, there is nothing to score against a range.</dd><dt>Decision use</dt><dd>A view of which profiles would add to Arsenal's attack. Model output only, not reported interest or advice to any club.</dd></dl><p class='rel'>Article: <a href='/january/who-should-arsenal-sign/'>Who should Arsenal sign in January?</a></p></section><section class='qe-auth' id='ql-003' aria-labelledby='ql-003-h'><h2 id='ql-003-h'>QL-003: The 61 striker calls at halfway</h2><dl><dt>Question</dt><dd>When a striker&#x27;s finishing jumps well above his own norm, how much of it carries into the next season?</dd><dt>Hypothesis</dt><dd>The 80% ranges hold near 80% of scoreable 2026/27 outcomes (same league, 15+ shots on target), and our calls miss by less on average than repeating last season. &#x27;Near&#x27; was not defined in advance, so only the second part has a clear test.</dd><dt>Sample</dt><dd>61 calls in 13 leagues: attackers whose 2025/26 finishing (goals per shot on target) jumped well above their own established rate. None added or removed by hand.</dd><dt>Frozen</dt><dd>22 September 2026</dd><dt>Scoring</dt><dd>After each league&#x27;s last round of 2026/27. A call needs 15 shots on target to count; below that it counts neither way. A player who changed league is reported on his own line.</dd><dt>Failure rule</dt><dd>None fixed in advance. The score is the share inside the 80% range (calibrated if near 80%) and the average miss against repeating last season.</dd><dt>Status</dt><dd>Halfway</dd><dt>Limitation</dt><dd>Frozen between four and eight rounds into 2026/27, though no 2026/27 performance was used. At halfway (data to 15 December 2026), only 7 of the 61 had the 15 shots on target a call needs, and half a season of shots moves a rate a long way.</dd><dt>Decision use</dt><dd>Discount a hot finishing season before it goes into a valuation. In the Premier League it does no better than repeating last season. Wait for the full score before leaning on any single call.</dd></dl><p class='rel'>Article: <a href='/analysis/61-striker-calls-halfway/'>The 61 striker calls at halfway</a></p></section><section class='qe-auth' id='ql-004' aria-labelledby='ql-004-h'><h2 id='ql-004-h'>QL-004: League One to the Championship</h2><dl><dt>Question</dt><dd>Do our projections hold for League One attackers and midfielders stepping up to the Championship?</dd><dt>Hypothesis</dt><dd>For shots and for goals plus assists separately, the 80% ranges hold between 70% and 90% of outcomes, and the projection is closer than repeating League One numbers with the 95% interval of the difference entirely below zero. Both parts, or that number fails.</dd><dt>Sample</dt><dd>First test: 76 past moves, arriving 2023/24 to 2025/26, 900+ League One minutes then 900+ Championship minutes. Second test: the 38 League One attackers and midfielders from 2025/26 now in the Championship.</dd><dt>Frozen</dt><dd>16 December 2026 (rules, and the second test)</dd><dt>Scoring</dt><dd>First test scored 16 December 2026: passed, ranges held 65 of 76 for shots and 68 of 76 for goals plus assists. Second test: May 2027, after the last Championship round, on players with 900+ minutes.</dd><dt>Failure rule</dt><dd>If the second test fails, the League One projection comes off the site and we publish the failure. Fewer than 25 scoreable players is insufficient evidence, with no verdict, and it stays provisional.</dd><dt>Status</dt><dd>Provisional</dd><dt>Limitation</dt><dd>Attackers and midfielders only. No destination score and no injury risk for League One players. The first test was not fully blind, goals plus assists only just passed on its ranges (68 of 76, just under the 90% ceiling), and the projection runs slightly high on shots. The second test was frozen with about half the season played, on players picked because they are playing in the Championship now; the projections use nothing from this season. It says nothing about whether a player gets a game.</dd><dt>Decision use</dt><dd>Set expectations for a League One attacker or midfielder stepping up, next to whether he will get minutes. Not for defenders, and not for League One players staying in League One. Try one in the <a href='/tools/step-up-checker/?div=league-one'>Step Up Checker</a>.</dd></dl><p class='rel'>Article: <a href='/analysis/league-one-step-up-test/'>League One to the Championship</a></p></section><section class='qe-auth' id='ql-005' aria-labelledby='ql-005-h'><h2 id='ql-005-h'>QL-005: Championship to the Premier League</h2><dl><dt>Question</dt><dd>Do our projections hold for Championship players stepping up to the Premier League?</dd><dt>Hypothesis</dt><dd>None frozen. When we tested what a league move does to shots, the Championship to Premier League step did not have enough moves to calibrate, so no hypothesis was set and we publish no Premier League number for Championship players.</dd><dt>Sample</dt><dd>Not enough moves to calibrate. The count is not published.</dd><dt>Frozen</dt><dd>No test frozen.</dd><dt>Scoring</dt><dd>No date set.</dd><dt>Failure rule</dt><dd>None fixed in advance.</dd><dt>Status</dt><dd>Not passed</dd><dt>Limitation</dt><dd>Championship players get ratings and, for most, best-fit Premier League clubs and injury risk, but no projection.</dd><dt>Decision use</dt><dd>Use the ratings, best-fit clubs and injury risk in the <a href='/tools/step-up-checker/?div=championship'>Step Up Checker</a>. Do not read any Premier League number for a Championship player from us. Listed here so the gap stays visible.</dd></dl><p class='rel'>Article: <a href='/january/championship-strikers-for-the-premier-league/'>Championship strikers and the Premier League question</a></p></section>
+<p class="fine">Model output from league data. Not reported interest, not a scouting report and not advice to any club.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/players/">Players</a>
+    <a href="/january/">January lists</a>
+    <a href="/best/">Best players by position</a>
+    <a href="/analysis/player-cards/">Player cards</a>
+    <a href="/analysis/team-cards/">Team cards</a>
+    <a href="/analysis/">Quant Lab</a>
+    <a href="/licensing/">Licensing</a>
+    <a href="/legal.html">Legal</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+    <p>&copy; 2026 Quant Edge Syndicate</p>
+  </div>
+</footer>
+</body>
+</html>
