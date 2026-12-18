@@ -15,10 +15,9 @@
   ],
   "calls": [
     {
-      "player_id": 181421,
+      "call": 1,
       "name": "A. Ezzalzouli",
       "division": "La Liga",
-      "league_id": 140,
       "club_2025_26": "Real Betis",
       "club_now": "Real Betis",
       "division_now": "La Liga",
@@ -38,10 +37,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 26254,
+      "call": 2,
       "name": "C. Daferner",
       "division": "2. Bundesliga",
-      "league_id": 79,
       "club_2025_26": "Dynamo Dresden",
       "club_now": "Dynamo Dresden",
       "division_now": "2. Bundesliga",
@@ -61,10 +59,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 137403,
+      "call": 3,
       "name": "A. Muja",
       "division": "Jupiler Pro League",
-      "league_id": 144,
       "club_2025_26": "St. Truiden",
       "club_now": "St. Truiden",
       "division_now": "Jupiler Pro League",
@@ -84,10 +81,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 84128,
+      "call": 4,
       "name": "Y. Gboho",
       "division": "Ligue 1",
-      "league_id": 61,
       "club_2025_26": "Toulouse",
       "club_now": "Toulouse",
       "division_now": "Ligue 1",
@@ -107,10 +103,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 41223,
+      "call": 5,
       "name": "Guilherme Schettine",
       "division": "Primeira Liga",
-      "league_id": 94,
       "club_2025_26": "Moreirense",
       "club_now": null,
       "division_now": null,
@@ -130,10 +125,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 18766,
+      "call": 6,
       "name": "D. Calvert-Lewin",
       "division": "Premier League",
-      "league_id": 39,
       "club_2025_26": "Leeds",
       "club_now": "Leeds",
       "division_now": "Premier League",
@@ -153,10 +147,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 86549,
+      "call": 7,
       "name": "D. Durand",
       "division": "Ligue 2",
-      "league_id": 62,
       "club_2025_26": "RED Star FC 93",
       "club_now": "RED Star FC 93",
       "division_now": "Ligue 2",
@@ -176,10 +169,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 162839,
+      "call": 8,
       "name": "Z. Vipotnik",
       "division": "Championship",
-      "league_id": 40,
       "club_2025_26": "Swansea",
       "club_now": "Swansea",
       "division_now": "Championship",
@@ -199,10 +191,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 195513,
+      "call": 9,
       "name": "A. Trezza",
       "division": "Primeira Liga",
-      "league_id": 94,
       "club_2025_26": "Arouca",
       "club_now": "Arouca",
       "division_now": "Primeira Liga",
@@ -222,10 +213,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 119232,
+      "call": 10,
       "name": "Dani Gómez",
       "division": "Segunda División",
-      "league_id": 141,
       "club_2025_26": "Zaragoza",
       "club_now": null,
       "division_now": null,
@@ -245,10 +235,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 14605,
+      "call": 11,
       "name": "I. Prtajin",
       "division": "2. Bundesliga",
-      "league_id": 79,
       "club_2025_26": "1. FC Kaiserslautern",
       "club_now": null,
       "division_now": null,
@@ -268,10 +257,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 266331,
+      "call": 12,
       "name": "F. Pittarello",
       "division": "Serie B",
-      "league_id": 136,
       "club_2025_26": "Catanzaro",
       "club_now": "Pisa",
       "division_now": "Serie B",
@@ -291,10 +279,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 125743,
+      "call": 13,
       "name": "Beto",
       "division": "Premier League",
-      "league_id": 39,
       "club_2025_26": "Everton",
       "club_now": "Fiorentina",
       "division_now": "Serie A",
@@ -314,10 +301,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 1707,
+      "call": 14,
       "name": "Gerard Moreno",
       "division": "La Liga",
-      "league_id": 140,
       "club_2025_26": "Villarreal",
       "club_now": "Villarreal",
       "division_now": "La Liga",
@@ -337,10 +323,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 24743,
+      "call": 15,
       "name": "Z. Davitashvili",
       "division": "Ligue 2",
-      "league_id": 62,
       "club_2025_26": "Saint Etienne",
       "club_now": "Saint Etienne",
       "division_now": "Ligue 2",
@@ -360,10 +345,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 203458,
+      "call": 16,
       "name": "Y. Sor",
       "division": "Jupiler Pro League",
-      "league_id": 144,
       "club_2025_26": "Genk",
       "club_now": null,
       "division_now": null,
@@ -383,10 +367,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 90617,
+      "call": 17,
       "name": "L. Sinayoko",
       "division": "Ligue 1",
-      "league_id": 61,
       "club_2025_26": "Auxerre",
       "club_now": "Paris FC",
       "division_now": "Ligue 1",
@@ -406,10 +389,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 138776,
+      "call": 18,
       "name": "L. Ramazani",
       "division": "La Liga",
-      "league_id": 140,
       "club_2025_26": "Valencia",
       "club_now": "Burnley",
       "division_now": "Championship",
@@ -429,10 +411,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 103958,
+      "call": 19,
       "name": "C. Ramírez",
       "division": "Primeira Liga",
-      "league_id": 94,
       "club_2025_26": "Nacional",
       "club_now": null,
       "division_now": null,
@@ -452,10 +433,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 129709,
+      "call": 20,
       "name": "M. Whittaker",
       "division": "Championship",
-      "league_id": 40,
       "club_2025_26": "Middlesbrough",
       "club_now": "Middlesbrough",
       "division_now": "Championship",
@@ -475,10 +455,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 1496,
+      "call": 21,
       "name": "Raphinha",
       "division": "La Liga",
-      "league_id": 140,
       "club_2025_26": "Barcelona",
       "club_now": "Barcelona",
       "division_now": "La Liga",
@@ -498,10 +477,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 274278,
+      "call": 22,
       "name": "I. Baldé",
       "division": "Ligue 2",
-      "league_id": 62,
       "club_2025_26": "Rodez",
       "club_now": "Rodez",
       "division_now": "Ligue 2",
@@ -521,10 +499,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 1422,
+      "call": 23,
       "name": "J. Doku",
       "division": "Premier League",
-      "league_id": 39,
       "club_2025_26": "Manchester City",
       "club_now": null,
       "division_now": null,
@@ -544,10 +521,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 2218,
+      "call": 24,
       "name": "I. Sarr",
       "division": "Premier League",
-      "league_id": 39,
       "club_2025_26": "Crystal Palace",
       "club_now": null,
       "division_now": null,
@@ -567,10 +543,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 178353,
+      "call": 25,
       "name": "L. Schuler",
       "division": "2. Bundesliga",
-      "league_id": 79,
       "club_2025_26": "Hertha BSC",
       "club_now": "Hertha BSC",
       "division_now": "2. Bundesliga",
@@ -590,10 +565,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 19083,
+      "call": 26,
       "name": "C. Morris",
       "division": "Championship",
-      "league_id": 40,
       "club_2025_26": "Derby",
       "club_now": "Derby",
       "division_now": "Championship",
@@ -613,10 +587,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 39100,
+      "call": 27,
       "name": "T. Lauritsen",
       "division": "Eredivisie",
-      "league_id": 88,
       "club_2025_26": "Sparta Rotterdam",
       "club_now": "Sampdoria",
       "division_now": "Serie B",
@@ -636,10 +609,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 340153,
+      "call": 28,
       "name": "M. Godts",
       "division": "Eredivisie",
-      "league_id": 88,
       "club_2025_26": "Ajax",
       "club_now": "Paris Saint Germain",
       "division_now": "Ligue 1",
@@ -659,10 +631,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 153,
+      "call": 29,
       "name": "O. Dembélé",
       "division": "Ligue 1",
-      "league_id": 61,
       "club_2025_26": "Paris Saint Germain",
       "club_now": "Paris Saint Germain",
       "division_now": "Ligue 1",
@@ -682,10 +653,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 237131,
+      "call": 30,
       "name": "S. Mito",
       "division": "Eredivisie",
-      "league_id": 88,
       "club_2025_26": "Sparta Rotterdam",
       "club_now": "Sparta Rotterdam",
       "division_now": "Eredivisie",
@@ -705,10 +675,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 288006,
+      "call": 31,
       "name": "R. Højlund",
       "division": "Serie A",
-      "league_id": 135,
       "club_2025_26": "Napoli",
       "club_now": "Napoli",
       "division_now": "Serie A",
@@ -728,10 +697,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 325717,
+      "call": 32,
       "name": "André Luiz",
       "division": "Primeira Liga",
-      "league_id": 94,
       "club_2025_26": "Rio Ave",
       "club_now": null,
       "division_now": null,
@@ -751,10 +719,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 2887,
+      "call": 33,
       "name": "R. Jiménez",
       "division": "Premier League",
-      "league_id": 39,
       "club_2025_26": "Fulham",
       "club_now": "Wolves",
       "division_now": "Championship",
@@ -774,10 +741,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 47181,
+      "call": 34,
       "name": "Toni Martínez",
       "division": "La Liga",
-      "league_id": 140,
       "club_2025_26": "Alaves",
       "club_now": "Alaves",
       "division_now": "La Liga",
@@ -797,10 +763,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 608,
+      "call": 35,
       "name": "L. Boyé",
       "division": "La Liga",
-      "league_id": 140,
       "club_2025_26": "Alaves",
       "club_now": "Alaves",
       "division_now": "La Liga",
@@ -820,10 +785,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 72155,
+      "call": 36,
       "name": "A. Ueda",
       "division": "Eredivisie",
-      "league_id": 88,
       "club_2025_26": "Feyenoord",
       "club_now": "Feyenoord",
       "division_now": "Eredivisie",
@@ -843,10 +807,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 85041,
+      "call": 37,
       "name": "A. Gouiri",
       "division": "Ligue 1",
-      "league_id": 61,
       "club_2025_26": "Marseille",
       "club_now": "Marseille",
       "division_now": "Ligue 1",
@@ -866,10 +829,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 266630,
+      "call": 38,
       "name": "Gabriel Silva",
       "division": "Primeira Liga",
-      "league_id": 94,
       "club_2025_26": "Santa Clara",
       "club_now": "SC Braga",
       "division_now": "Primeira Liga",
@@ -889,10 +851,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 1469,
+      "call": 39,
       "name": "D. Welbeck",
       "division": "Premier League",
-      "league_id": 39,
       "club_2025_26": "Brighton",
       "club_now": "Chelsea",
       "division_now": "Premier League",
@@ -912,10 +873,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 19337,
+      "call": 40,
       "name": "O. McBurnie",
       "division": "Championship",
-      "league_id": 40,
       "club_2025_26": "Hull City",
       "club_now": "Hull City",
       "division_now": "Premier League",
@@ -935,10 +895,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 30665,
+      "call": 41,
       "name": "G. Moncini",
       "division": "Serie B",
-      "league_id": 136,
       "club_2025_26": "Bari",
       "club_now": "Vicenza Virtus",
       "division_now": "Serie B",
@@ -958,10 +917,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 281191,
+      "call": 42,
       "name": "F. Abiuso",
       "division": "Serie B",
-      "league_id": 136,
       "club_2025_26": "Carrarese",
       "club_now": "Carrarese",
       "division_now": "Serie B",
@@ -981,10 +939,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 2413,
+      "call": 43,
       "name": "Richarlison",
       "division": "Premier League",
-      "league_id": 39,
       "club_2025_26": "Tottenham",
       "club_now": "Tottenham",
       "division_now": "Premier League",
@@ -1004,10 +961,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 37026,
+      "call": 44,
       "name": "A. Novaković",
       "division": "Serie B",
-      "league_id": 136,
       "club_2025_26": "Reggiana",
       "club_now": null,
       "division_now": null,
@@ -1027,10 +983,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 41110,
+      "call": 45,
       "name": "Murilo",
       "division": "Primeira Liga",
-      "league_id": 94,
       "club_2025_26": "GIL Vicente",
       "club_now": "GIL Vicente",
       "division_now": "Primeira Liga",
@@ -1050,10 +1005,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 128582,
+      "call": 46,
       "name": "Jorge de Frutos",
       "division": "La Liga",
-      "league_id": 140,
       "club_2025_26": "Rayo Vallecano",
       "club_now": "Rayo Vallecano",
       "division_now": "La Liga",
@@ -1073,10 +1027,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 32201,
+      "call": 47,
       "name": "E. Gliozzi",
       "division": "Serie B",
-      "league_id": 136,
       "club_2025_26": "Modena",
       "club_now": "Mantova",
       "division_now": "Serie B",
@@ -1096,10 +1049,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 82090,
+      "call": 48,
       "name": "B. Thomas-Asante",
       "division": "Championship",
-      "league_id": 40,
       "club_2025_26": "Coventry",
       "club_now": "Coventry",
       "division_now": "Premier League",
@@ -1119,10 +1071,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 196500,
+      "call": 49,
       "name": "N. Futkeu",
       "division": "2. Bundesliga",
-      "league_id": 79,
       "club_2025_26": "SpVgg Greuther Fürth",
       "club_now": "SV Elversberg",
       "division_now": "Bundesliga",
@@ -1142,10 +1093,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 986,
+      "call": 50,
       "name": "J. Pohjanpalo",
       "division": "Serie B",
-      "league_id": 136,
       "club_2025_26": "Palermo",
       "club_now": "Palermo",
       "division_now": "Serie B",
@@ -1165,10 +1115,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 8794,
+      "call": 51,
       "name": "G. Hirst",
       "division": "Championship",
-      "league_id": 40,
       "club_2025_26": "Ipswich",
       "club_now": "Stoke City",
       "division_now": "Championship",
@@ -1188,10 +1137,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 70886,
+      "call": 52,
       "name": "Ronald",
       "division": "Championship",
-      "league_id": 40,
       "club_2025_26": "Swansea",
       "club_now": "Swansea",
       "division_now": "Championship",
@@ -1211,10 +1159,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 10329,
+      "call": 53,
       "name": "João Pedro",
       "division": "Premier League",
-      "league_id": 39,
       "club_2025_26": "Chelsea",
       "club_now": "Chelsea",
       "division_now": "Premier League",
@@ -1234,10 +1181,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 46930,
+      "call": 54,
       "name": "E. Demirović",
       "division": "Bundesliga",
-      "league_id": 78,
       "club_2025_26": "VfB Stuttgart",
       "club_now": "VfB Stuttgart",
       "division_now": "Bundesliga",
@@ -1257,10 +1203,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 195580,
+      "call": 55,
       "name": "Clayton",
       "division": "Primeira Liga",
-      "league_id": 94,
       "club_2025_26": "Rio Ave",
       "club_now": null,
       "division_now": null,
@@ -1280,10 +1225,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 161800,
+      "call": 56,
       "name": "C. Tzolis",
       "division": "Jupiler Pro League",
-      "league_id": 144,
       "club_2025_26": "Club Brugge KV",
       "club_now": "Arsenal",
       "division_now": "Premier League",
@@ -1303,10 +1247,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 135519,
+      "call": 57,
       "name": "G. Isaksen",
       "division": "Serie A",
-      "league_id": 135,
       "club_2025_26": "Lazio",
       "club_now": "Lazio",
       "division_now": "Serie A",
@@ -1326,10 +1269,9 @@
       "status": "PROCEED"
     },
     {
-      "player_id": 37473,
+      "call": 58,
       "name": "V. Vermeij",
       "division": "2. Bundesliga",
-      "league_id": 79,
       "club_2025_26": "Dynamo Dresden",
       "club_now": "Dynamo Dresden",
       "division_now": "2. Bundesliga",
@@ -1349,10 +1291,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 25194,
+      "call": 59,
       "name": "F. Schleusener",
       "division": "2. Bundesliga",
-      "league_id": 79,
       "club_2025_26": "Karlsruher SC",
       "club_now": null,
       "division_now": null,
@@ -1372,10 +1313,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 19278,
+      "call": 60,
       "name": "F. Diédhiou",
       "division": "Ligue 2",
-      "league_id": 62,
       "club_2025_26": "Clermont Foot",
       "club_now": null,
       "division_now": null,
@@ -1395,10 +1335,9 @@
       "status": "INVESTIGATE"
     },
     {
-      "player_id": 31436,
+      "call": 61,
       "name": "F. Bonazzoli",
       "division": "Serie A",
-      "league_id": 135,
       "club_2025_26": "Cremonese",
       "club_now": "Cremonese",
       "division_now": "Serie B",
@@ -1416,6 +1355,13 @@
       "expected_sot": 17,
       "baseline": 0.3125,
       "status": "PROCEED"
+    }
+  ],
+  "amendments": [
+    {
+      "date": "2026-12-18",
+      "change": "Data feed player and league ID numbers removed for data rights reasons. Each call carries a Quant Edge call number (1 to 61, in the original order) and the player's name. No call, interval, rule or settlement term changed.",
+      "sha256_before": "de4967ca53e1797784ee3133fa6422dd860b7b9b2a7cf13b0582a167f90d389f"
     }
   ]
 }

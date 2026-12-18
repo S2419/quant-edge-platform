@@ -4,7 +4,7 @@
  "rule": "league_one_2025_26_per90 is the baseline: his League One rate, repeated. Each projection is [central, 80% range low, 80% range high] per 90 minutes, league only, from 2025/26 alone, at his 2026/27 Championship club. Scored after the last Championship round of 2026/27 on players with 900+ Championship minutes. A stat passes if its 80% ranges hold 70% to 90% of outcomes and the projection is closer than repeating his League One rate (bootstrap 95% interval below zero). Fewer than 25 scoreable players: insufficient evidence, no verdict.",
  "players": [
   {
-   "player_id": 284467,
+   "entry": 1,
    "name": "J. Fevrier",
    "league_one_club_2025_26": "Stockport County",
    "championship_club_2026_27": "Blackburn",
@@ -26,7 +26,7 @@
    ]
   },
   {
-   "player_id": 45007,
+   "entry": 2,
    "name": "E. Erhahon",
    "league_one_club_2025_26": "Bolton",
    "championship_club_2026_27": "Bolton",
@@ -48,7 +48,7 @@
    ]
   },
   {
-   "player_id": 82034,
+   "entry": 3,
    "name": "J. Sheehan",
    "league_one_club_2025_26": "Bolton",
    "championship_club_2026_27": "Bolton",
@@ -70,7 +70,7 @@
    ]
   },
   {
-   "player_id": 17878,
+   "entry": 4,
    "name": "S. Dalby",
    "league_one_club_2025_26": "Bolton",
    "championship_club_2026_27": "Bolton",
@@ -92,7 +92,7 @@
    ]
   },
   {
-   "player_id": 123610,
+   "entry": 5,
    "name": "T. Gale",
    "league_one_club_2025_26": "Bolton",
    "championship_club_2026_27": "Bolton",
@@ -114,7 +114,7 @@
    ]
   },
   {
-   "player_id": 152952,
+   "entry": 6,
    "name": "X. Simons",
    "league_one_club_2025_26": "Bolton",
    "championship_club_2026_27": "Bolton",
@@ -136,7 +136,7 @@
    ]
   },
   {
-   "player_id": 303460,
+   "entry": 7,
    "name": "D. Ballard",
    "league_one_club_2025_26": "Leyton Orient",
    "championship_club_2026_27": "Bristol City",
@@ -158,7 +158,7 @@
    ]
   },
   {
-   "player_id": 180556,
+   "entry": 8,
    "name": "L. Tolaj",
    "league_one_club_2025_26": "Plymouth",
    "championship_club_2026_27": "Bristol City",
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "player_id": 294904,
+   "entry": 9,
    "name": "S. Bell",
    "league_one_club_2025_26": "Wycombe",
    "championship_club_2026_27": "Bristol City",
@@ -202,7 +202,7 @@
    ]
   },
   {
-   "player_id": 288109,
+   "entry": 10,
    "name": "A. Robertson",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -224,7 +224,7 @@
    ]
   },
   {
-   "player_id": 19462,
+   "entry": 11,
    "name": "C. Robinson",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -246,7 +246,7 @@
    ]
   },
   {
-   "player_id": 41597,
+   "entry": 12,
    "name": "C. Willock",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -268,7 +268,7 @@
    ]
   },
   {
-   "player_id": 383815,
+   "entry": 13,
    "name": "Cian Ashford",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -290,7 +290,7 @@
    ]
   },
   {
-   "player_id": 44929,
+   "entry": 14,
    "name": "D. Turnbull",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -312,7 +312,7 @@
    ]
   },
   {
-   "player_id": 379621,
+   "entry": 15,
    "name": "J. Colwill",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -334,7 +334,7 @@
    ]
   },
   {
-   "player_id": 161803,
+   "entry": 16,
    "name": "J. Moylan",
    "league_one_club_2025_26": "Lincoln",
    "championship_club_2026_27": "Cardiff",
@@ -356,7 +356,7 @@
    ]
   },
   {
-   "player_id": 137071,
+   "entry": 17,
    "name": "O. Tanner",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -378,7 +378,7 @@
    ]
   },
   {
-   "player_id": 301184,
+   "entry": 18,
    "name": "R. Colwill",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -400,7 +400,7 @@
    ]
   },
   {
-   "player_id": 320017,
+   "entry": 19,
    "name": "Y. Salech",
    "league_one_club_2025_26": "Cardiff",
    "championship_club_2026_27": "Cardiff",
@@ -422,7 +422,7 @@
    ]
   },
   {
-   "player_id": 180997,
+   "entry": 20,
    "name": "M. Alli",
    "league_one_club_2025_26": "Luton",
    "championship_club_2026_27": "Charlton",
@@ -444,7 +444,7 @@
    ]
   },
   {
-   "player_id": 17730,
+   "entry": 21,
    "name": "B. House",
    "league_one_club_2025_26": "Lincoln",
    "championship_club_2026_27": "Lincoln",
@@ -466,7 +466,7 @@
    ]
   },
   {
-   "player_id": 17438,
+   "entry": 22,
    "name": "C. McGrandles",
    "league_one_club_2025_26": "Lincoln",
    "championship_club_2026_27": "Lincoln",
@@ -488,7 +488,7 @@
    ]
   },
   {
-   "player_id": 362270,
+   "entry": 23,
    "name": "E. Wheatley",
    "league_one_club_2025_26": "Northampton",
    "championship_club_2026_27": "Lincoln",
@@ -510,7 +510,7 @@
    ]
   },
   {
-   "player_id": 297232,
+   "entry": 24,
    "name": "F. Draper",
    "league_one_club_2025_26": "Lincoln",
    "championship_club_2026_27": "Lincoln",
@@ -532,7 +532,7 @@
    ]
   },
   {
-   "player_id": 304249,
+   "entry": 25,
    "name": "I. Varfolomeev",
    "league_one_club_2025_26": "Lincoln",
    "championship_club_2026_27": "Lincoln",
@@ -554,7 +554,7 @@
    ]
   },
   {
-   "player_id": 18372,
+   "entry": 26,
    "name": "R. Hackett",
    "league_one_club_2025_26": "Lincoln",
    "championship_club_2026_27": "Lincoln",
@@ -576,7 +576,7 @@
    ]
   },
   {
-   "player_id": 298049,
+   "entry": 27,
    "name": "R. Street",
    "league_one_club_2025_26": "Lincoln",
    "championship_club_2026_27": "Lincoln",
@@ -598,7 +598,7 @@
    ]
   },
   {
-   "player_id": 19993,
+   "entry": 28,
    "name": "T. Bayliss",
    "league_one_club_2025_26": "Lincoln",
    "championship_club_2026_27": "Lincoln",
@@ -620,7 +620,7 @@
    ]
   },
   {
-   "player_id": 309501,
+   "entry": 29,
    "name": "A. Cozier-Duberry",
    "league_one_club_2025_26": "Bolton",
    "championship_club_2026_27": "Middlesbrough",
@@ -642,7 +642,7 @@
    ]
   },
   {
-   "player_id": 286773,
+   "entry": 30,
    "name": "Leo Castledine",
    "league_one_club_2025_26": "Huddersfield",
    "championship_club_2026_27": "Middlesbrough",
@@ -664,7 +664,7 @@
    ]
   },
   {
-   "player_id": 297641,
+   "entry": 31,
    "name": "Jenson Metcalfe",
    "league_one_club_2025_26": "Bradford",
    "championship_club_2026_27": "Millwall",
@@ -686,7 +686,7 @@
    ]
   },
   {
-   "player_id": 405300,
+   "entry": 32,
    "name": "K. Lisbie",
    "league_one_club_2025_26": "Peterborough",
    "championship_club_2026_27": "Millwall",
@@ -708,7 +708,7 @@
    ]
   },
   {
-   "player_id": 82023,
+   "entry": 33,
    "name": "O. Bailey",
    "league_one_club_2025_26": "Stockport County",
    "championship_club_2026_27": "Portsmouth",
@@ -730,7 +730,7 @@
    ]
   },
   {
-   "player_id": 82967,
+   "entry": 34,
    "name": "T. Shade",
    "league_one_club_2025_26": "Burton Albion",
    "championship_club_2026_27": "Portsmouth",
@@ -752,7 +752,7 @@
    ]
   },
   {
-   "player_id": 308868,
+   "entry": 35,
    "name": "J. Kenny",
    "league_one_club_2025_26": "Bolton",
    "championship_club_2026_27": "Preston",
@@ -774,7 +774,7 @@
    ]
   },
   {
-   "player_id": 171059,
+   "entry": 36,
    "name": "J. Baptiste",
    "league_one_club_2025_26": "Rotherham",
    "championship_club_2026_27": "Sheffield Utd",
@@ -796,7 +796,7 @@
    ]
   },
   {
-   "player_id": 330982,
+   "entry": 37,
    "name": "J. Morgan",
    "league_one_club_2025_26": "Peterborough",
    "championship_club_2026_27": "West Brom",
@@ -818,7 +818,7 @@
    ]
   },
   {
-   "player_id": 45322,
+   "entry": 38,
    "name": "D. Keillor-Dunn",
    "league_one_club_2025_26": "Barnsley",
    "championship_club_2026_27": "Wrexham",
@@ -838,6 +838,13 @@
     0.28,
     0.7
    ]
+  }
+ ],
+ "amendments": [
+  {
+   "date": "2026-12-18",
+   "change": "Data feed player ID numbers removed for data rights reasons. Each player carries a Quant Edge entry number (1 to 38, in the original order) and his name. No projection, range, rule or scoring term changed.",
+   "sha256_before": "a52f756a421357e9e288c46246892aa4fd167680b74658815c793b8591ebf05e"
   }
  ]
 }
