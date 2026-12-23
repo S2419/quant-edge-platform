@@ -38,6 +38,26 @@
     }, function () { throw new Error('Could not reach the Scout Pro service.'); });
   }
 
+  /* the club he was rated at, and where he plays now when that differs */
+  function clubNow(r) {
+    if (!r.current_club) return r.club + ' (2025/26)';
+    return r.current_club === r.club ? r.club : r.current_club + ' (rated at ' + r.club + ')';
+  }
+  /* the 2025/26 club or clubs the forecast is built from */
+  function fcFrom(pr) { return String(pr.club || '').split(' + ').join(' and '); }
+  function fcMoved(id, pr) { return id.current_club && String(pr.club || '').split(' + ').indexOf(id.current_club) < 0; }
+
+  /* the row for the division he is rated in; some players have one row per division */
+  function own(rows, id) { return rows.filter(function (x) { return x.league === id.league; })[0] || rows[0]; }
+  function fcNotes(id, pr) {
+    if (!PROJ.some(function (k) { return pr.projections[k[0]].estimate != null; })) return '';
+    var lm = pr.league_move, h = '';
+    if (fcMoved(id, pr)) h += '<p class="fine">The forecast above does not allow for his move to ' + esc(id.current_club) + '.</p>';
+    else if (id.current_league && id.current_league !== pr.league) h += '<p class="fine">The forecast above does not allow for his club changing division, to ' + esc(id.current_league) + '.</p>';
+    if (lm && lm.shot_volume_range80 && lm.to === id.current_league) h += '<p class="fine">Allowing for the change of division to ' + esc(lm.to) + ': shots per 90 expected ' + rng(lm.shot_volume_range80) + ' (' + esc(STATUS[lm.status] || lm.status) + ').</p>';
+    return h;
+  }
+
   /* ---------- key ---------- */
   function stored() {
     try { return sessionStorage.getItem(KEY_NAME) || localStorage.getItem(KEY_NAME); } catch (e) { return null; }
@@ -111,7 +131,7 @@
   }
   $('p-go').addEventListener('click', function () {
     search('p-q', '/players/search', $('p-hits'), function (r) {
-      return esc(r.name) + ' <small>' + esc(r.club) + ', ' + esc(r.league) + ', ' + esc(r.position_group) + '</small>';
+      return esc(r.name) + ' <small>' + esc(clubNow(r)) + ', ' + esc(r.league) + ' in 2025/26, ' + esc(r.position_group) + '</small>';
     }, loadProfile);
   });
   $('p-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('p-go').click(); });
@@ -125,35 +145,35 @@
     }).catch(function (e) { say($('msg'), e.message, true); });
   }
   function profileRows(p) {
-    var id = p.player_ratings[0], out = [['Player', id.name], ['Club', id.club], ['Division', id.league], ['Position', id.position_group]];
+    var id = p.player_ratings[0], out = [['Player', id.name], ['Current club', id.current_club || 'not available'], ['Rated at (2025/26)', id.club], ['Rated in', id.league], ['Position', id.position_group]];
     id.attributes.forEach(function (a) { out.push(['Rating: ' + a.attribute, a.rating, a.persistence]); });
-    var pr = p.player_projections[0];
+    var pr = own(p.player_projections, id);
     if (pr) PROJ.forEach(function (k) {
-      var x = pr.projections[k[0]]; out.push(['Next season: ' + k[1], num(x.estimate), rng(x.range80), STATUS[x.status] || x.status]);
+      var x = pr.projections[k[0]]; out.push(['2026/27 forecast, on his record up to 2025/26, when he was at ' + fcFrom(pr) + ': ' + k[1], num(x.estimate), rng(x.range80), STATUS[x.status] || x.status]);
     });
-    var inj = p.injury_risk[0];
+    var inj = own(p.injury_risk, id);
     out.push(['Injury risk (5+ league games missed)', inj ? pct(inj.risk) : 'not covered', inj ? 'base ' + pct(inj.base_rate) : '', inj ? inj.label : '']);
     var d = p.destinations[0];
     if (d) d.destinations.forEach(function (x) { out.push(['Destination ' + x.rank, x.club, num(x.destination_score, 4), 'level fit ' + num(x.level_fit)]); });
     return out;
   }
   function renderProfile(p) {
-    var id = p.player_ratings[0], pr = p.player_projections[0], inj = p.injury_risk[0], d = p.destinations[0];
-    var h = '<h3>' + esc(id.name) + '</h3><p class="muted" style="margin:0">' + esc(id.club) + ', ' + esc(id.league) +
-      ', ' + esc(id.position_group) + '. Rated against his position in his own division, ' + esc(id.season) + '/' + (Number(id.season) + 1 - 2000) + '.</p>';
+    var id = p.player_ratings[0], pr = own(p.player_projections, id), inj = own(p.injury_risk, id), d = p.destinations[0];
+    var h = '<h3>' + esc(id.name) + '</h3><p class="muted" style="margin:0">' + esc(clubNow(id)) + ', ' +
+      esc(id.position_group) + '. Rated in ' + esc(id.league) + ', against his position in his own division, ' + esc(id.season) + '/' + (Number(id.season) + 1 - 2000) + '.</p>';
     h += '<div class="row" style="margin-top:12px"><button class="btn" id="p-add">Add to compare</button><button class="btn ghost" id="p-csv">Download CSV</button></div>';
     h += '<div class="grid2"><div><h3>Ratings, 1 to 20</h3>' + table(['Attribute', 'Rating', 'Carries into next season'],
       id.attributes.map(function (a) { return [a.attribute, a.rating, a.persistence]; }), [0, 1, 0]) + '</div><div>';
-    h += '<h3>Next season, at his club</h3>' + (pr ? table(['Measure', 'Estimate', '80% range', 'Test'],
+    h += '<h3>2026/27 forecast' + (pr ? ', on his record up to 2025/26, when he was at ' + esc(fcFrom(pr)) : '') + '</h3>' + (pr ? table(['Measure', 'Estimate', '80% range', 'Test'],
       PROJ.map(function (k) { var x = pr.projections[k[0]]; return [k[1], num(x.estimate), rng(x.range80), STATUS[x.status] || x.status]; }), [0, 1, 0, 0]) +
-      (pr.league_move ? '<p class="fine">If he moves to ' + esc(pr.league_move.to) + ': shots per 90 expected ' + rng(pr.league_move.shot_volume_range80) + ' (' + esc(STATUS[pr.league_move.status] || pr.league_move.status) + ').</p>' : '')
+      fcNotes(id, pr)
       : '<p class="muted">No projection: his division is rated but not projected.</p>');
-    h += '<h3>Injury risk</h3>' + (inj ? '<p class="muted">' + pct(inj.risk) + ' chance of missing 5 or more league games injured next season, against a base rate of ' + pct(inj.base_rate) + ' (' + esc(inj.label.replace('_', ' ').toLowerCase()) + ').</p>'
+    h += '<h3>Injury risk</h3>' + (inj ? '<p class="muted">' + pct(inj.risk) + ' chance of missing 5 or more league games injured in 2026/27, against a base rate of ' + pct(inj.base_rate) + ' (' + esc(inj.label.replace('_', ' ').toLowerCase()) + ').</p>'
       : '<p class="muted">Not covered. Injury risk covers 7 leagues: Premier League, Championship, Serie A, Bundesliga, La Liga, Ligue 1 and Eredivisie.</p>');
     h += '</div></div><h3>Most natural destinations</h3>';
     h += d && d.status === 'OK' ? table(['#', 'Club', 'Destination score', 'Level fit', 'Role need'],
       d.destinations.map(function (x) { return [x.rank, x.club, num(x.destination_score, 4), num(x.level_fit), num(x.role_need)]; }), [1, 0, 1, 1, 1]) +
-      '<p class="fine">Clubs he most naturally moves to from where he is, by league flow and level. Scores compare within his list only. Role need is context; it did not predict moves.</p>'
+      '<p class="fine">Clubs he most naturally moves to from the club he played most games for in 2025/26, by league flow and level. Scores compare within his list only. Role need is context; it did not predict moves.</p>'
       : '<p class="muted">' + esc(d ? plain(d.status) : 'Not available') + '</p>';
     $('p-out').innerHTML = h;
     $('p-add').addEventListener('click', function () {
@@ -194,7 +214,7 @@
       if (!s.targets.length) {
         h += '<p class="muted">Nobody passed every filter for this club and role.</p>';
       } else {
-        h += table(['Player', 'Club', 'Division', 'Fit', 'Realism'].concat(SL.map(function (k) { return k[1] + ' per 90 (80% range)'; })).concat(['Injury risk']),
+        h += table(['Player', 'Current club', 'Division', 'Fit', 'Realism'].concat(SL.map(function (k) { return k[1] + ' per 90 (80% range)'; })).concat(['Injury risk']),
           slRows(s), [0, 0, 0, 1, 1, 1, 1, 1, 1, 0]);
         h += '<p class="fine">Fit above 1 means he projects to replace what the club has in the role. Realism, 0 to 1, is how natural a next step the club is for him. Projections are per 90 after a move to the club. Tested on ' + esc(s.model_test_moves) + ' moves the model had not seen. Built ' + esc(s.built) + '.</p>';
         h += '<button class="btn ghost" id="c-csv">Download CSV</button>';
@@ -202,7 +222,7 @@
       $('c-out').innerHTML = h;
       var b2 = $('c-csv');
       if (b2) b2.addEventListener('click', function () {
-        csv(s.club + '_' + s.role + '_shortlist', [['Player', 'Club', 'Division', 'Fit', 'Realism'].concat(SL.map(function (k) { return k[1] + ' per 90 (80% range)'; })).concat(['Injury risk'])].concat(slRows(s)));
+        csv(s.club + '_' + s.role + '_shortlist', [['Player', 'Current club', 'Division', 'Fit', 'Realism'].concat(SL.map(function (k) { return k[1] + ' per 90 (80% range)'; })).concat(['Injury risk'])].concat(slRows(s)));
       });
       say($('msg'), '');
     }).catch(function (e) { say($('msg'), e.message, true); });
@@ -218,15 +238,15 @@
         return a ? a.rating : '';
       }));
     });
-    rows.push(['Shots per 90 next season'].concat(compare.map(function (p) {
-      var x = p.player_projections[0]; return x && x.projections.shot_volume.estimate != null ? num(x.projections.shot_volume.estimate) : 'not available';
+    rows.push(['Shots per 90, 2026/27 forecast on his record up to 2025/26'].concat(compare.map(function (p) {
+      var x = own(p.player_projections, p.player_ratings[0]); return x && x.projections.shot_volume.estimate != null ? num(x.projections.shot_volume.estimate) : 'not available';
     })));
-    rows.push(['Injury risk'].concat(compare.map(function (p) { var x = p.injury_risk[0]; return x ? pct(x.risk) : 'not covered'; })));
+    rows.push(['Injury risk'].concat(compare.map(function (p) { var x = own(p.injury_risk, p.player_ratings[0]); return x ? pct(x.risk) : 'not covered'; })));
     return rows;
   }
   function renderCompare() {
     if (!compare.length) { $('cmp-out').innerHTML = '<p class="muted">Nothing to compare yet.</p>'; return; }
-    var head = [''].concat(compare.map(function (p) { var i = p.player_ratings[0]; return i.name + ' (' + i.club + ')'; }));
+    var head = [''].concat(compare.map(function (p) { var i = p.player_ratings[0]; return i.name + ', ' + clubNow(i); }));
     var h = table(head, cmpRows(), [0, 1, 1, 1]) +
       '<p class="fine">Ratings are against each player\'s position in his own division, so a 15 in one division is not the same level as a 15 in another.</p>' +
       '<div class="row">' + compare.map(function (p, i) { return '<button class="btn ghost" data-rm="' + i + '">Remove ' + esc(p.player_ratings[0].name) + '</button>'; }).join('') +
