@@ -55,7 +55,7 @@
       d.the_div + esc(d.div) + ' 2025/26, ' + p.m.toLocaleString('en-GB') + ' league minutes</p>';
     var THE = { 'Premier League': 1, 'Championship': 1, 'Eredivisie': 1, 'Scottish Premiership': 1, 'Premiership': 1, 'Jupiler Pro League': 1, 'Primeira Liga': 1 };
     if (p.mv) h += '<p class="fine">' + (p.mv[2] ? esc(p.mv[0]) + ' now play in ' + (THE[p.mv[1]] ? 'the ' : '') + esc(p.mv[1]) + '.'
-      : 'He has moved to ' + esc(p.mv[0]) + (p.mv[1] ? ' (' + esc(p.mv[1]) + ')' : '') + ' since 2025/26.') +
+      : 'He is now at ' + esc(p.mv[0]) + (p.mv[1] ? ' (' + esc(p.mv[1]) + ')' : '') + '.') +
       ' The numbers below are still worked out from 2025/26.</p>';
     h += '<h4>Ratings, 1 to 20 against ' + pos + ' in ' + d.the_div + esc(d.div) + '</h4><div class="tw"><table><thead><tr><th>Measure</th>' +
       '<th class="n">Rating</th></tr></thead><tbody>' +
