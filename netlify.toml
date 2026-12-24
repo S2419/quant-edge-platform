@@ -42,3 +42,10 @@
   for = "/tools/step-up-checker/*.json"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Player page renamed 24 Dec 2026: wrong first name in the address.
+[[redirects]]
+  from = "/players/tijjani-noslin-hihamd/*"
+  to = "/players/tyrese-noslin/"
+  status = 301
+  force = true
