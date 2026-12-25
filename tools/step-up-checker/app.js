@@ -57,7 +57,7 @@
     if (p.mv) h += '<p class="fine">' + (p.mv[2] ? esc(p.mv[0]) + ' now play in ' + (THE[p.mv[1]] ? 'the ' : '') + esc(p.mv[1]) + '.'
       : 'He is now at ' + esc(p.mv[0]) + (p.mv[1] ? ' (' + esc(p.mv[1]) + ')' : '') + '.') +
       ' The numbers below are still worked out from 2025/26.</p>';
-    h += '<h4>Ratings, 1 to 20 against ' + pos + ' in ' + d.the_div + esc(d.div) + '</h4><div class="tw"><table><thead><tr><th>Measure</th>' +
+    h += '<h4>Ratings, 1 to 20 against ' + (POS[p.rg || p.g] || 'players') + ' in ' + d.the_div + esc(d.div) + '</h4><div class="tw"><table><thead><tr><th>Measure</th>' +
       '<th class="n">Rating</th></tr></thead><tbody>' +
       p.r.map(function (x) { return '<tr><td>' + esc(d.attrs[x[0]]) + '</td><td class="n">' + x[1] + '</td></tr>'; }).join('') +
       '</tbody></table></div>';

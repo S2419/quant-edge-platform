@@ -160,7 +160,7 @@
   function renderProfile(p) {
     var id = p.player_ratings[0], pr = own(p.player_projections, id), inj = own(p.injury_risk, id), d = p.destinations[0];
     var h = '<h3>' + esc(id.name) + '</h3><p class="muted" style="margin:0">' + esc(clubNow(id)) + ', ' +
-      esc(id.position_group) + '. Rated in ' + esc(id.league) + ', against his position in his own division, ' + esc(id.season) + '/' + (Number(id.season) + 1 - 2000) + '.</p>';
+      esc(id.position_group) + '. Rated in ' + esc(id.league) + ', against his position group in his own division, ' + esc(id.season) + '/' + (Number(id.season) + 1 - 2000) + '.</p>';
     h += '<div class="row" style="margin-top:12px"><button class="btn" id="p-add">Add to compare</button><button class="btn ghost" id="p-csv">Download CSV</button></div>';
     h += '<div class="grid2"><div><h3>Ratings, 1 to 20</h3>' + table(['Attribute', 'Rating', 'Carries into next season'],
       id.attributes.map(function (a) { return [a.attribute, a.rating, a.persistence]; }), [0, 1, 0]) + '</div><div>';
