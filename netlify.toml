@@ -49,3 +49,10 @@
   to = "/players/tyrese-noslin/"
   status = 301
   force = true
+
+# No page for Belgian midfielders as one group: send it to the central midfielders list (30 Dec 2026).
+[[redirects]]
+  from = "/best/midfielders/belgian-pro-league/*"
+  to = "/best/central-midfielders/jupiler-pro-league/"
+  status = 301
+  force = true
