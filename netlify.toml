@@ -50,6 +50,13 @@
   status = 301
   force = true
 
+# No page for Championship midfielders as one group: same answer, the central midfielders list (2 Jan 2027).
+[[redirects]]
+  from = "/best/midfielders/championship/*"
+  to = "/best/central-midfielders/championship/"
+  status = 301
+  force = true
+
 # No page for Belgian midfielders as one group: send it to the central midfielders list (30 Dec 2026).
 [[redirects]]
   from = "/best/midfielders/belgian-pro-league/*"
